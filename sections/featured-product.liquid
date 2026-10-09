@@ -372,7 +372,10 @@
                     block: block,
                     product_form_id: product_form_id
                   %}
-                
+                  {%- if product.handle == 'shin-pad-sleeve' -%}
+                    {% render '1of1-sleeve-size-guide' %}
+                  {%- endif -%}
+
   <style>
 
                 
