@@ -170,14 +170,12 @@
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": true,
         "settings": {
+          "greeting_message": "",
           "button_color": "#000000",
-          "secondary_color": "#ffffff",
-          "ternary_color": "#6a6a6a",
           "button_icon": "chat_bubble",
           "button_text": "no_text",
           "button_horizontal_position": "bottom_right",
-          "button_vertical_position": "lowest",
-          "greeting_message": ""
+          "button_vertical_position": "lowest"
         }
       },
       "1513253815146976218": {
@@ -194,6 +192,11 @@
           "bundle_cart_validation": false,
           "custom_script_and_style": "<script></script>\n<style></style>"
         }
+      },
+      "12007544985113008798": {
+        "type": "shopify://apps/trueroas/blocks/trueroas_embed/019bb66d-cf11-7699-b405-0095159ab71a",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {

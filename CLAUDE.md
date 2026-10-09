@@ -8,6 +8,12 @@ Shopify storefront theme for **1OF1 Fútbol** (1of1futbol.com). Forked from **Da
 
 ## Working conventions specific to this theme
 
+- **NEVER push to the live theme without pulling first.** The user edits the live theme in the Shopify admin editor (banners, images, section settings), and those edits only exist on the live theme, not in this repo. Pushing stale local files silently overwrites them (this already happened to the homepage banner images in `templates/index.json`). Mandatory procedure before ANY `shopify theme push` to the live theme (id 196596859214):
+  1. Pull the live theme into the scratchpad (`shopify theme pull --theme <live id> --path <scratchpad dir> --nodelete`) and diff every file you intend to push against the live copy (ignore CRLF and the auto-generated header comment).
+  2. If the live copy has differences that are NOT part of the current task, copy the live version into the repo first, commit it as a sync, and only then apply your change on top. Never push a file whose live version contains edits you haven't merged.
+  3. Push only the specific files changed for the task (`--only`), never whole folders of templates. Never push `config/settings_data.json` (it holds app embed settings, e.g. TrueRoas tracking, that live only on the theme).
+  4. If in doubt, ask the user first.
+
 - **Every push to the live theme must be followed by a git commit** of the files that were pushed (use a clear message). Don't leave live-deployed changes uncommitted.
 
 - **Fonts: use ONLY the families already self-hosted by the theme. Never import Google Fonts or any external font CDN.** The canonical list of `@font-face` family names available (declared in the theme's CSS — Poppins block + Montserrat block):
