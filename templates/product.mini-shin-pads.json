@@ -44,7 +44,7 @@
         "custom_liquid_7XEWVF": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{% render '1of1-sleeve-upsell-picker', name: 'Caneleiras Mini', bundle_price: 4495, slot_label: 'Tamanho, Cor' %}"
+            "custom_liquid": "{% render '1of1-sleeve-upsell-picker', name: 'Caneleiras Mini', bundle_price: 4000, slot_label: 'Tamanho, Cor' %}"
           }
         },
         "buy_buttons": {
