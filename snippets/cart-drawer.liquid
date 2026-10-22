@@ -1662,6 +1662,7 @@ cart-drawer.active .drawer__inner {
   // O preço 0 € vem do desconto automático "Compre X, ganhe Y" do Shopify.
   const GIFT_VARIANTS = [55341001965902, 59226837025102]; // Branco / EU 40-48, Branco / EU 36-40
   const GIFT_DEFAULT = 55341001965902;
+  const GIFT_KIDS = 59226837025102; // só crianças no carrinho -> EU 36-40 (adulto ou misto -> GIFT_DEFAULT)
   const GIFT_MIN = 2000; // cêntimos
   const GIFT_PROPS = { _1of1_gift: '1' };
 
@@ -1730,7 +1731,14 @@ cart-drawer.active .drawer__inner {
           let blocked = false;
           try { blocked = sessionStorage.getItem('1of1-gift-blocked') === sig; } catch (e) {}
           if (!blocked) {
-            await post('cart/add.js', { items: [{ id: GIFT_DEFAULT, quantity: 1, properties: GIFT_PROPS }] });
+            const paid = cart.items.filter((i) => !isGift(i));
+            // Só kids-airflow e kids-mini-shin-pads são criança pelo handle; nos restantes manda a variante escolhida (manga Criança ou meias 36-40)
+            const isKid = (i) => {
+              if (/^kids-(airflow|mini-shin-pads)$/.test(i.handle)) return true;
+              return /Crian|36-40/i.test(i.variant_title || '');
+            };
+            const onlyKids = paid.length > 0 && paid.every(isKid);
+            await post('cart/add.js', { items: [{ id: onlyKids ? GIFT_KIDS : GIFT_DEFAULT, quantity: 1, properties: GIFT_PROPS }] });
             changed = true;
             // Se o desconto do Shopify não pôs a meia a 0 €, tirar e não voltar a tentar enquanto o carrinho não mudar
             const added = (await getCart()).items.find(isGift);
