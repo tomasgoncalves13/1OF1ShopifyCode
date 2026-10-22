@@ -175,6 +175,27 @@
     for (var i = 1; i <= qty; i++) buildRow(slots, i, def);
   }
 
+  // Quando o cliente muda o seletor nativo (variant-selects), as linhas do pack ativo acompanham
+  var NATIVE_ID = 'variant-selects-{{ section.id }}';
+  document.addEventListener('change', function (e) {
+    var root = e.target.closest && e.target.closest('variant-selects');
+    if (!root || root.id !== NATIVE_ID || !active) return;
+    var nat = Array.prototype.map.call(root.querySelectorAll('fieldset, .select'), function (el) {
+      var c = el.querySelector('input:checked, select');
+      return c ? c.value : null;
+    });
+    active.querySelectorAll('.oob-bp-row').forEach(function (row) {
+      [['.oob-bp-select--color', 0], ['.oob-bp-select--size', 1]].forEach(function (pair) {
+        var s = row.querySelector(pair[0]);
+        var val = nat[pair[1]];
+        if (!s || val == null) return;
+        if (Array.prototype.some.call(s.options, function (o) { return o.value === val; })) s.value = val;
+        s.dataset.prev = s.value;
+      });
+      syncRow(row);
+    });
+  });
+
   // Cada linha na sua própria função, para os cliques ficarem ligados à linha certa
   function buildRow(slots, i, def) {
     var row = document.createElement('div');

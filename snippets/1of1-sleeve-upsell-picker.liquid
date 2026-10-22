@@ -443,6 +443,37 @@
     btn.textContent = 'ADICIONAR AO CARRINHO +';
   }
 
+  // Valores escolhidos no seletor nativo (variant-selects), por ordem de opção
+  var NATIVE_ID = 'variant-selects-{{ section.id }}';
+  function nativeValues() {
+    var root = document.getElementById(NATIVE_ID);
+    if (!root) return [];
+    return Array.prototype.map.call(root.querySelectorAll('fieldset, .select'), function (el) {
+      var c = el.querySelector('input:checked, select');
+      return c ? c.value : null;
+    });
+  }
+
+  // Quando o cliente muda o seletor nativo, as linhas do cartão ativo acompanham
+  document.addEventListener('change', function (e) {
+    var root = e.target.closest && e.target.closest('variant-selects');
+    if (!root || root.id !== NATIVE_ID || !active) return;
+    var nat = nativeValues();
+    active.querySelectorAll('.oneofone-sup-slot').forEach(function (row) {
+      [1, 2].forEach(function (n) {
+        var s = row.querySelector('.oneofone-sup-slot__select--' + n);
+        var val = nat[n - 1];
+        if (!s || val == null) return;
+        if (Array.prototype.some.call(s.options, function (o) { return o.value === val; })) s.value = val;
+        s.dataset.prev = s.value;
+        if (n === 1) syncRow(row);
+      });
+      syncRow(row);
+    });
+    btn.disabled = false;
+    btn.textContent = 'ADICIONAR AO CARRINHO +';
+  });
+
   function buildRow(slots, i, def) {
     var row = document.createElement('div');
     row.className = 'oneofone-sup-slot';
@@ -476,7 +507,9 @@
     slots.innerHTML = '';
     if (SINGLE) { slots.style.display = 'none'; return; }
 
-    var def = VARIANTS.find(function (v) { return v.available; }) || VARIANTS[0];
+    var nat = nativeValues();
+    var def = findVariant(nat[0], nat[1]);
+    if (!def || !def.available) def = VARIANTS.find(function (v) { return v.available; }) || VARIANTS[0];
 
     var label = document.createElement('div');
     label.className = 'oneofone-sup-slots__label';
