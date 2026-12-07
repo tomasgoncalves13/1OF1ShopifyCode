@@ -19,17 +19,21 @@
 
         <!-- TOPO FIXO -->
         <div class="drawer-fixed-top">
-          <div class="drawer-shop-title">{{ 'header_drawer.shop' | t }}</div>
+          <div class="drawer-shop-title">{{ 'header_drawer.shop' | t }}
+            <button type="button" class="drawer-close-x" aria-label="{{ 'accessibility.close' | t }}" onclick="document.querySelector('#Details-menu-drawer-container > summary').click()">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </button>
+          </div>
           <div class="drawer-feature-boxes">
             <div class="drawer-feature">
-              <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_4_faf23a24-678d-48e9-b8ac-2f3dc4556e59.png?v=1748474359" alt="{{ 'header_drawer.money_back_alt' | t }}" />
+              <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_4_faf23a24-678d-48e9-b8ac-2f3dc4556e59.png?v=1748474359" alt="{{ 'header_drawer.money_back_alt' | t }}" />
               <div class="feature-text">
                 {{ 'header_drawer.money_back_line1' | t }}<br>
                 {{ 'header_drawer.money_back_line2' | t }}
               </div>
             </div>
             <div class="drawer-feature">
-              <img class="trusted-icon" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_12.png?v=1748474352" alt="{{ 'header_drawer.trusted_alt' | t }}" />
+              <img loading="lazy" decoding="async" class="trusted-icon" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_12.png?v=1748474352" alt="{{ 'header_drawer.trusted_alt' | t }}" />
               <div class="feature-text">
                 {{ 'header_drawer.trusted_line1' | t }}<br>
                 {{ 'header_drawer.trusted_line2' | t }}
@@ -46,7 +50,7 @@
               <!-- COLEÇÕES -->
               <div class="collection-card">
                 <a href="{{ lp }}collections/shin-pads" class="collection-link">
-                  <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/4_e0afe3a5-daaf-4bde-9e80-41287ae091e8.png?v=1749398071" alt="{{ 'header_drawer.collection_shin_pads_alt' | t }}" />
+                  <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/4_e0afe3a5-daaf-4bde-9e80-41287ae091e8.png?v=1749398071&width=480" alt="{{ 'header_drawer.collection_shin_pads_alt' | t }}" />
                   <div class="overlay">
                     <div class="collection-title">{{ 'header_drawer.collection_shin_pads' | t }}</div>
                     <div class="shop-button">{{ 'header_drawer.shop_now' | t }}</div>
@@ -56,7 +60,7 @@
 
               <div class="collection-card">
                 <a href="{{ lp }}collections/socks" class="collection-link">
-                  <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/16_4cdda5a0-77aa-4614-b77a-9fd2182d02a2.png?v=1749398083" alt="{{ 'header_drawer.collection_socks_alt' | t }}" />
+                  <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/16_4cdda5a0-77aa-4614-b77a-9fd2182d02a2.png?v=1749398083&width=480" alt="{{ 'header_drawer.collection_socks_alt' | t }}" />
                   <div class="overlay">
                     <div class="collection-title">{{ 'header_drawer.collection_socks' | t }}</div>
                     <div class="shop-button">{{ 'header_drawer.shop_now' | t }}</div>
@@ -66,7 +70,7 @@
 
               <div class="collection-card">
                 <a href="{{ lp }}collections/kids" class="collection-link">
-                  <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/8_6f747211-33cc-41a0-ae5a-964d6ca42493.png?v=1749398073" alt="{{ 'header_drawer.collection_kids_alt' | t }}" />
+                  <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/8_6f747211-33cc-41a0-ae5a-964d6ca42493.png?v=1749398073&width=480" alt="{{ 'header_drawer.collection_kids_alt' | t }}" />
                   <div class="overlay">
                     <div class="collection-title">{{ 'header_drawer.collection_kids' | t }}</div>
                     <div class="shop-button">{{ 'header_drawer.shop_now' | t }}</div>
@@ -76,7 +80,7 @@
 
               <div class="collection-card">
                 <a href="{{ lp }}collections/bundles" class="collection-link">
-                  <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/12_d72fc4da-fb93-48ab-9877-81dcd8dd270c.png?v=1749398079" alt="{{ 'header_drawer.collection_bundles_alt' | t }}" />
+                  <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/12_d72fc4da-fb93-48ab-9877-81dcd8dd270c.png?v=1749398079&width=480" alt="{{ 'header_drawer.collection_bundles_alt' | t }}" />
                   <div class="overlay">
                     <div class="collection-title">{{ 'header_drawer.collection_bundles' | t }}</div>
                     <div class="shop-button">{{ 'header_drawer.shop_now' | t }}</div>
@@ -86,7 +90,7 @@
 
               <div class="collection-card">
                 <a href="{{ lp }}collections/accessories" class="collection-link">
-                  <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/14_a7e49f96-5968-4524-b766-e976fe079c50.png?v=1749398082" alt="{{ 'header_drawer.collection_accessories_alt' | t }}" />
+                  <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/14_a7e49f96-5968-4524-b766-e976fe079c50.png?v=1749398082&width=480" alt="{{ 'header_drawer.collection_accessories_alt' | t }}" />
                   <div class="overlay">
                     <div class="collection-title">{{ 'header_drawer.collection_accessories' | t }}</div>
                     <div class="shop-button">{{ 'header_drawer.shop_now' | t }}</div>
@@ -96,7 +100,7 @@
 
               <div class="collection-card">
                 <a href="{{ lp }}collections/shop-all" class="collection-link">
-                  <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/2_d7ceed99-5b1f-4cb3-a3b3-5b79f29c84a3.png?v=1749398070" alt="{{ 'header_drawer.collection_shop_all_alt' | t }}" />
+                  <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/2_d7ceed99-5b1f-4cb3-a3b3-5b79f29c84a3.png?v=1749398070&width=480" alt="{{ 'header_drawer.collection_shop_all_alt' | t }}" />
                   <div class="overlay">
                     <div class="collection-title">{{ 'header_drawer.collection_shop_all' | t }}</div>
                     <div class="shop-button">{{ 'header_drawer.shop_now' | t }}</div>
@@ -130,13 +134,13 @@
             <div class="drawer-social-icons">
               <!-- externos: manter absolutos -->
               <a href="https://www.instagram.com/1of1futbol/" target="_blank">
-                <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_b634f1dd-1521-4b16-aa04-995cc0cf6d5a.png?v=1749399426" alt="{{ 'header_drawer.instagram_alt' | t }}" />
+                <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_b634f1dd-1521-4b16-aa04-995cc0cf6d5a.png?v=1749399426" alt="{{ 'header_drawer.instagram_alt' | t }}" />
               </a>
               <a href="https://www.tiktok.com/@1of1futbol" target="_blank">
-                <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_1_d3074836-1843-462f-82d8-21b7cb2012ed.png?v=1749399424" alt="{{ 'header_drawer.tiktok_alt' | t }}" />
+                <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_1_d3074836-1843-462f-82d8-21b7cb2012ed.png?v=1749399424" alt="{{ 'header_drawer.tiktok_alt' | t }}" />
               </a>
               <a href="https://www.facebook.com/profile.php?id=61571727680181" target="_blank">
-                <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_2_caba1e26-98bb-42b8-b298-ac64d44b6c8a.png?v=1749399425" alt="{{ 'header_drawer.facebook_alt' | t }}" />
+                <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_2_caba1e26-98bb-42b8-b298-ac64d44b6c8a.png?v=1749399425" alt="{{ 'header_drawer.facebook_alt' | t }}" />
               </a>
             </div>
           </div>
@@ -149,16 +153,18 @@
 <!--  do tele está no component-menu-drawer -->
 <style>
   @font-face {
-    font-family: 'PoppinsExtraBold';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype');
+    font-family: 'MontserratExtraBold';
+    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
     font-weight: 800;
-  }
+  font-display: swap;
+}
 
   @font-face {
-    font-family: 'PoppinsMedium';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
+    font-family: 'MontserratMedium';
+    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
     font-weight: 500;
-  }
+  font-display: swap;
+}
 
 
 .drawer-selects {
@@ -230,7 +236,7 @@
 
 
   .drawer-shop-title {
-    font-family: 'Poppins ExtraBold' !important;
+    font-family: 'MontserratExtraBold' !important;
     font-size: 2.5rem;
     padding: 1.8rem 2.2rem 1.2rem;
     color: black;
@@ -245,7 +251,7 @@
   }
   
   .feature-text {
-  font-family: 'Poppins Medium' !important;
+  font-family: 'MontserratMedium' !important;
   font-size: 1.4rem !important;
     margin-left:6px;
   line-height: 1.4;
@@ -259,7 +265,7 @@
     border: 1px solid #ccc;
     text-align: left;
     padding: 1.4rem;
-    font-family: 'Poppins Medium' !important;
+    font-family: 'MontserratMedium' !important;
     font-size: 2rem;
     display: flex;
     gap: 14px;
@@ -314,7 +320,7 @@
   }
 
   .collection-title {
-    font-family: 'PoppinsExtraBold' !important;
+    font-family: 'MontserratExtraBold' !important;
     font-size: 2.5rem !important;
     color: white;
     text-shadow: 0 2px 4px rgba(0,0,0,0.6);
@@ -322,8 +328,8 @@
   }
 
   .shop-button {
-    font-family: 'PoppinsExtraBold' !important;
-    background: yellow;
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    background: #fff304;
     padding: 14px 30px;
     font-weight: bold;
     border-radius: 30px;
@@ -348,7 +354,7 @@
   .drawer-footer-links {
     display: flex;
     justify-content: space-between;
-    font-family: 'Poppins Medium' !important;
+    font-family: 'MontserratMedium' !important;
     font-size: 1.5rem;
     margin-bottom: 1.4rem;
   }
@@ -356,7 +362,7 @@
   .drawer-footer-links a {
     text-decoration: none;
     color: black;
-    font-family: 'Poppins Medium' !important;
+    font-family: 'MontserratMedium' !important;
   }
 
   .drawer-footer-links a:hover {
@@ -414,6 +420,125 @@
 }
 
 
+
+/* ===== Menu lateral premium: Montserrat, cartões arredondados, botões #fff304 ===== */
+@font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+@font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+@font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+@font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Montserratregular';   src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype'); font-display: swap; }
+
+#menu-drawer .drawer-shop-title {
+  font-family: 'MontserratExtraBold', sans-serif !important;
+  font-size: 1.3rem !important;
+  letter-spacing: .18em;
+  color: #111;
+}
+#menu-drawer .drawer-fixed-top .drawer-shop-title {
+  position: relative;
+  padding-right: 5.6rem;
+}
+#menu-drawer .drawer-close-x {
+  position: absolute;
+  top: 50%;
+  right: 1.6rem;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #111;
+  cursor: pointer;
+}
+#menu-drawer .drawer-close-x:hover { opacity: .6; }
+#menu-drawer .drawer-feature {
+  background: #f6f6f6 !important;
+  border: 1px solid #ececec !important;
+  border-radius: 12px;
+}
+#menu-drawer .feature-text {
+  font-family: 'MontserratSemiBold', sans-serif !important;
+  font-size: 1.1rem !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+#menu-drawer .collection-link {
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+}
+#menu-drawer .collection-link img {
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+#menu-drawer .collection-link:hover img {
+  transform: scale(1.04);
+}
+#menu-drawer .collection-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .18) 40%, rgba(0, 0, 0, 0) 65%);
+  pointer-events: none;
+}
+#menu-drawer .collection-link .overlay {
+  z-index: 1;
+  align-items: center;
+  left: 18px;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  gap: 13px;
+}
+#menu-drawer .collection-title {
+  font-family: 'MontserratExtraBold', sans-serif !important;
+  font-style: normal;
+  font-size: 2rem !important;
+  letter-spacing: -.01em;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+#menu-drawer .shop-button {
+  font-family: 'MontserratExtraBold', sans-serif !important;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: #fff304;
+  color: #111;
+  padding: .7rem 1.5rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+#menu-drawer .shop-button::after {
+  content: '\2192';
+  margin-left: .6rem;
+  display: inline-block;
+  transition: transform .2s ease;
+}
+#menu-drawer .collection-link:hover .shop-button::after {
+  transform: translateX(3px);
+}
+#menu-drawer .drawer-footer-links a {
+  font-family: 'MontserratSemiBold', sans-serif !important;
+  font-size: 1.15rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #222;
+}
+@media screen and (min-width: 990px) {
+  #menu-drawer .drawer-shop-title { font-size: 1.6rem !important; }
+  #menu-drawer .feature-text { font-size: 1.3rem !important; }
+  #menu-drawer .collection-title { font-size: 2.6rem !important; }
+  #menu-drawer .collection-link .overlay { left: 24px; }
+  #menu-drawer .shop-button { font-size: 1.3rem; padding: .7rem 1.9rem; }
+  #menu-drawer .drawer-footer-links a { font-size: 1.35rem; }
+}
 </style>
 
 
@@ -423,12 +548,31 @@
 
     if (!drawerToggle) return;
 
+    var savedY = 0;
     drawerToggle.addEventListener("toggle", function () {
       if (drawerToggle.open) {
+        // Guarda a posição do scroll: o body fica fixo, mas a página não salta para o topo
+        savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        document.body.style.top = (-savedY) + "px";
         document.body.classList.add("no-scroll");
       } else {
         document.body.classList.remove("no-scroll");
+        document.body.style.top = "";
+        window.scrollTo(0, savedY);
       }
     });
   });
+</script>
+
+<script>
+  // Imagens do menu: lazy no arranque, mas descarregam em tempo livre para estarem prontas ao abrir
+  (function () {
+    var warm = function () {
+      document.querySelectorAll('#menu-drawer img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    };
+    window.addEventListener('load', function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
+      else setTimeout(warm, 2000);
+    });
+  })();
 </script>

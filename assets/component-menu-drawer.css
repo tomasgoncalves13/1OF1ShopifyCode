@@ -237,17 +237,19 @@ details[open].menu-opening > .menu-drawer__submenu {
 
 
 @font-face {
-  font-family: 'Poppins ExtraBold';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratExtraBold';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
   font-weight: 800;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Poppins Medium';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratMedium';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
   font-weight: 500;
   font-style: normal;
+  font-display: swap;
 }
 
 @media screen and (max-width: 749px) {
@@ -272,7 +274,7 @@ details[open].menu-opening > .menu-drawer__submenu {
   }
 
   .drawer-shop-title {
-    font-family: 'Poppins ExtraBold' !important;
+    font-family: 'MontserratExtraBold' !important;
     font-size: 1.6rem;
     padding: 1.2rem 1.6rem 1rem;
     color: black;
@@ -294,7 +296,7 @@ details[open].menu-opening > .menu-drawer__submenu {
     border: 1px solid #ccc;
     text-align: left;
     padding: 1rem;
-    font-family: 'Poppins Medium' !important;
+    font-family: 'MontserratMedium' !important;
     font-size: 1.2rem;
     display: flex;
     gap: 10px;
@@ -382,7 +384,7 @@ details[open].menu-opening > .menu-drawer__submenu {
   }
 
   .collection-title {
-    font-family: 'PoppinsExtraBold' !important;
+    font-family: 'MontserratExtraBold' !important;
     font-size: 1.8rem !important;
     color: white;
     text-shadow: 0 1px 2px rgba(0,0,0,0.5);
@@ -390,9 +392,9 @@ details[open].menu-opening > .menu-drawer__submenu {
   }
 
   .shop-button {
-    font-family: 'PoppinsExtraBold' !important;
+    font-family: 'MontserratExtraBold', sans-serif !important;
     font-size: 1.2rem;
-    background: yellow;
+    background: #fff304;
     padding: 0.6rem 1.5rem;
     font-weight: bold;
     border-radius: 999px;
@@ -419,7 +421,7 @@ details[open].menu-opening > .menu-drawer__submenu {
   .drawer-footer-links {
     display: flex;
     justify-content: space-between;
-    font-family: 'Poppins Medium' !important;
+    font-family: 'MontserratMedium' !important;
     font-size: 1.2rem;
     margin-bottom: 1rem;
   }
@@ -427,7 +429,7 @@ details[open].menu-opening > .menu-drawer__submenu {
   .drawer-footer-links a {
     text-decoration: none;
     color: black;
-    font-family: 'Poppins Medium' !important;
+    font-family: 'MontserratMedium' !important;
   }
 
   .drawer-footer-links a:hover {
@@ -498,4 +500,44 @@ body.no-scroll {
   left: 0;
 }
 
+}
+
+/* Menu lateral: altura total do ecrã (por cima da top bar), independente da posição do header */
+.section-header.menu-open,
+.section-header.menu-open .header-wrapper {
+  will-change: auto !important;
+  transform: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation-fill-mode: none !important;
+}
+
+.js .menu-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none;
+}
+
+#Details-menu-drawer-container > summary::before {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+.js .menu-drawer .menu-drawer__inner-container {
+  display: flex;
+  flex-direction: column;
+  height: 100% !important;
+}
+
+.js .menu-drawer .drawer-scrollable {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0;
 }
