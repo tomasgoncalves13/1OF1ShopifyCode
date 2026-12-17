@@ -51,6 +51,14 @@
     }
     var info = bar.querySelector('.oneofone-satc__info');
     function text(el) { return el ? el.textContent.trim() : ''; }
+    // Só o preço final: tira o "POUPA €x" e fica com o valor mais baixo (o preço antigo riscado é sempre maior)
+    function finalPrice(str) {
+      var t = (str || '').replace(/\s+/g, ' ').replace(/poupa\s*(?:€\s*[\d.,]+|[\d.,]+\s*€)/gi, '');
+      var found = t.match(/€\s*\d[\d.,]*|\d[\d.,]*\s*€/g) || [];
+      var best = '', min = Infinity;
+      found.forEach(function (m) { var n = parseFloat(m.replace(/[^\d,]/g, '').replace(',', '.')); if (n < min) { min = n; best = m; } });
+      return best || t.trim();
+    }
     // 2.ª linha: o que vai ser adicionado (pack + preço, ou variante + preço)
     function summary() {
       var opt = document.querySelector('#oneofone-sup .oneofone-sup-opt--active');
@@ -67,7 +75,7 @@
           if (variant && variant.title !== 'Default Title') label = variant.title.replace(/\s*\([^)]*\)/g, '').split(' / ').join(' · ');
         } catch (e) {}
       }
-      return [label, price].filter(Boolean).join(' · ');
+      return [label, finalPrice(price)].filter(Boolean).join(' · ');
     }
     var queued = false;
     function update() {

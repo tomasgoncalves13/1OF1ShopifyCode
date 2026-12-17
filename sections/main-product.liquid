@@ -1141,6 +1141,15 @@
 
 }
 </style>
+<style>
+/* Botão principal: mesmo pulsar + brilho da Caneleira Embutida (nas páginas sem o picker próprio) */
+product-info .product-form__submit:not(:disabled) { background-image: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .6) 50%, transparent 58%); background-size: 300% 100%; background-repeat: no-repeat; animation: oneofone-main-pulse 3.9s ease-in-out infinite, oneofone-main-fade 3.9s ease-in-out infinite; }
+product-info .product-form__submit { line-height: 1.4857; }
+product-info .product-form__submit:hover:not(:disabled) { background-color: #fff304 !important; color: #000 !important; transform: translate(1px, 1px); box-shadow: 1px 1px #000 !important; }
+@keyframes oneofone-main-pulse { 0% { transform: scale(1); } 30.8% { transform: scale(1.022); } 61.5%, 100% { transform: scale(1); } }
+@keyframes oneofone-main-fade { 0% { background-position: 100% 0; } 61.5%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { product-info .product-form__submit { animation: none !important; background-image: none !important; } }
+</style>
 
 {%- when 'buy_buttons' -%}
   {% unless product.handle == 'grip-socks' or product.handle == 'kids-pro-grip-socks' or product.handle == 'pro-grip-socks' %}

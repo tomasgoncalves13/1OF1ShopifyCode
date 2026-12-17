@@ -142,7 +142,7 @@
         "custom_liquid_7XEWVF": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": ""
+            "custom_liquid": "{% render '1of1-sleeve-size-guide' %}"
           }
         },
         "buy_buttons": {
