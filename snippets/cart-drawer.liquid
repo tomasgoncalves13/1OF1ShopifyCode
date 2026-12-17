@@ -1893,7 +1893,7 @@ cart-drawer cart-drawer-items:not(:has(.cart-upsells)) { padding-bottom: 16px; b
   %}
   const GIFT_TIERS = [
     /* meias: Branco EU 40-48 (adulto) / Branco EU 36-40 (criança) */
-    { key: 'socks', min: 100, adult: 55341001965902, kids: 59226837025102, ids: [55341001965902, 59226837025102] },
+    { key: 'socks', min: 100, adult: 55341001965902, kids: 59226837025102, ids: [{{ all_products['pro-grip-socks'].variants | map: 'id' | join: ',' }}] },
     {%- for pair in bf_pairs -%}
       {%- assign parts = pair | split: '|' -%}
       {%- assign pa = all_products[parts[1]] -%}
