@@ -114,11 +114,21 @@
 </div>
 
 <style>
-  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
-  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
   @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
@@ -128,7 +138,7 @@
   .oneofone-lvlup--{{ uid }} {
     padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
     background: {{ section.settings.bg_color }};
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
   }
   .oneofone-lvlup--{{ uid }} .oneofone-lvlup__inner {
     max-width: 1500px;
@@ -136,7 +146,7 @@
     padding: 0 24px;
   }
   .oneofone-lvlup--{{ uid }} .oneofone-lvlup__heading {
-    font-family: 'PoppinsExtraBold', sans-serif !important;
+    font-family: 'MontserratExtraBold', sans-serif !important;
     font-size: 24px;
     line-height: 1.05;
     margin: 0 0 28px;
@@ -190,14 +200,15 @@
   }
   .oneofone-lvlup--{{ uid }} .oneofone-lvlup__tag {
     position: absolute; top: 16px; left: 16px;
-    background: linear-gradient(135deg, #fb770f, #ffba06);
+    background: #000;
+    border: 1px solid #fff304;
     font-family: 'MontserratExtraBold', sans-serif !important;
-    color: #fff;
+    color: #fff304;
     text-transform: uppercase;
     font-size: 10px;
     letter-spacing: 0.06em;
     padding: 6px 12px; border-radius: 999px;
-    box-shadow: 0 3px 12px #fb770f52;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
     overflow: hidden;
     isolation: isolate;
   }
@@ -206,7 +217,7 @@
     position: absolute;
     top: 0; bottom: 0; left: 0;
     width: 55%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 243, 4, 0.55), transparent);
     transform: translateX(-120%);
     animation: oneofone-lvlup-tag-shine 2.4s ease-in-out infinite;
     pointer-events: none;
@@ -220,7 +231,7 @@
     display: flex; flex-direction: column; gap: 14px;
   }
   .oneofone-lvlup--{{ uid }} .oneofone-lvlup__title {
-    font-family: 'PoppinsExtraBold', sans-serif !important;
+    font-family: 'MontserratExtraBold', sans-serif !important;
     font-size: clamp(22px, 2vw, 32px);
     margin: 0;
     color: #fff;
@@ -231,13 +242,13 @@
   .oneofone-lvlup--{{ uid }} .oneofone-lvlup__button {
     align-self: flex-start;
     display: inline-block;
-    padding: 12px 22px;
+    padding: 12px 26px;
     background: {{ section.settings.button_bg }};
     color: {{ section.settings.button_color }};
-    border-radius: 12px;
-    font-family: 'PoppinsBold', sans-serif;
+    border-radius: 999px;
+    font-family: 'MontserratExtraBold', sans-serif;
     font-size: 12px;
-    letter-spacing: 0.08em; text-transform: uppercase;
+    letter-spacing: 0.1px; text-transform: uppercase;
     transition: transform .2s ease, background .2s ease;
   }
   .oneofone-lvlup--{{ uid }} .oneofone-lvlup__card:hover .oneofone-lvlup__button {
@@ -391,7 +402,7 @@
       "type": "color",
       "id": "button_bg",
       "label": "Fundo do botão",
-      "default": "#ffffff"
+      "default": "#fff304"
     },
     {
       "type": "color",

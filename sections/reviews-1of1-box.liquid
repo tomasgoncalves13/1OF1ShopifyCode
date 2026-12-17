@@ -8,17 +8,17 @@
     {%- assign review_names = "Pedro Ramos,Carla Micaela,Afonso Moura,Tiago Campas,Tiago Rosa,Rui Lebre" | split: "," -%}
 
 {%- assign review_images = "
-https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nome_1_e764f1ea-7bd0-4e4b-a58f-4119b6cc99eb.png?v=1766841149,
+https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nome_1_e764f1ea-7bd0-4e4b-a58f-4119b6cc99eb.png?v=1766841149&width=800,
 https://cdn.shopify.com/s/files/1/0907/8472/7374/files/6_e66f88ce-3be9-49d4-841c-4da6f6b83db1.png?v=1766841024,
 https://cdn.shopify.com/s/files/1/0907/8472/7374/files/IMG_9946.jpg?v=1766789489,
 https://cdn.shopify.com/s/files/1/0907/8472/7374/files/10_3a7007b8-8f46-4a20-ae78-5988bfd06c64.png?v=1766841024,
 https://cdn.shopify.com/s/files/1/0907/8472/7374/files/9_3d69b63b-1ade-4bb2-95ab-972217327aa7.png?v=1766841024,
-https://cdn.shopify.com/s/files/1/0907/8472/7374/files/8_28135218-8a7d-4954-8a1f-94d1dca07d93.png?v=1766841024
+https://cdn.shopify.com/s/files/1/0907/8472/7374/files/8_28135218-8a7d-4954-8a1f-94d1dca07d93.png?v=1766841024&width=800
 
 " | split: "," -%}
 
 
-    {%- assign author_images = "https://cdn.shopify.com/s/files/1/0907/8472/7374/files/587778925_18418272736114561_5562695037590276611_n.jpg?v=1766763251,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/468353936_10160764819009646_4989448966034454864_n.jpg?v=1766763251,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/WhatsApp_Image_2025-12-26_at_15.19.41.jpg?v=1766763253,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/547763259_18384705229123518_6389558453401531268_n.jpg?v=1766763251,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/SnapInsta.to_241821491_540792870327119_4112143861675249692_n.jpg?v=1766763252,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/468832735_8725440484189575_8180509570370854917_n.jpg?v=1767117886" | split: "," -%}
+    {%- assign author_images = "https://cdn.shopify.com/s/files/1/0907/8472/7374/files/587778925_18418272736114561_5562695037590276611_n.jpg?v=1766763251,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/468353936_10160764819009646_4989448966034454864_n.jpg?v=1766763251,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/WhatsApp_Image_2025-12-26_at_15.19.41.jpg?v=1766763253&width=800,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/547763259_18384705229123518_6389558453401531268_n.jpg?v=1766763251,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/SnapInsta.to_241821491_540792870327119_4112143861675249692_n.jpg?v=1766763252,https://cdn.shopify.com/s/files/1/0907/8472/7374/files/468832735_8725440484189575_8180509570370854917_n.jpg?v=1767117886" | split: "," -%}
 
     {%- assign review_texts = "
 Uso em todos os treinos e jogos e finalmente consigo jogar sem distrações. Ficam sempre no sítio e não incomodam nada.
@@ -84,19 +84,18 @@ Já é o meu segundo par e estou a adorar. Sinto-me livre e seguro, já não con
 
 <style>
 @font-face {
-  font-family: 'PoppinsRegular';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Poppins-Regular.ttf?v=1753909133') format('truetype');
+  font-family: 'Montserratregular';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'PoppinsMedium';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratMedium';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
 }
 
-@font-face {
-  font-family: 'PoppinsLight';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype');
-}
+
 
 /* ===== REVIEWS 1OF1 BOX (ISOLADO) ===== */
 .reviews-1of1-box {
@@ -117,7 +116,7 @@ Já é o meu segundo par e estou a adorar. Sinto-me livre e seguro, já não con
 
 .reviews-1of1-box__headline h2 {
   text-align: center;
-  font-family: 'PoppinsRegular', sans-serif;
+  font-family: 'Montserratregular', sans-serif;
   font-size: 22px;
   margin-bottom: 25px;
 }
@@ -157,7 +156,7 @@ Já é o meu segundo par e estou a adorar. Sinto-me livre e seguro, já não con
 
 .reviews-1of1-box__item p {
   padding: 0 12px;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 14px;
   line-height: 1.4;
   margin-bottom: 5px;
@@ -172,7 +171,7 @@ Já é o meu segundo par e estou a adorar. Sinto-me livre e seguro, já não con
   grid-template-columns: 40px 1fr;
   gap: 10px;
   align-items: center;
-  font-family: 'PoppinsRegular', sans-serif;
+  font-family: 'Montserratregular', sans-serif;
 }
 
 .reviews-1of1-box__author img {
@@ -187,7 +186,7 @@ Já é o meu segundo par e estou a adorar. Sinto-me livre e seguro, já não con
   margin: 0;
   padding-right: 15px;
   font-size: 13px;
-  font-family: 'PoppinsRegular', sans-serif;
+  font-family: 'Montserratregular', sans-serif;
 }
 
 /* MOBILE */

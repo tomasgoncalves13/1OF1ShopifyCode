@@ -12,6 +12,68 @@
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
 <style>
+/* Fontes do tema (obrigatório em cada secção) */
+@font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+@font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+@font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+@font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Montserratregular';   src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype'); font-display: swap; }
+
+/* Cada fonte já é um peso fixo: o browser não deve "engordar" a letra (negrito falso) */
+cart-drawer, cart-drawer * { font-synthesis: none; }
+/* Carrinho todo em Montserrat: preços e botões vinham do tema global em Montserratregular */
+cart-drawer .price, cart-drawer .price *, cart-drawer .cart-item__old-price { font-family: 'MontserratSemiBold', sans-serif !important; }
+cart-drawer button, cart-drawer .button { font-family: 'MontserratBold', sans-serif !important; }
+cart-drawer .cart-item__name, cart-drawer .upsell-title, cart-drawer .upsell-title * { font-family: 'MontserratSemiBold', sans-serif !important; }
+cart-drawer .cart-item__name { font-size: 13px !important; line-height: 1.35 !important; }
+/* Linha do produto estilo Flair */
+cart-drawer .cart-item__totals { pointer-events: auto; align-items: flex-start; justify-content: flex-end; }
+.cart-drawer .cart-item { grid-template-columns: 1fr 1fr 1fr 28px; }
+/* Lixo: à altura da 1.ª linha do título e encostado à direita sem cortar */
+cart-drawer .cart-item__totals { position: relative; }
+cart-drawer .oneofone-ci-remove { position: absolute; top: 17px; right: 0; pointer-events: auto; }
+cart-drawer .oneofone-ci-remove .cart-remove-button { margin: 0 !important; padding: 0 !important; min-width: 0 !important; min-height: 0 !important; width: calc(28px + 1rem); height: 20px; display: flex; justify-content: center; align-items: center; }
+cart-drawer .oneofone-ci-remove .cart-remove-button .svg-wrapper { width: 18px; height: 18px; }
+cart-drawer .cart-item__quantity-wrapper { width: 100%; justify-content: space-between; align-items: flex-end !important; gap: 10px; flex-wrap: nowrap !important; }
+/* Preço + POUPA empilhados; a quantidade tem a mesma altura do conjunto */
+cart-drawer .oneofone-ci-prices { margin-left: auto; position: relative; top: -1px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 3px; }
+cart-drawer .cart-item__quantity-wrapper { height: auto !important; min-height: 32px; }
+/* Linha da quantidade + preço encostada ao fundo da imagem */
+.cart-drawer .cart-item__quantity { align-self: end; }
+.cart-drawer .cart-item__quantity .cart-item__error { margin-top: 0; }
+/* Quantidade estilo Flair: contorno, maior, premium 1OF1 */
+cart-drawer .quantity.cart-quantity { width: 94px; height: 32px; min-height: 32px; border: 1px solid #ddd !important; border-radius: 8px; overflow: hidden; background: #fff; flex: 0 0 auto; }
+cart-drawer .quantity.cart-quantity .quantity__button { width: 30px; height: 100%; background: #fff; color: #111; border: 0 !important; transition: background .15s; }
+cart-drawer .quantity.cart-quantity .quantity__button:hover, cart-drawer .quantity.cart-quantity .quantity__button:focus, cart-drawer .quantity.cart-quantity .quantity__button:active { background: #fff; }
+cart-drawer .quantity.cart-quantity .quantity__button.disabled, cart-drawer .quantity.cart-quantity .quantity__button:disabled { background: #fff; opacity: .35; }
+cart-drawer .quantity.cart-quantity .svg-wrapper svg { width: 10px; height: 10px; fill: #111; color: #111; }
+cart-drawer .quantity.cart-quantity .quantity__input { font-family: 'MontserratMedium', sans-serif !important; font-size: 13px; color: #111; border-left: 1px solid #eee !important; border-right: 1px solid #eee !important; height: 100%; }
+/* Prendas: seletor de tamanho compacto e o preço + POUPA ao lado, na mesma linha */
+cart-drawer .cart-item__quantity-wrapper .gift-size-picker { flex: 0 1 auto; min-width: 0; margin: 0 !important; }
+cart-drawer .cart-item__quantity-wrapper .oneofone-ci-prices { flex: 0 0 auto; }
+cart-drawer .cart-item__quantity-wrapper .gift-size-picker__select { width: auto; max-width: 100%; min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; font-size: 12px !important; height: 32px; min-height: 32px; padding: 0 24px 0 9px !important; border: 1px solid #ddd !important; border-radius: 8px !important; background-position: right 8px center !important; }
+cart-drawer .oneofone-ci-prices__row { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; line-height: 1.1; }
+cart-drawer .oneofone-ci-prices__now { font-family: 'MontserratSemiBold', sans-serif !important; font-size: 11.5px; color: #111; }
+cart-drawer .oneofone-ci-prices__now.is-sale { color: #D71239; }
+cart-drawer s.oneofone-ci-prices__was { font-family: 'Montserratregular', sans-serif !important; font-size: 10px !important; color: #8a8a8a !important; }
+cart-drawer .oneofone-ci-save { display: inline-block; background: #D71239; color: #fff; font-family: 'MontserratSemiBold', sans-serif !important; font-size: 9.5px; letter-spacing: .02em; text-transform: uppercase; line-height: 1; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
+
+
 
   /* === FONT FAMILY APENAS NO CART DRAWER === */
 cart-drawer,
@@ -21,7 +83,7 @@ cart-drawer div,
 cart-drawer li,
 cart-drawer td,
 cart-drawer th {
-  font-family: 'PoppinsMedium', sans-serif !important;
+  font-family: 'MontserratMedium', sans-serif !important;
 }
 
   .drawer {
@@ -122,7 +184,7 @@ cart-drawer th {
 
 
       <cart-drawer-items
-        class="{% if cart == empty %}is-empty {% endif %}{% if cart.total_price < 4000 %}cart-drawer-items--no-delivery{% endif %}"
+        class="{% if cart == empty %}is-empty {% endif %}{% if cart.total_price < 5000 %}cart-drawer-items--no-delivery{% endif %}"
       >
         <form
           action="{{ routes.cart_url }}"
@@ -153,56 +215,9 @@ cart-drawer th {
   </span>
 </div>
 
-{% assign free_shipping_threshold_cents = 4000 %}
-{% assign cart_total_cents = cart.total_price %}
-{% assign progress = cart_total_cents | times: 100.0 | divided_by: free_shipping_threshold_cents %}
-{% if progress > 100 %}
-  {% assign progress = 100 %}
-{% endif %}
-{% assign remaining_cents = free_shipping_threshold_cents | minus: cart_total_cents %}
-{% if remaining_cents < 0 %}
-  {% assign remaining_cents = 0 %}
-{% endif %}
-{% assign remaining_amount = remaining_cents | money %}
-
-<div class="cart-progress-texts">
-  {% if cart_total_cents >= free_shipping_threshold_cents %}
-    <p>{{ 'cart_progress.free_shipping_unlocked' | t }}</p>
-  {% else %}
-    <p>{{ 'cart_progress.add_amount_free_shipping' | t: amount: remaining_amount }}</p>
-  {% endif %}
-</div>
-
-<div class="cart-progress-bar">
-  <div class="cart-progress-bar-container">
-
-    <!-- BARRA -->
-    <div class="cart-progress-bar__line">
-      <div
-        class="cart-progress__bar__progress"
-        style="width: {{ progress }}%;"
-      ></div>
-    </div>
-
-    <!-- ÍCONES -->
-    <div class="cart-progress-bar__icon-wrapper">
-      <div class="cart-progress-bar__item" style="left:50%;">
-        <div class="cart-progress-bar__icon">
-          <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nome_00641e79-e1ef-41db-bcdb-002af8c84355.png?v=1778291497">
-        </div>
-        <p>{{ 'cart_progress.gift_1' | t }}<br>{{ 'cart_progress.gift_2' | t }}</p>
-      </div>
-
-      <div class="cart-progress-bar__item" style="left:100%;">
-        <div class="cart-progress-bar__icon">
-          <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nom2e.png?v=1778291496">
-        </div>
-        <p>{{ 'cart_progress.free_shipping_1' | t }}<br>{{ 'cart_progress.free_shipping_2' | t }}</p>
-      </div>
-    </div>
-
-  </div>
-</div>
+{%- comment -%} Escalão de envio grátis: usado mais abaixo no drawer. Tem de coincidir com o do snippet cart-goals-bar. {%- endcomment -%}
+{% assign free_shipping_threshold_cents = 5000 %}
+{%- render 'cart-goals-bar' -%}
 
 </div>
 
@@ -220,7 +235,7 @@ cart-drawer th {
 }
 
 .custom-empty-cart .cart__empty-text{
-    font-family: 'PoppinsMedium', sans-serif !important;
+    font-family: 'MontserratMedium', sans-serif !important;
     font-size: 26px;
   letter-spacing:.06em;
   margin:0;
@@ -235,7 +250,7 @@ cart-drawer th {
     box-shadow: none !important;
     COLOR: #000;
     background: linear-gradient(135deg, #ffe304, #fff304);
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
     font-size: 1.6rem !important;
     letter-spacing: .1rem !important;
     line-height: calc(1 + .2 / var(--font-body-scale));
@@ -260,7 +275,7 @@ cart-drawer .discounts__discount {
   border-radius: 4px;
   padding: 3px 8px;
   font-size: 11px;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
 
   /* 🔧 alinhamento igual ao badge NATAL */
   display: inline-flex;
@@ -303,94 +318,161 @@ cart-drawer .discounts__discount svg path {
   width: 15px !important;
   height: 15px !important;
 }
-.cart-progress-bar-container {
-  padding: 0 30px;
-  margin-bottom: 0;
-  width: 100%;
+/* ===== BARRA DE OBJETIVOS BLACK FRIDAY ===== */
+.oneofone-rw {
+  --rw-node: 38px;
+  padding: 10px 30px 4px;
   box-sizing: border-box;
-}
-
-.cart-progress-bar {
-  position: relative;
   width: 100%;
-  margin: 30px 40px;
-  margin-bottom: 0;
-  height: 30px;
 }
-
-/* BARRA BASE */
-.cart-progress-bar__line {
-  height: 8px;
-  width: 100%;
-  background: #DCDCDC;
-  border-radius: 999px;
-  overflow: hidden;
+.oneofone-rw__msg {
+  text-align: center;
+  font-family: 'MontserratSemiBold', sans-serif !important;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #000;
+  margin: 0 0 8px;
+  min-height: 18px;
+}
+.oneofone-rw__amt {
+  font-family: 'MontserratBold', sans-serif !important;
+  color: #D71239;
+  white-space: nowrap;
+}
+/* Valor que falta: laranja sólido (o laranja base do GRÁTIS da meia) */
+.oneofone-rw__amt { color: #ff7a00; }
+.oneofone-rw__reward {
+  font-family: 'MontserratBold', sans-serif !important;
+  font-weight: 700;
+  color: #000;
+}
+.oneofone-rw__steps {
   position: relative;
-  transform: translateY(-120%);
+  margin: 0 20px;
+  height: 104px;
 }
-
-.cart-progress__bar__progress {
-    display: block !important;
-    height: 100% !important;
-    background: linear-gradient(135deg, #ffe304, #fff304);
-    border-radius: 999px !important;
-    position: relative;
-    z-index: 4;
-}
-
-/* ÍCONES */
-.cart-progress-bar__icon-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.cart-progress-bar__item {
+.oneofone-rw__track {
   position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  left: 0;
+  right: 0;
+  top: calc(16px + 6px + (var(--rw-node) / 2) - 4px);
+  height: 8px;
+  background: #d4d4d4;
+  border-radius: 999px;
+}
+.oneofone-rw__fill {
+  display: block !important; /* o tema esconde div:empty */
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #000;
+  border-radius: 999px;
+  transition: width .5s cubic-bezier(.3, .8, .3, 1);
+}
+.oneofone-rw__step {
+  position: absolute;
+  top: 0;
+  width: 76px;
+  margin-left: -38px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  z-index: 2;
-  line-height: 1.2;
+  z-index: 1;
 }
-
-.cart-progress-bar__icon {
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    border: 2px solid #ffe304;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.oneofone-rw__price {
+  height: 16px;
+  line-height: 16px;
+  margin-bottom: 6px;
+  font-family: 'MontserratBold', sans-serif !important;
+  font-size: 13px;
+  color: #909090;
+  white-space: nowrap;
 }
-
-.cart-progress-bar__icon img {
-  width: 70%;
-  height: 70%;
+.oneofone-rw__node {
+  position: relative;
+  width: var(--rw-node);
+  height: var(--rw-node);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #b3b3b3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.oneofone-rw__img {
+  width: 22px;
+  height: 22px;
   object-fit: contain;
+  filter: grayscale(1) opacity(.6);
+  transition: filter .3s;
 }
-
-.cart-progress-bar__item p {
-  margin: 0;
-  font-size: 10px;
-  font-family: 'PoppinsMedium', sans-serif !important;
-  text-align: center;
-  line-height: 1.1;
-  color: #000;
+.oneofone-rw__img--photo {
+  width: calc(var(--rw-node) - 8px);
+  height: calc(var(--rw-node) - 8px);
+  border-radius: 50%;
+  object-fit: cover;
 }
-
-/* TEXTO */
-.cart-progress-texts p {
+.oneofone-rw__ok {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #01b87b;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.oneofone-rw__name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+  font-family: 'MontserratMedium', sans-serif !important;
   font-size: 11px;
-  color: #000;
+  line-height: 1.2;
   text-align: center;
-  margin-top: 12px;
-  margin-bottom: -9px;
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  color: #909090;
+}
+.oneofone-rw__line { display: block; white-space: nowrap; }
+/* Objetivo alcançado */
+.oneofone-rw__step.is-done .oneofone-rw__node { background: #fff304; border-color: #000; }
+.oneofone-rw__step.is-done .oneofone-rw__img { filter: none; }
+.oneofone-rw__step.is-done .oneofone-rw__ok { display: flex; }
+.oneofone-rw__step.is-done .oneofone-rw__price,
+.oneofone-rw__step.is-done .oneofone-rw__name { color: #000; }
+/* Próximo objetivo: a brilhar e a pulsar */
+.oneofone-rw__step.is-next .oneofone-rw__node {
+  border-color: #000;
+  animation: oneofone-rw-ring 1.8s ease-out infinite, oneofone-rw-bump 1.8s ease-in-out infinite;
+}
+.oneofone-rw__step.is-next .oneofone-rw__img { filter: none; }
+.oneofone-rw__step.is-next .oneofone-rw__price,
+.oneofone-rw__step.is-next .oneofone-rw__name { color: #000; }
+@keyframes oneofone-rw-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 243, 4, .95), 0 0 10px 2px rgba(255, 243, 4, .8); }
+  70%  { box-shadow: 0 0 0 11px rgba(255, 243, 4, 0), 0 0 10px 2px rgba(255, 243, 4, .8); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 243, 4, 0), 0 0 10px 2px rgba(255, 243, 4, .8); }
+}
+@keyframes oneofone-rw-bump {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@media (max-width: 760px) {
+  /* Telemóvel: mesmo tamanho dos círculos e das fotos que no PC; só se aperta a margem lateral */
+  .oneofone-rw { padding: 8px 16px 2px; }
+  .oneofone-rw__msg { font-size: 12px; }
+  .oneofone-rw__steps { margin: 0 20px; }
+  .oneofone-rw__price { font-size: 12px; }
+  .oneofone-rw__name { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oneofone-rw__fill, .oneofone-rw__node { transition: none !important; }
+  .oneofone-rw__step.is-next .oneofone-rw__node { animation: none !important; }
 }
 
 /* ===== QUANTITY INPUT CUSTOM - BOTÕES QUADRADOS PEQUENOS AJUSTADO ===== */
@@ -535,7 +617,7 @@ cart-drawer .discounts__discount svg path {
                       assign sock_qty = 0
                       for it in cart.items
                         assign it_handle = '|' | append: it.product.handle | append: '|'
-                        if sock_handles contains it_handle and it.properties['_1of1_gift'] == blank
+                        if sock_handles contains it_handle and it.properties['_1of1_gift'] == blank and it.final_line_price > 0
                           assign sock_qty = sock_qty | plus: it.quantity
                         endif
                       endfor
@@ -543,7 +625,7 @@ cart-drawer .discounts__discount svg path {
                       assign merged_seen = '|'
                     -%}
                     {%- for item in cart.items -%}
-                      {%- if sock_qty >= 4 and item.properties['_1of1_gift'] == blank -%}
+                      {%- if sock_qty >= 4 and item.properties['_1of1_gift'] == blank and item.final_line_price > 0 -%}
                         {%- assign item_handle = '|' | append: item.product.handle | append: '|' -%}
                         {%- if sock_handles contains item_handle -%}
                           {%- unless sock_pack_rendered -%}
@@ -553,11 +635,11 @@ cart-drawer .discounts__discount svg path {
                           {%- continue -%}
                         {%- endif -%}
                       {%- endif -%}
-                      {%- comment -%} Mesma variante partida em várias linhas pelo Shopify: mostrar como uma só {%- endcomment -%}
-                      {%- if item.properties['_1of1_gift'] == blank -%}
+                      {%- comment -%} Mesma variante partida em várias linhas pelo Shopify: mostrar como uma só (as unidades grátis ficam à parte) {%- endcomment -%}
+                      {%- if item.properties['_1of1_gift'] == blank and item.final_line_price > 0 -%}
                         {%- assign same_lines = 0 -%}
                         {%- for it in cart.items -%}
-                          {%- if it.variant.id == item.variant.id and it.properties['_1of1_gift'] == blank -%}
+                          {%- if it.variant.id == item.variant.id and it.properties['_1of1_gift'] == blank and it.final_line_price > 0 -%}
                             {%- assign same_lines = same_lines | plus: 1 -%}
                           {%- endif -%}
                         {%- endfor -%}
@@ -570,11 +652,35 @@ cart-drawer .discounts__discount svg path {
                           {%- continue -%}
                         {%- endif -%}
                       {%- endif -%}
+                      {%- liquid
+  comment
+    Brinde coberto pelo desconto na encomenda do seu escalão (ex.: "Meias Grátis (+60€)"): mostra-se a 0 € / GRÁTIS
+  endcomment
+  assign gift_free = false
+  if item.properties['_1of1_gift'] != blank
+    case item.properties['_1of1_gift']
+      when 'airflow'
+        assign gift_title = 'Airflow Grátis (+'
+      when 'mini'
+        assign gift_title = 'Mini Caneleiras Grátis (+'
+      else
+        assign gift_title = 'Meias Grátis (+'
+    endcase
+    if item.final_line_price == 0
+      assign gift_free = true
+    endif
+    for gift_discount in cart.cart_level_discount_applications
+      if gift_discount.title contains gift_title
+        assign gift_free = true
+      endif
+    endfor
+  endif
+-%}
                       <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item" role="row">
                         <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
                           {% if item.image %}
                             {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
-                            <a href="{{ item.url }}" class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
+                            <a {% if item.properties['_1of1_gift'] == blank %}href="{{ item.url }}"{% else %}aria-disabled="true"{% endif %} class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
                             <img
                               class="cart-item__image"
                               src="{{ item.image | image_url: width: 300 }}"
@@ -591,7 +697,7 @@ cart-drawer .discounts__discount svg path {
                             <p class="caption-with-letter-spacing light">{{ item.product.vendor }}</p>
                           {%- endif -%}
 
-                          <a href="{{ item.url }}" class="cart-item__name h4 break">
+                          <a {% if item.properties['_1of1_gift'] == blank %}href="{{ item.url }}"{% else %}aria-disabled="true"{% endif %} class="cart-item__name h4 break">
                             {{- item.product.title | escape -}}
                           </a>
 
@@ -626,7 +732,7 @@ cart-drawer .discounts__discount svg path {
                             or item.properties.size != 0
                             or item.selling_plan_allocation != null
                           -%}
-{% unless item.product.tags contains "Meias Grip Grátis" %}
+{%- comment -%} Prendas: sem a linha da variante (o seletor de tamanho já a mostra) {%- endcomment -%}{% unless item.product.tags contains "Meias Grip Grátis" or item.properties['_1of1_gift'] != blank %}
 <dl>
   <div class="product-option">
     <dd>
@@ -680,75 +786,54 @@ cart-drawer .discounts__discount svg path {
 {% assign price = item.variant.price %}
 {% assign final_price = item.final_price %}
 
-{% if final_price == 0 or price == 0 or item.price == 0 %}
-  <div class="badge-carrinho badge-carrinho--gratis" style="{% if cart.item_count > 1 %}margin-top:6px !important;{% else %}margin-top:0 !important;{% endif %}">
-    <span class="badge-carrinho__shine" data-text="GRÁTIS">GRÁTIS</span>
+{% if final_price == 0 or price == 0 or item.price == 0 or gift_free %}
+  {%- assign free_label = 'GRÁTIS' -%}
+  {%- assign meia_gratis = false -%}
+  {%- if item.properties['_1of1_gift'] != blank -%}
+    {%- case item.properties['_1of1_gift'] -%}
+      {%- when 'airflow' -%}{%- assign free_label = 'DESBLOQUEADO 75€' -%}
+      {%- when 'mini' -%}{%- assign free_label = 'DESBLOQUEADO 100€' -%}
+      {%- else -%}{%- assign meia_gratis = true -%}
+    {%- endcase -%}
+  {%- endif -%}
+  {%- for allocation in item.line_level_discount_allocations -%}
+    {%- assign alloc_title = allocation.discount_application.title | downcase -%}
+    {%- if alloc_title contains 'leva 3' -%}{%- assign free_label = 'COMPRA 2, LEVA 1 GRÁTIS' -%}{%- endif -%}
+  {%- endfor -%}
+  <div class="badge-carrinho badge-carrinho--gratis{% if meia_gratis %} badge-carrinho--meia{% endif %}" style="{% if cart.item_count > 1 %}margin-top:6px !important;{% else %}margin-top:0 !important;{% endif %}">
+    <span class="badge-carrinho__shine" data-text="{{ free_label }}">{{ free_label }}</span>
   </div>
 {% elsif compare_price and compare_price > price and item.product.handle == 'shin-pad-sleeve' or compare_price and compare_price > price and item.product.handle == 'kids-built-in-shin-pads' %}
   {% assign discount = compare_price | minus: price | times: 100 | divided_by: compare_price | round %}
-  <div class="badge-carrinho" style="{% if cart.item_count > 1 %}margin-top:6px !important;{% else %}margin-top:0 !important;{% endif %}">
+  <div class="badge-carrinho badge-carrinho--desconto" style="{% if cart.item_count > 1 %}margin-top:6px !important;{% else %}margin-top:0 !important;{% endif %}">
     50% DESCONTO
   </div>
-{% elsif item.product.handle == 'mini-shin-pads' or item.product.handle contains 'airflow' %}
-  {%- assign same_product_qty = 0 -%}
-  {%- for it in cart.items -%}
-    {%- if it.product.handle == item.product.handle and it.properties['_1of1_gift'] == blank -%}
-      {%- assign same_product_qty = same_product_qty | plus: it.quantity -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if same_product_qty >= 2 -%}
-    <div class="badge-carrinho" style="margin-top:6px !important;">
-      {%- if item.product.handle == 'mini-shin-pads' -%}PACK 2 MINI{%- else -%}PACK 2 AIRFLOW{%- endif -%}
-    </div>
-  {%- endif -%}
 {% endif %}
 
                         </td>
 
 <td class="cart-item__totals right" role="cell" headers="CartDrawer-ColumnTotal">
   {%- render 'loading-spinner' -%}
-  <div class="cart-item__price-wrapper">
-    {%- assign compare_unit = item.variant.compare_at_price -%}
-    {%- assign final_unit = item.final_price -%}
-    {%- assign compare_total = compare_unit | times: item.quantity -%}
-    {%- assign final_total = item.final_line_price -%}
-
-    {%- if compare_total > final_total -%}
-      <div class="cart-item__discounted-prices">
-        <span class="visually-hidden">
-          {{ 'products.product.price.regular_price' | t }}
-        </span>
-        <s class="cart-item__old-price price price--end">
-          {{ compare_total | money }}
-        </s>
-        <span class="visually-hidden">
-          {{ 'products.product.price.sale_price' | t }}
-        </span>
-        <span class="price price--end">
-          {{ final_total | money }}
-        </span>
-      </div>
-    {%- else -%}
-      <span class="price price--end">
-        {{ final_total | money }}
-      </span>
-    {%- endif -%}
-
-    {%- if item.variant.available and item.unit_price_measurement -%}
-      <div class="unit-price caption">
-        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-        {%- if compare_unit > final_unit -%}
-          <s>{{ compare_unit | money }}</s>
-        {%- endif -%}
-        <span>{{ final_unit | money }}</span>
-        <span aria-hidden="true">/</span>
-        <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
-        {%- if item.unit_price_measurement.reference_value != 1 -%}
-          {{- item.unit_price_measurement.reference_value -}}
-        {%- endif -%}
-        {{ item.unit_price_measurement.reference_unit }}
-      </div>
-    {%- endif -%}
+  {%- comment -%} Como a Flair: lixo no canto superior direito; os preços passaram para baixo do nome {%- endcomment -%}
+  <div class="oneofone-ci-remove">
+                              {%- comment -%} Prendas grátis não se podem tirar: sem botão de remover {%- endcomment -%}
+                              {%- unless item.properties['_1of1_gift'] != blank -%}
+                              <cart-remove-button
+                                id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
+                                data-index="{{ item.index | plus: 1 }}"
+                              >
+                                <button
+                                  type="button"
+                                  class="button button--tertiary cart-remove-button"
+                                  aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+                                  data-variant-id="{{ item.variant.id }}"
+                                >
+                                  <span class="svg-wrapper">
+                                    {{- 'icon-remove.svg' | inline_asset_content -}}
+                                  </span>
+                                </button>
+                              </cart-remove-button>
+                              {%- endunless -%}
   </div>
 </td>
 
@@ -780,9 +865,15 @@ cart-drawer .discounts__discount svg path {
                                   data-current-variant="{{ item.variant.id }}"
                                 >
                                   {%- for v in item.product.variants -%}
-                                    {%- if v.option1 == item.variant.option1 and v.available or v.id == item.variant.id -%}
+                                    {%- if item.properties['_1of1_gift'] == 'airflow' or item.properties['_1of1_gift'] == 'mini' -%}
+                                      {%- if v.available or v.id == item.variant.id -%}
+                                        <option value="{{ v.id }}"{% if v.id == item.variant.id %} selected{% endif %}>
+                                          {{- v.title -}}
+                                        </option>
+                                      {%- endif -%}
+                                    {%- elsif v.option1 == item.variant.option1 and v.available or v.id == item.variant.id -%}
                                       <option value="{{ v.id }}"{% if v.id == item.variant.id %} selected{% endif %}>
-                                        {{- v.option1 }} {{ v.option2 -}}
+                                        {{- v.option2 | default: v.option1 -}}
                                       </option>
                                     {%- endif -%}
                                   {%- endfor -%}
@@ -837,21 +928,20 @@ cart-drawer .discounts__discount svg path {
                                 </quantity-input>
                               </div>
                               {%- endif -%}
-                              <cart-remove-button
-                                id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
-                                data-index="{{ item.index | plus: 1 }}"
-                              >
-                                <button
-                                  type="button"
-                                  class="button button--tertiary cart-remove-button"
-                                  aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
-                                  data-variant-id="{{ item.variant.id }}"
-                                >
-                                  <span class="svg-wrapper">
-                                    {{- 'icon-remove.svg' | inline_asset_content -}}
-                                  </span>
-                                </button>
-                              </cart-remove-button>
+                              {%- comment -%} Como a Flair: preços à direita, na mesma linha da quantidade, e o POUPA num selo por baixo {%- endcomment -%}
+                              {%- assign l_compare = item.variant.compare_at_price | times: item.quantity -%}
+                              {%- if item.original_line_price > l_compare -%}{%- assign l_compare = item.original_line_price -%}{%- endif -%}
+                              {%- assign l_final = item.final_line_price -%}
+                              {%- if gift_free -%}{%- assign l_final = 0 -%}{%- endif -%}
+                              <div class="oneofone-ci-prices">
+                                <div class="oneofone-ci-prices__row">
+                                  <span class="oneofone-ci-prices__now{% if l_compare > l_final %} is-sale{% endif %}">{{ l_final | money }}</span>
+                                  {%- if l_compare > l_final -%}<s class="oneofone-ci-prices__was">{{ l_compare | money }}</s>{%- endif -%}
+                                </div>
+                                {%- if l_compare > l_final -%}
+                                  <span class="oneofone-ci-save">POUPA {{ l_compare | minus: l_final | money }}</span>
+                                {%- endif -%}
+                              </div>
                             </div>
                             {%- if has_qty_rules or has_vol_pricing -%}
                               <button
@@ -982,7 +1072,7 @@ cart-drawer .discounts__discount svg path {
                             {% if has_upsells %}
                               <div class="cart-upsells">
                                   <div class="upsells-header">
-                                        <span>{{ 'cart_upsell.title' | t }}</span>
+                                        {%- comment -%} Título conforme as vezes que o Leva 3 Paga 2 já está aplicado (= unidades grátis): 0 → Compra 2, Leva 1 Grátis; 1 → Compra 6, Leva 2 Grátis; 2+ → Completa a encomenda {%- endcomment -%}{%- assign l3p2_free = 0 -%}{%- for it in cart.items -%}{%- if it.final_line_price == 0 and it.properties['_1of1_gift'] == blank -%}{%- for al in it.line_level_discount_allocations -%}{%- assign al_t = al.discount_application.title | downcase -%}{%- if al_t contains 'leva 3' -%}{%- assign l3p2_free = l3p2_free | plus: it.quantity -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}<span>{%- if l3p2_free >= 2 -%}{{ 'cart_upsell.title' | t }}{%- elsif l3p2_free == 1 -%}Compra 6, Leva 2 Grátis{%- else -%}Compra 2, Leva 1 Grátis{%- endif -%}</span>
                                             </div>
 
                                                 <div class="upsells-slider">
@@ -1040,15 +1130,18 @@ cart-drawer .discounts__discount svg path {
 {% if cart.items.size > 0 %}
 <div class="fixed-checkout-footer">
 
-{% if cart.total_price >= free_shipping_threshold_cents %}
+{%- comment -%} Como a Dazur: a linha da entrega aparece sempre; abaixo do envio grátis diz "Calculado no checkout" {%- endcomment -%}
 <div class="entrega-carrinho-footer">
   <div class="entrega-carrinho-footer__label">
     <span>{{ 'cart_delivery.label' | t }}</span>
     <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/1_c6b9f526-4b73-4bbb-b775-fdf05f6785da.png?v=1765667649" alt="{{ 'cart_delivery.label' | t }}">
   </div>
-  <div class="entrega-carrinho-footer__price">{{ 'cart_delivery.free' | t }}</div>
+  {%- if cart.total_price >= free_shipping_threshold_cents -%}
+    <div class="entrega-carrinho-footer__price" style="text-transform:uppercase">{{ 'cart_delivery.free' | t }}</div>
+  {%- else -%}
+    <div class="entrega-carrinho-footer__price entrega-carrinho-footer__price--checkout">Calculado no checkout</div>
+  {%- endif -%}
 </div>
-{% endif %}
 
 
 
@@ -1173,7 +1266,7 @@ document.addEventListener('click', async (e) => {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
-  font-family: 'PoppinsBold', sans-serif !important;
+  font-family: 'MontserratBold', sans-serif !important;
   display: inline-block;
 }
 
@@ -1185,7 +1278,7 @@ document.addEventListener('click', async (e) => {
 
 .upsells-header {
   text-align: center;
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   font-size: 14px;
   margin-bottom: 6px;
   color: #000;
@@ -1245,7 +1338,7 @@ document.addEventListener('click', async (e) => {
   font-size: 13px;
   color: #000;
   text-decoration: none;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
 }
 
 .upsell-text-prices {
@@ -1270,7 +1363,7 @@ document.addEventListener('click', async (e) => {
 .upsell-price {
   font-size: 13px;
   color: #D71239;
-  font-family: 'PoppinsSemiBold', sans-serif;
+  font-family: 'MontserratSemiBold', sans-serif;
   margin: 0 !important;
   padding: 0 !important;
   line-height: 1 !important;
@@ -1298,7 +1391,7 @@ document.addEventListener('click', async (e) => {
 
 
   .subtotal-label {
-  font-family: 'PoppinsMedium', sans-serif !important;
+  font-family: 'MontserratMedium', sans-serif !important;
   font-size: 14px;
   color: #000;
   text-transform: uppercase;
@@ -1306,7 +1399,7 @@ document.addEventListener('click', async (e) => {
 }
 
 .subtotal-price {
-  font-family: 'PoppinsMedium', sans-serif !important;
+  font-family: 'MontserratMedium', sans-serif !important;
   font-size: 14px;
   color: #000;
   margin: 0;
@@ -1315,9 +1408,10 @@ document.addEventListener('click', async (e) => {
 .cart-drawer .badge-carrinho {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #fb770f 0%, #ffba06 100%);
-    box-shadow: 0 3px 12px rgba(251, 119, 15, 0.32);
-    color: #fff !important;
+    background: #000;
+    border: 1px solid #fff304 !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    color: #fff304 !important;
     padding: 3px 8px !important;
     border-radius: 4px !important;
     font-family: 'MontserratSemiBold', sans-serif !important;
@@ -1339,7 +1433,7 @@ document.addEventListener('click', async (e) => {
     left: -60%;
     width: 40%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 243, 4, 0.55), transparent);
     transform: skewX(-20deg);
     animation: badge-carrinho-slide-shimmer 4.5s ease-in-out infinite;
     pointer-events: none;
@@ -1356,16 +1450,37 @@ document.addEventListener('click', async (e) => {
     display: none !important;
 }
 
-/* Badge "GRÁTIS" — sem preenchimento, texto com brilho laranja a correr */
-.cart-drawer .badge-carrinho--gratis {
-    background: none !important;
-    box-shadow: none !important;
-    padding: 3px 2px !important;
-    position: relative;
+/* Prendas: o nome e a imagem não são links — sem sublinhado nem efeito ao passar o rato / tocar */
+a.cart-item__name[aria-disabled="true"], a.cart-item__link[aria-disabled="true"],
+a.oneofone-cart__name[aria-disabled="true"], a.oneofone-cart__media[aria-disabled="true"] {
+    text-decoration: none !important;
+    cursor: default !important;
+    pointer-events: none !important;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.cart-drawer .badge-carrinho--gratis::before {
-    display: none !important;
+/* Badge "50% DESCONTO": laranja antigo, mesmo formato dos outros selos */
+/* igual ao de antes da Black Friday: sem contorno, sombra laranja, cantos de 4px */
+.cart-drawer .badge-carrinho--desconto {
+    background: linear-gradient(135deg, #fb770f 0%, #ffba06 100%);
+    border: none !important;
+    box-shadow: 0 3px 12px rgba(251, 119, 15, 0.32);
+    color: #fff !important;
+    padding: 3px 8px !important;
+    border-radius: 4px !important;
+}
+.cart-drawer .badge-carrinho--desconto::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+}
+
+/* Badge "GRÁTIS" — igual aos outros selos: preto, letra e contorno amarelos */
+.cart-drawer .badge-carrinho--gratis {
+    padding: 3px 8px !important;
+    position: relative;
+    /* "GRÁTIS · LEVA 3 PAGA 2" é mais largo que a coluna do produto no telemóvel: não cortar, continua para a direita */
+    max-width: none !important;
+    width: max-content;
+    z-index: 1;
 }
 
 .cart-drawer .badge-carrinho__shine {
@@ -1376,14 +1491,37 @@ document.addEventListener('click', async (e) => {
     font-weight: 800;
     letter-spacing: 0.04em;
     line-height: 1;
+    color: #fff304;
+}
+
+.cart-drawer .badge-carrinho__shine::after {
+    display: none;
+}
+
+/* "GRÁTIS · LEVA 3 PAGA 2": mesma altura do selo 50% DESCONTO */
+.cart-drawer .badge-carrinho--gratis:not(.badge-carrinho--meia) .badge-carrinho__shine {
+    line-height: 1.2;
+}
+
+/* Meia grátis: "GRÁTIS" sem fundo, texto laranja com brilho a correr (como antes da Black Friday) */
+.cart-drawer .badge-carrinho--gratis.badge-carrinho--meia {
+    background: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 3px 2px !important;
+}
+.cart-drawer .badge-carrinho--gratis.badge-carrinho--meia::before {
+    display: none !important;
+}
+.cart-drawer .badge-carrinho--meia .badge-carrinho__shine {
     background: linear-gradient(90deg, #ff7a00 0%, #ff9d2f 50%, #ff7a00 100%);
     color: transparent;
     -webkit-background-clip: text;
     background-clip: text;
     text-shadow: 0 0 6px rgba(255, 157, 47, 0.28);
 }
-
-.cart-drawer .badge-carrinho__shine::after {
+.cart-drawer .badge-carrinho--meia .badge-carrinho__shine::after {
+    display: block;
     content: attr(data-text);
     position: absolute;
     inset: 0;
@@ -1397,7 +1535,6 @@ document.addEventListener('click', async (e) => {
     animation: badge-gratis-sheen 5s linear infinite;
     pointer-events: none;
 }
-
 @keyframes badge-gratis-sheen {
     0% { background-position: 220% 50%; }
     60% { background-position: -220% 50%; }
@@ -1467,7 +1604,7 @@ cart-drawer .cart-item__discounted-prices s.cart-item__old-price {
 
 .entrega-carrinho-footer__label,
 .entrega-carrinho-footer__price {
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   font-size: 16px !important; /* aumenta tamanho da fonte */
   line-height: 1.1 !important; /* diminui o espaçamento entre linhas */
   color: #000;
@@ -1481,7 +1618,7 @@ cart-drawer .cart-item__discounted-prices s.cart-item__old-price {
 }
 
 .entrega-carrinho-footer__label span {
-  font-family: 'PoppinsMedium', sans-serif !important;
+  font-family: 'MontserratMedium', sans-serif !important;
   font-size: 16px !important;
   line-height: 1.1 !important;
   color: #000;
@@ -1493,11 +1630,27 @@ cart-drawer .cart-item__discounted-prices s.cart-item__old-price {
 }
 
 .entrega-carrinho-footer__price {
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   font-size: 16px !important;
   line-height: 1.1 !important;
   color: #000;
 }
+
+.entrega-carrinho-footer__price--checkout { text-transform: none; }
+
+/* Entrega e Total iguais à Dazur (medido no site deles no telemóvel, 377 px): 400 = Montserratregular, 500 = MontserratMedium, 550 = MontserratSemiBold */
+cart-drawer .entrega-carrinho-footer__label span,
+cart-drawer .entrega-carrinho-footer__price,
+cart-drawer .fixed-checkout-footer .subtotal-label,
+cart-drawer .fixed-checkout-footer .subtotal-price { letter-spacing: .9px; text-transform: none; }
+cart-drawer .entrega-carrinho-footer__label span { font-family: 'MontserratMedium', sans-serif !important; font-size: 12.5px !important; line-height: 22.5px !important; color: rgba(18,18,18,.9); text-transform: uppercase; }
+cart-drawer .entrega-carrinho-footer__price { font-family: 'MontserratSemiBold', sans-serif !important; font-size: 12.5px !important; line-height: 22.5px !important; color: rgba(18,18,18,.9); }
+cart-drawer .entrega-carrinho-footer__label img { height: 16px; }
+/* TOTAL em itálico como a Dazur: não há ficheiro itálico, por isso deixa-se o browser inclinar só aqui */
+cart-drawer .fixed-checkout-footer .subtotal-label { font-family: 'Montserratregular', sans-serif !important; font-size: 16px; line-height: 17.6px; font-style: italic; font-synthesis: style; color: #121212; text-transform: uppercase; }
+cart-drawer .fixed-checkout-footer .subtotal-price { font-family: 'Montserratregular', sans-serif !important; font-size: 14.4px; line-height: 15.84px; color: #121212; align-self: center; }
+/* 13 px do Total ao botão, como a Dazur */
+cart-drawer .fixed-checkout-footer .secure-checkout-button { margin-top: 13px; }
 
 .fixed-checkout-footer .secure-checkout-button {
     margin-bottom: 10px;
@@ -1535,7 +1688,7 @@ cart-drawer .cart-item__discounted-prices s.cart-item__old-price {
   -webkit-background-clip: text; /* Aplica o gradiente ao texto (para navegadores WebKit) */
   background-clip: text; /* Aplica o gradiente ao texto (para navegadores não WebKit) */
   color: transparent; /* Torna o fundo transparente, permitindo o gradiente no texto */
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   font-size: 12px;
   text-align: center; /* Centraliza o texto dentro da caixa */
   letter-spacing: 0.06em; /* Aplica o espaçamento entre as letras */
@@ -1635,7 +1788,7 @@ cart-drawer.active .drawer__inner {
   gap: 4px;
 }
 .cart-drawer .gift-size-picker__select {
-  font-family: 'PoppinsMedium', sans-serif !important;
+  font-family: 'MontserratMedium', sans-serif !important;
   font-size: 13px;
   padding: 7px 28px 7px 10px;
   border: 1px solid #ddd;
@@ -1651,20 +1804,113 @@ cart-drawer.active .drawer__inner {
   cursor: wait;
 }
 
+
+  /* NATAL: vermelho premium */
+.cart-drawer .badge-carrinho:not(.badge-carrinho--desconto):not(.badge-carrinho--meia) {
+    background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%);
+    border: 1px solid rgba(255, 255, 255, .4) !important;
+    box-shadow: 0 3px 12px rgba(122, 10, 20, .35);
+    color: #fff !important;
+}
+.cart-drawer .badge-carrinho:not(.badge-carrinho--desconto):not(.badge-carrinho--meia)::before { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); }
+.cart-drawer .badge-carrinho:not(.badge-carrinho--meia) .badge-carrinho__shine { color: #fff; text-shadow: none; }
+.cart-drawer .badge-carrinho:not(.badge-carrinho--meia) .badge-carrinho__shine::after { display: none; }
+.oneofone-rw__fill { background: linear-gradient(90deg, #6a0912 0%, #c1121f 60%, #d62832 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 6px rgba(193, 18, 31, .45); }
+.oneofone-rw__step.is-done .oneofone-rw__node { background: #fff; border-color: #b3121f; }
+.oneofone-rw__step.is-next .oneofone-rw__node { border-color: #b3121f; animation-name: oneofone-rw-ring-natal, oneofone-rw-bump; }
+@keyframes oneofone-rw-ring-natal {
+  0%   { box-shadow: 0 0 0 0 rgba(193, 18, 31, .8), 0 0 10px 2px rgba(193, 18, 31, .45); }
+  70%  { box-shadow: 0 0 0 11px rgba(193, 18, 31, 0), 0 0 10px 2px rgba(193, 18, 31, .45); }
+  100% { box-shadow: 0 0 0 0 rgba(193, 18, 31, 0), 0 0 10px 2px rgba(193, 18, 31, .45); }
+}
+
+/* Brilho a passar na barra de progresso, ao ritmo dos botões */
+.oneofone-rw__fill { overflow: hidden; }
+.oneofone-rw__fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%); transform: translateX(-100%); animation: oneofone-rw-shine 3.9s ease-in-out infinite; }
+@keyframes oneofone-rw-shine { 0% { transform: translateX(-100%); } 61.5%, 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .oneofone-rw__fill::after { display: none; } }
+/* Botões "Adicionar" das sugestões: amarelo da marca, "ADICIONAR +", só com o brilho */
+.upsell-add button { background-color: #fff304 !important; color: #000 !important; border: 1px solid #ffe304 !important; border-radius: 4px !important; padding: 8px 0 !important; font-family: 'MontserratExtraBold', sans-serif; font-size: 11px !important; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; box-shadow: 0 2px 6px #0000001a; background-image: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .6) 50%, transparent 58%) !important; background-size: 300% 100% !important; background-repeat: no-repeat !important; animation: oneofone-upsell-shine 3.9s ease-in-out infinite; }
+.upsell-add button::after { content: ' +'; }
+@keyframes oneofone-upsell-shine { 0% { background-position: 100% 0; } 61.5%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .upsell-add button { animation: none; background-image: none !important; } }
+/* Botão de finalizar: brilho suave + aumenta muito pouco, descansa 2 s */
+cart-drawer .fixed-checkout-footer .secure-checkout-button { background-image: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .45) 50%, transparent 58%) !important; background-size: 300% 100% !important; background-repeat: no-repeat !important; animation: oneofone-checkout-shine 3.9s ease-in-out infinite; }
+@keyframes oneofone-checkout-shine { 0% { transform: scale(1); background-position: 100% 0; } 30.8% { transform: scale(1.015); } 61.5%, 100% { transform: scale(1); background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { cart-drawer .fixed-checkout-footer .secure-checkout-button { animation: none; background-image: none !important; } }
 </style>
+
+<style>
+/* Margem branca no fundo da lista, por cima do rodapé fixo */
+cart-drawer cart-drawer-items .cart-upsells { padding-bottom: 10px !important; }
+cart-drawer cart-drawer-items:not(:has(.cart-upsells)) { padding-bottom: 16px; box-sizing: border-box; }
+</style>
+<script>
+/* A lista do carrinho acaba exatamente onde começa o rodapé fixo, seja qual for a altura dele */
+(function () {
+  if (window.__oneofoneCartFit) return;
+  window.__oneofoneCartFit = true;
+  function init() {
+    var drawer = document.querySelector('cart-drawer');
+    if (!drawer) return;
+    var frame, watched;
+    var sizes = window.ResizeObserver ? new ResizeObserver(schedule) : null;
+    function fit() {
+      var items = drawer.querySelector('cart-drawer-items');
+      var footer = drawer.querySelector('.fixed-checkout-footer');
+      if (!items || !footer || !footer.offsetHeight) {
+        if (items) items.style.removeProperty('max-height');
+        return;
+      }
+      if (sizes && footer !== watched) { sizes.disconnect(); sizes.observe(footer); watched = footer; }
+      var h = Math.floor(footer.getBoundingClientRect().top - items.getBoundingClientRect().top);
+      if (h > 100) items.style.setProperty('max-height', h + 'px', 'important');
+    }
+    function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit); }
+    new MutationObserver(schedule).observe(drawer, { childList: true, subtree: true });
+    new MutationObserver(function () { schedule(); setTimeout(fit, 450); }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', schedule);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 
 <script>
 (function () {
   if (window.__giftSizePickerReady) return;
   window.__giftSizePickerReady = true;
 
-  // Meia oferta: adicionada quando o carrinho (sem a meia) chega aos 20 €.
-  // O preço 0 € vem do desconto automático "Compre X, ganhe Y" do Shopify.
-  const GIFT_VARIANTS = [55341001965902, 59226837025102]; // Branco / EU 40-48, Branco / EU 36-40
-  const GIFT_DEFAULT = 55341001965902;
-  const GIFT_KIDS = 59226837025102; // só crianças no carrinho -> EU 36-40 (adulto ou misto -> GIFT_DEFAULT)
-  const GIFT_MIN = 2000; // cêntimos
-  const GIFT_PROPS = { _1of1_gift: '1' };
+  // Black Friday: brindes por escalão (carrinho sem os brindes, já com descontos):
+  // meia branca em qualquer encomenda a partir de 1 € pago (o carrinho vazio não recebe a meia), Airflow 75 €, mini caneleiras 100 €.
+  // O preço 0 € de cada brinde vem de um desconto automático "Compre X, ganhe Y" do Shopify
+  // Os brindes são produtos próprios "Prenda Grátis: ..." (fora da coleção Shop All, para não contarem no Leva 3 Paga 2):
+  // airflow-proo, mini-caneleiras e pro-grip-socks (meias: só Branco EU 40-48 / Branco EU 36-40).
+  // adult = variante por defeito (1ª disponível); kids = variante quando só há crianças no carrinho.
+  {% liquid
+    assign bf_pairs = 'airflow|airflow-proo|airflow-proo|7500,mini|mini-caneleiras|mini-caneleiras|10000' | split: ','
+  %}
+  const GIFT_TIERS = [
+    /* meias: Branco EU 40-48 (adulto) / Branco EU 36-40 (criança) */
+    { key: 'socks', min: 100, adult: 55341001965902, kids: 59226837025102, ids: [55341001965902, 59226837025102] },
+    {%- for pair in bf_pairs -%}
+      {%- assign parts = pair | split: '|' -%}
+      {%- assign pa = all_products[parts[1]] -%}
+      {%- assign pk = all_products[parts[2]] -%}
+      {%- assign adult_id = 0 -%}
+      {%- assign kids_id = 0 -%}
+      {%- for v in pa.variants -%}{%- if v.available and adult_id == 0 -%}{%- assign adult_id = v.id -%}{%- endif -%}{%- endfor -%}
+      {%- for v in pk.variants -%}{%- if v.available and kids_id == 0 -%}{%- assign kids_id = v.id -%}{%- endif -%}{%- endfor -%}
+      {%- if kids_id == 0 -%}{%- assign kids_id = adult_id -%}{%- endif -%}
+    { key: '{{ parts[0] }}', min: {{ parts[3] }}, adult: {{ adult_id }}, kids: {{ kids_id }}, ids: [{{ pa.variants | map: 'id' | join: ',' }}{% if pk.variants.size > 0 %},{{ pk.variants | map: 'id' | join: ',' }}{% endif %}] },
+    {%- endfor -%}
+  ].filter((t) => t.adult);
+  const GIFT_VARIANTS = GIFT_TIERS.reduce((a, t) => a.concat(t.ids), []);
+  // Compatibilidade: brindes antigos têm _1of1_gift = '1' (meias)
+  const giftKey = (i) => (i.properties && i.properties._1of1_gift === '1') ? 'socks' : (i.properties && i.properties._1of1_gift);
+  const giftProps = (key) => ({ _1of1_gift: key });
+  const blockedKey = (key) => '1of1-gift-blocked-' + key;
 
   const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
   const nativeFetch = window.fetch.bind(window);
@@ -1680,6 +1926,29 @@ cart-drawer.active .drawer__inner {
     });
   const getCart = () => nativeFetch(root + 'cart.js').then((r) => r.json());
   const isGift = (i) => i.properties && i.properties._1of1_gift;
+  // O brinde é pago na linha e descontado por um desconto automático na encomenda com o mesmo valor
+  // ("Meias Grátis (+60€)", "Airflow Grátis (+75€)", "Mini Caneleiras Grátis (+100€)").
+  // Os descontos "Compre X leve Y" não servem: "gastam" os produtos pagos e anulam o Leva 3 Paga 2.
+  // Promoção "Leva 3, Paga 2" ativa na Shopify? (pôr false quando acabar, senão os escalões das prendas ficam mal calculados)
+  const LEVA3_ATIVO = true;
+  // Produtos "Prenda Grátis" (fora da Shop All): só podem estar no carrinho como brinde deste script
+  const PRENDA_HANDLES = ['pro-grip-socks', 'airflow-proo', 'mini-caneleiras'];
+  const GIFT_DISCOUNT_TITLES = { socks: 'Meias Grátis (+', airflow: 'Airflow Grátis (+', mini: 'Mini Caneleiras Grátis (+' };
+  const isCovered = (cart, line) => {
+    if (!line || line.final_line_price === 0) return true;
+    const title = GIFT_DISCOUNT_TITLES[giftKey(line)] || '';
+    return (cart.cart_level_discount_applications || []).some(
+      (d) => title && d.title.indexOf(title) !== -1 && d.total_allocated_amount >= line.final_line_price
+    );
+  };
+  // Modo de teste: abrir a loja com ?gift_test=1 deixa os brindes no carrinho mesmo sem desconto ativo, em todos os separadores deste browser (?gift_test=0 desliga)
+  const GIFT_TEST = (() => {
+    try {
+      const m = window.location.search.match(/[?&]gift_test=([01])/);
+      if (m) localStorage.setItem('1of1-gift-test', m[1]);
+      return localStorage.getItem('1of1-gift-test') === '1';
+    } catch (e) { return false; }
+  })();
 
   function render() {
     if (window.location.pathname.indexOf('/cart') !== -1 && !document.querySelector('cart-drawer.active')) {
@@ -1713,51 +1982,81 @@ cart-drawer.active .drawer__inner {
     busy = true;
     try {
       const cart = await getCart();
-      const gifts = cart.items.filter(isGift);
-      const total = cart.items.filter((i) => !isGift(i)).reduce((s, i) => s + i.final_line_price, 0);
-      // Assinatura do carrinho (sem a meia): o bloqueio só vale enquanto o carrinho não mudar
-      const sig = cart.items.filter((i) => !isGift(i)).map((i) => i.variant_id + 'x' + i.quantity).sort().join(',');
+      const paid = cart.items.filter((i) => !isGift(i));
+      // Total para os escalões = o que o cliente paga COM o Leva 3 Paga 2 aplicado (a unidade mais barata de cada 3 grátis).
+      // A Shopify escolhe a combinação que dá mais desconto: se o escalão contasse sem o Leva 3 Paga 2, uma prenda a mais
+      // fazia a Shopify largar o Leva 3 Paga 2. Por isso tira-se o efeito real do Leva 3 e aplica-se o esperado.
+      const leva3 = (i) => (i.line_level_discount_allocations || [])
+        .filter((d) => /leva 3/i.test((d.discount_application && d.discount_application.title) || ''))
+        .reduce((s, d) => s + d.amount, 0);
+      let total = paid.reduce((s, i) => s + i.final_line_price + leva3(i), 0);
+      if (LEVA3_ATIVO) {
+        const units = [];
+        paid.forEach((i) => {
+          const unit = (i.final_line_price + leva3(i)) / i.quantity;
+          for (let n = 0; n < i.quantity; n++) units.push(unit);
+        });
+        units.sort((a, b) => a - b);
+        for (let n = 0; n < Math.floor(units.length / 3); n++) total -= units[n];
+      }
+      // Assinatura do carrinho (sem brindes): o bloqueio só vale enquanto o carrinho não mudar
+      const sig = paid.map((i) => i.variant_id + 'x' + i.quantity).sort().join(',');
+      // Só kids-airflow e kids-mini-shin-pads são criança pelo handle; nos restantes manda a variante escolhida (manga Criança ou meias 36-40)
+      const isKid = (i) => {
+        if (/^kids-(airflow|mini-shin-pads)$/.test(i.handle)) return true;
+        return /Crian|36-40/i.test(i.variant_title || '');
+      };
+      const onlyKids = paid.length > 0 && paid.every(isKid);
       let changed = false;
 
-      if (total >= GIFT_MIN && gifts.some((g) => g.final_price > 0)) {
-        console.warn('[1of1-gift] desconto não aplicado à meia oferta');
+      for (const tier of GIFT_TIERS) {
+        // Também apanha linhas de brinde de escalões que já não existem (chave desconhecida)
+        const gifts = cart.items.filter((i) => isGift(i) && giftKey(i) === tier.key);
         const updates = {};
-        gifts.forEach((g) => { updates[g.key] = 0; });
-        await post('cart/update.js', { updates: updates });
-        try { sessionStorage.setItem('1of1-gift-blocked', sig); } catch (e) {}
-        changed = true;
-      } else if (total >= GIFT_MIN) {
-        if (gifts.length === 0) {
-          let blocked = false;
-          try { blocked = sessionStorage.getItem('1of1-gift-blocked') === sig; } catch (e) {}
-          if (!blocked) {
-            const paid = cart.items.filter((i) => !isGift(i));
-            // Só kids-airflow e kids-mini-shin-pads são criança pelo handle; nos restantes manda a variante escolhida (manga Criança ou meias 36-40)
-            const isKid = (i) => {
-              if (/^kids-(airflow|mini-shin-pads)$/.test(i.handle)) return true;
-              return /Crian|36-40/i.test(i.variant_title || '');
-            };
-            const onlyKids = paid.length > 0 && paid.every(isKid);
-            await post('cart/add.js', { items: [{ id: onlyKids ? GIFT_KIDS : GIFT_DEFAULT, quantity: 1, properties: GIFT_PROPS }] });
-            changed = true;
-            // Se o desconto do Shopify não pôs a meia a 0 €, tirar e não voltar a tentar enquanto o carrinho não mudar
-            const added = (await getCart()).items.find(isGift);
-            if (added && added.final_price > 0) {
-              console.warn('[1of1-gift] desconto não aplicado à meia oferta');
-              await post('cart/change.js', { id: added.key, quantity: 0 });
-              try { sessionStorage.setItem('1of1-gift-blocked', sig); } catch (e) {}
+
+        if (total >= tier.min && !GIFT_TEST && gifts.some((g) => !isCovered(cart, g))) {
+          console.warn('[1of1-gift] desconto não aplicado ao brinde', tier.key);
+          gifts.forEach((g) => { updates[g.key] = 0; });
+          try { sessionStorage.setItem(blockedKey(tier.key), sig); } catch (e) {}
+        } else if (total >= tier.min) {
+          if (gifts.length === 0) {
+            let blocked = false;
+            try { blocked = !GIFT_TEST && sessionStorage.getItem(blockedKey(tier.key)) === sig; } catch (e) {}
+            if (!blocked) {
+              await post('cart/add.js', { items: [{ id: onlyKids ? tier.kids : tier.adult, quantity: 1, properties: giftProps(tier.key) }] });
+              changed = true;
+              // Se o desconto do Shopify não pôs o brinde a 0 €, tirar e não voltar a tentar enquanto o carrinho não mudar
+              const after = await getCart();
+              const added = after.items.find((i) => isGift(i) && giftKey(i) === tier.key);
+              if (!GIFT_TEST && added && !isCovered(after, added)) {
+                console.warn('[1of1-gift] desconto não aplicado ao brinde', tier.key);
+                await post('cart/change.js', { id: added.key, quantity: 0 });
+                try { sessionStorage.setItem(blockedKey(tier.key), sig); } catch (e) {}
+              }
             }
+          } else if (gifts.length > 1 || gifts[0].quantity > 1) {
+            gifts.forEach((g, n) => { updates[g.key] = n === 0 ? 1 : 0; });
           }
-        } else if (gifts.length > 1 || gifts[0].quantity > 1) {
-          const updates = {};
-          gifts.forEach((g, n) => { updates[g.key] = n === 0 ? 1 : 0; });
+        } else if (gifts.length) {
+          gifts.forEach((g) => { updates[g.key] = 0; });
+        }
+
+        if (Object.keys(updates).length) {
           await post('cart/update.js', { updates: updates });
           changed = true;
         }
-      } else if (gifts.length) {
-        const updates = {};
-        gifts.forEach((g) => { updates[g.key] = 0; });
-        await post('cart/update.js', { updates: updates });
+      }
+
+      // Brindes que já não têm escalão (ex.: a meia oferecida antiga) saem do carrinho,
+      // tal como produtos "Prenda Grátis" que não foram adicionados por este script (ex.: à mão, por link)
+      const tierKeys = GIFT_TIERS.map((t) => t.key);
+      const orphans = cart.items.filter((i) =>
+        (isGift(i) && tierKeys.indexOf(giftKey(i)) === -1) || (!isGift(i) && PRENDA_HANDLES.indexOf(i.handle) !== -1)
+      );
+      if (orphans.length) {
+        const upd = {};
+        orphans.forEach((g) => { upd[g.key] = 0; });
+        await post('cart/update.js', { updates: upd });
         changed = true;
       }
 
@@ -1831,14 +2130,16 @@ cart-drawer.active .drawer__inner {
     (async function () {
       const cart = await getCart();
       const line = cart.items.find((i) => isGift(i) && i.variant_id === currentId);
+      const props = giftProps(line ? giftKey(line) : 'socks');
       if (line) await post('cart/change.js', { id: line.key, quantity: 0 });
-      await post('cart/add.js', { items: [{ id: newId, quantity: 1, properties: GIFT_PROPS }] });
+      await post('cart/add.js', { items: [{ id: newId, quantity: 1, properties: props }] });
       // Se o novo tamanho não ficou grátis, voltar ao tamanho anterior
-      const added = (await getCart()).items.find((i) => isGift(i) && i.variant_id === newId);
-      if (added && added.final_price > 0) {
+      const after = await getCart();
+      const added = after.items.find((i) => isGift(i) && i.variant_id === newId);
+      if (!GIFT_TEST && added && !isCovered(after, added)) {
         console.warn('[1of1-gift] desconto não aplicado à variante', newId);
         await post('cart/change.js', { id: added.key, quantity: 0 });
-        await post('cart/add.js', { items: [{ id: currentId, quantity: 1, properties: GIFT_PROPS }] });
+        await post('cart/add.js', { items: [{ id: currentId, quantity: 1, properties: props }] });
       }
       await render();
     })()
@@ -1938,3 +2239,40 @@ cart-drawer.active .drawer__inner {
 
 
 </cart-drawer>
+
+<script>
+(function () {
+  // Barra de objetivos: o carrinho é redesenhado a cada alteração, por isso guardamos a
+  // percentagem anterior e fazemos o preenchimento deslizar até à nova (em vez de saltar).
+  if (window.__oneofoneRwAnim) return;
+  window.__oneofoneRwAnim = true;
+  var prev = null;
+
+  function animate() {
+    var fills = document.querySelectorAll('.oneofone-rw__fill:not([data-rw-anim])');
+    for (var i = 0; i < fills.length; i++) {
+      var f = fills[i];
+      var target = parseFloat(f.getAttribute('data-pct'));
+      f.setAttribute('data-rw-anim', '1');
+      if (isNaN(target)) continue;
+      var from = prev === null ? 0 : prev;
+      prev = target;
+      if (from === target) continue;
+      f.style.transition = 'none';
+      f.style.width = from + '%';
+      void f.offsetWidth; // força o estilo inicial antes de animar
+      f.style.transition = '';
+      (function (el, t) {
+        requestAnimationFrame(function () { el.style.width = t + '%'; });
+      })(f, target);
+    }
+  }
+
+  function start() {
+    animate();
+    new MutationObserver(animate).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>

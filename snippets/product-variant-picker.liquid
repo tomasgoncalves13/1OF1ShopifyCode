@@ -43,6 +43,8 @@
             picker_type: picker_type
           %}
         </fieldset>
+      {%- elsif picker_type == 'button' and is_sleeve and option.position < 3 -%}
+        {% render '1of1-sleeve-size-tiles', section: section, option: option, product_form_id: product_form_id %}
       {%- elsif picker_type == 'button' -%}
         <fieldset class="js product-form__input product-form__input--pill">
           <legend class="form__label">

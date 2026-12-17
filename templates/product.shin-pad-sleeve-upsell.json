@@ -9,6 +9,79 @@
  */
 {
   "sections": {
+    "video_comunidade": {
+      "type": "1of1-video-influencers",
+      "blocks": {
+        "v_mafalda": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-mafalda"
+          }
+        },
+        "v_founder": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-founder"
+          }
+        }
+      },
+      "block_order": [
+        "v_founder",
+        "v_mafalda"
+      ],
+      "settings": {
+        "heading": "",
+        "show_stars": false,
+        "large_cards": true,
+        "padding_top": 0,
+        "padding_bottom": 28
+      }
+    },
+    "video_influencers": {
+      "type": "1of1-video-influencers",
+      "blocks": {
+        "v_helena": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-helena"
+          }
+        },
+        "v_maria": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-maria"
+          }
+        },
+        "v_rodrigo": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-rodrigo"
+          }
+        },
+        "v_cisco": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-cisco"
+          }
+        },
+        "v_goncalo": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-goncalo"
+          }
+        }
+      },
+      "block_order": [
+        "v_cisco",
+        "v_maria",
+        "v_rodrigo",
+        "v_goncalo",
+        "v_helena"
+      ],
+      "settings": {
+        "autoscroll": true
+      }
+    },
     "promotion_bar": {
       "type": "promotion-bar",
       "settings": {}
@@ -78,7 +151,7 @@
         "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 8,
+        "padding_top": 0,
         "padding_bottom": 0
       }
     },
@@ -89,7 +162,7 @@
           "type": "pill",
           "settings": {
             "label": "Garantia 3 Anos",
-            "description": "Todos os produtos 1OF1 têm garantia de 3 anos contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto.",
+            "description": "Todos os produtos 1OF1 têm garantia de <strong>3 anos</strong> contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto.",
             "icon_type": "shield"
           }
         },
@@ -97,7 +170,7 @@
           "type": "pill",
           "settings": {
             "label": "Envio CTT",
-            "description": "Enviamos por CTT Expresso. A encomenda sai no dia útil seguinte e chega entre 3 a 5 dias. Recebes informações de rastreio por email. Envio grátis a partir de 40 euros.",
+            "description": "Entregas para Portugal Continental são feitas em média em <strong>24h - 48h</strong> por <strong>CTT EXPRESSO!</strong> Encomendas para as ilhas e estrangeiro levam em média <strong>3/5 dias</strong> a chegar!",
             "icon_type": "ctt"
           }
         },
@@ -105,7 +178,7 @@
           "type": "pill",
           "settings": {
             "label": "Testa 30 Dias",
-            "description": "Tens 30 dias para experimentar. Se não ficares satisfeito, devolves e reembolsamos o valor do produto. Sem complicações.",
+            "description": "Tens <strong>30 dias</strong> para experimentar. Se não ficares satisfeito, devolves e reembolsamos o valor do produto. Sem complicações.",
             "icon_type": "pin"
           }
         }
@@ -390,7 +463,14 @@
           "type": "faq",
           "settings": {
             "question": "Quanto tempo demora a entrega?",
-            "answer": "<p>A tua encomenda é enviada no próprio dia ou no próximo dia útil e chega em <strong>3 a 5 dias úteis</strong>.</p>"
+            "answer": "<p>As entregas demoram normalmente entre <strong>24/48 horas úteis</strong> a chegar a <strong>Portugal Continental</strong> e <strong>3/5 dias úteis</strong> para as Ilhas.</p>"
+          }
+        },
+        "q_track": {
+          "type": "faq",
+          "settings": {
+            "question": "Posso acompanhar a minha encomenda?",
+            "answer": "<p><strong>Sim.</strong> Assim que a encomenda for enviada, receberá um número de rastreio por e-mail.</p>"
           }
         },
         "q3": {
@@ -418,13 +498,14 @@
           "type": "faq",
           "settings": {
             "question": "Têm envio gratuito?",
-            "answer": "<p>Envio grátis em encomendas a partir de 40€.</p>"
+            "answer": "<p>Envio grátis em encomendas a partir de 50€.</p>"
           }
         }
       },
       "block_order": [
-        "q1",
         "q2",
+        "q_track",
+        "q1",
         "q3",
         "q4",
         "q5",
@@ -465,6 +546,7 @@
     "promotion_bar",
     "main",
     "trust_pills_1of1",
+    "video_influencers",
     "main_product_details",
     "1of1_sleeve_highlight",
     "sleeve_reviews_carousel",
@@ -472,6 +554,7 @@
     "flag-carousel",
     "1of1_sleeve_comparison",
     "reviews_trv",
+    "video_comunidade",
     "collapsible_content_MpnV9r",
     "carrossel_ctt",
     "scrolling_columns",

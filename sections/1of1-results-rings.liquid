@@ -55,11 +55,21 @@
 </div>
 
 <style>
-  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
-  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
   @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
@@ -69,7 +79,7 @@
   .oneofone-rr--{{ uid }} {
     background: {{ section.settings.bg_color }};
     padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
-    font-family: 'PoppinsSemiBold', 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratSemiBold', 'MontserratMedium', sans-serif;
     color: #111;
   }
   .oneofone-rr--{{ uid }} .oneofone-rr__inner {
@@ -94,7 +104,7 @@
   }
   .oneofone-rr--{{ uid }} .oneofone-rr__heading {
     margin: 0;
-    font-family: 'PoppinsBold', sans-serif !important;
+    font-family: 'MontserratBold', sans-serif !important;
     font-size: clamp(24px, 3vw, 38px);
     letter-spacing: 0;
     text-transform: uppercase;
@@ -113,14 +123,14 @@
   }
   .oneofone-rr--{{ uid }} .oneofone-rr__source {
     margin: 10px 0 0;
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
     font-size: 12px;
     color: #555;
     letter-spacing: 0.02em;
   }
   .oneofone-rr--{{ uid }} .oneofone-rr__source strong {
     color: #111;
-    font-family: 'PoppinsBold', sans-serif;
+    font-family: 'MontserratBold', sans-serif;
   }
 
   .oneofone-rr--{{ uid }} .oneofone-rr__cards {
@@ -188,7 +198,7 @@
     color: #111;
   }
   .oneofone-rr--{{ uid }} .oneofone-rr__title {
-    font-family: 'PoppinsSemiBold', sans-serif;
+    font-family: 'MontserratSemiBold', sans-serif;
     font-size: 10.5px;
     font-weight: 600;
     color: #444;
@@ -199,11 +209,12 @@
   }
 
   @media (max-width: 880px) {
-    .oneofone-rr--{{ uid }} .oneofone-rr__cards { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .oneofone-rr--{{ uid }} .oneofone-rr__card { padding: 16px 8px 14px; border-radius: 12px; }
+    .oneofone-rr--{{ uid }} .oneofone-rr__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .oneofone-rr--{{ uid }} .oneofone-rr__card { padding: 16px 6px 14px; border-radius: 12px; min-width: 0; }
+    .oneofone-rr--{{ uid }} .oneofone-rr__inner { padding: 0 16px; }
     .oneofone-rr--{{ uid }} .oneofone-rr__header { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
     .oneofone-rr--{{ uid }} .oneofone-rr__line { display: none; }
-    .oneofone-rr--{{ uid }} .oneofone-rr__ring { width: 96px; height: 96px; margin-bottom: 12px; }
+    .oneofone-rr--{{ uid }} .oneofone-rr__ring { width: 100%; max-width: 96px; height: auto; aspect-ratio: 1 / 1; margin-bottom: 12px; }
     .oneofone-rr--{{ uid }} .oneofone-rr__value { font-size: 24px; }
     .oneofone-rr--{{ uid }} .oneofone-rr__pct { font-size: 13px; }
     .oneofone-rr--{{ uid }} .oneofone-rr__title { font-size: 10px; letter-spacing: 0.04em; line-height: 1.3; }

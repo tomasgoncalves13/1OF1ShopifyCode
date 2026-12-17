@@ -1,12 +1,31 @@
 <section class="main-banner-blackfriday">
   <a href="{{ section.settings.link | default: 'https://1of1futbol.com/collections/best-sellers' }}">
     <picture>
-      {%- if section.settings.desktop_image %}
-        <source media="(min-width: 768px)" srcset="{{ section.settings.desktop_image | image_url: width: 3840 }}">
-      {%- endif %}
-      {%- if section.settings.mobile_image %}
-        <img src="{{ section.settings.mobile_image | image_url: width: 1920 }}" alt="{{ section.settings.mobile_image.alt | default: 'Black Friday' }}" style="width:100%;height:auto;">
-      {%- endif %}
+      {%- comment -%}
+        Desktop (a partir de 750px): banner Leva 3 Paga 2 em WebP 1280/1920/2560 nos assets do tema.
+      {%- endcomment -%}
+      <source
+        media="(min-width: 750px)"
+        srcset="{{ '1of1-hero-desktop-1280.webp' | asset_url }} 1280w, {{ '1of1-hero-desktop-1920.webp' | asset_url }} 1920w, {{ '1of1-hero-desktop-2560.webp' | asset_url }} 2560w"
+        sizes="100vw"
+        width="2560"
+        height="1440"
+      >
+      {%- comment -%}
+        Telemóvel: banner Leva 3 Paga 2 (WebP 750/1100/1473 nos assets do tema), ocupa a largura toda.
+        Fica por trás do cabeçalho e da barra do topo (ver CSS em baixo e o script no theme.liquid).
+      {%- endcomment -%}
+      <img
+        class="main-banner-blackfriday__img"
+        src="{{ '1of1-hero-mobile-1100.webp' | asset_url }}"
+        srcset="{{ '1of1-hero-mobile-750.webp' | asset_url }} 750w, {{ '1of1-hero-mobile-1100.webp' | asset_url }} 1100w, {{ '1of1-hero-mobile-1473.webp' | asset_url }} 1473w"
+        sizes="100vw"
+        width="1473"
+        height="2898"
+        fetchpriority="high"
+        decoding="async"
+        alt="Natal: leva 3, paga 2 em todo o site"
+      >
     </picture>
   </a>
 </section>
@@ -18,7 +37,88 @@
   margin: 0;
   padding: 0;
 }
+
+.main-banner-blackfriday a,
+.main-banner-blackfriday picture {
+  display: block;
+}
+
+.main-banner-blackfriday__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (min-width: 750px) {
+  /* Desktop: mantém a imagem de desktop do editor */
+  .main-banner-blackfriday__img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  /* O banner sobe por trás do cabeçalho (fixo) e da barra amarela, como na Flair */
+  html.bf-hero .shopify-section[id$="__promotion_bar"] {
+    position: relative;
+    z-index: 2;
+  }
+
+  html.bf-hero .shopify-section[id$="__main_banner"] {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--bf-hero-pull, 87px));
+  }
+
+  /* Corta um bocado do preto no fim da imagem (por baixo do botão) */
+  html.bf-hero .main-banner-blackfriday a {
+    overflow: hidden;
+  }
+
+  html.bf-hero .main-banner-blackfriday__img {
+    margin-bottom: calc(-9vw + 40px);
+  }
+
+  /* Cabeçalho transparente com letras e logo brancos enquanto estamos no topo */
+  html.bf-hero .section-header {
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  html.bf-hero.bf-hero-top .section-header,
+  html.bf-hero.bf-hero-top .section-header .header-wrapper {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    --color-foreground: 255, 255, 255;
+    --color-base-text: 255, 255, 255;
+    color: #fff;
+  }
+
+  html.bf-hero.bf-hero-top .section-header .header__heading-logo {
+    display: none;
+  }
+
+  html.bf-hero.bf-hero-top .section-header .header__heading-logo-white {
+    display: block;
+  }
+}
 </style>
+
+<script>
+  (function () {
+    // Altura do que fica por cima do banner (cabeçalho + barra amarela), para o banner subir exatamente isso
+    function setPull() {
+      var header = document.querySelector('.section-header');
+      var promo = document.querySelector('.promo-bar, .shopify-section[id$="__promotion_bar"]');
+      if (!header) return;
+      var pull = header.offsetHeight + (promo ? promo.offsetHeight : 0);
+      if (pull > 0) document.documentElement.style.setProperty('--bf-hero-pull', pull + 'px');
+    }
+    document.addEventListener('DOMContentLoaded', setPull);
+    window.addEventListener('load', setPull);
+    window.addEventListener('resize', setPull);
+  })();
+</script>
 
 {% schema %}
 {
@@ -28,12 +128,13 @@
       "type": "image_picker",
       "id": "desktop_image",
       "label": "Imagem (desktop)",
-      "info": "Usada em ecrãs a partir de 768px"
+      "info": "Já não é usada: o banner de desktop vem dos ficheiros do tema (1of1-hero-desktop-*.webp)"
     },
     {
       "type": "image_picker",
       "id": "mobile_image",
-      "label": "Imagem (telemóvel)"
+      "label": "Imagem (telemóvel)",
+      "info": "Já não é usada: o banner do telemóvel vem dos ficheiros do tema (1of1-hero-mobile-*.webp)"
     },
     {
       "type": "url",

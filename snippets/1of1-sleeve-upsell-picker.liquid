@@ -1,80 +1,168 @@
 {% comment %}
   Upsell quantity picker for the shin-pad-sleeve landing pages.
-  2 units bundle price + free grip socks + free shipping vs. 1 unit at regular price.
+  Black Friday: "Adicionar apenas 1 par" vs. "Leva 3, Paga 2" (shows the price of 2 units; 3 selectors; free shipping strip).
   Same look as the grip-socks bundle-picker. Each unit picks option 1 then option 2 (if the product has one).
-  The bundle price shown here must match the automatic discount set up in the Shopify admin.
+  The price shown here must match the "Leva 3, Paga 2" automatic discount set up in the Shopify admin.
   Usage: {% render '1of1-sleeve-upsell-picker' %}
-  Optional: name (default 'Caneleiras Embutidas'), bundle_price (cents, default 4995), slot_label (default 'Tamanho Manga, Tamanho Caneleira')
-    e.g. {% render '1of1-sleeve-upsell-picker', name: 'Caneleiras Mini', bundle_price: 4495, slot_label: 'Tamanho, Cor' %}
+  Optional: name (default 'Caneleiras Embutidas'), slot_label (default 'Tamanho da Manga, Tamanho da Caneleira'), show_set (default true; false = sem "Combina perfeito com"), show_6 (default false; true = acrescenta "LEVA 6, PAGA 4" por cima, só nas meias)
+    e.g. {% render '1of1-sleeve-upsell-picker', name: 'Caneleiras Mini', slot_label: 'Tamanho, Cor' %}
 {% endcomment %}
 {%- liquid
   assign shin = product
-  assign grip = all_products['grip-socks']
   assign name = name | default: 'Caneleiras Embutidas'
-  assign bundle_price_cents = bundle_price | default: 4995
-  assign slot_label = slot_label | default: 'Tamanho Manga, Tamanho Caneleira'
+  assign pay_2_cents = shin.price | times: 2
+  assign regular_cents = shin.price
+  if shin.compare_at_price > shin.price
+    assign regular_cents = shin.compare_at_price
+  endif
+  assign regular_3_cents = regular_cents | times: 3
+  assign pay_4_cents = shin.price | times: 4
+  assign regular_6_cents = regular_cents | times: 6
+  assign slot_label = slot_label | default: 'Tamanho da Manga, Tamanho da Caneleira'
+  assign shin_img = shin.featured_image | image_url: width: 80, height: 80, crop: 'center'
+  assign grip = all_products['grip-socks']
   assign grip_img = grip.featured_image | image_url: width: 80, height: 80, crop: 'center'
-  assign perks_compare_cents = grip.price | plus: 495
 -%}
 <div class="oneofone-sup" id="oneofone-sup">
 
+  {%- capture card_1 -%}
   <div class="oneofone-sup-opt" data-qty="1">
     <div class="oneofone-sup-opt__top">
       <div class="oneofone-sup-opt__left">
         <span class="oneofone-sup-opt__bullet"></span>
-        <span class="oneofone-sup-opt__name">{{ name }}</span>
+        <span class="oneofone-sup-opt__name">Adicionar apenas 1 par</span>
       </div>
       <div class="oneofone-sup-opt__prices">
         <span class="oneofone-sup-opt__price">{{ shin.price | money }}</span>
-      </div>
-    </div>
-
-    <div class="oneofone-sup-slots"></div>
-  </div>
-
-  <div class="oneofone-sup-opt" data-qty="2">
-    <div class="oneofone-sup-opt__badge">Melhor Preço</div>
-    <div class="oneofone-sup-opt__top">
-      <div class="oneofone-sup-opt__left">
-        <span class="oneofone-sup-opt__bullet"></span>
-        <span class="oneofone-sup-opt__name">x2 {{ name }}</span>
-      </div>
-      <div class="oneofone-sup-opt__prices">
-        <span class="oneofone-sup-opt__price">{{ bundle_price_cents | money }}</span>
+        {%- if regular_cents > shin.price -%}<s class="oneofone-sup-opt__compare">{{ regular_cents | money }}</s>{%- endif -%}
       </div>
     </div>
 
     <div class="oneofone-sup-slots"></div>
 
-    <div class="oneofone-sup-perk oneofone-sup-perk--combined">
-      <span class="oneofone-sup-perk__label">Envio <span class="oneofone-sup-perk__gratis">Grátis</span> + 1 Par <span class="oneofone-sup-perk__gratis">Grátis</span></span>
-      <s class="oneofone-sup-perk__price">{{ perks_compare_cents | money }}</s>
-    </div>
-    <div class="oneofone-sup-perk oneofone-sup-perk--top">
+    {%- comment -%} Meias grátis em todas as encomendas: aqui só aparece quando esta opção está selecionada {%- endcomment -%}
+    <div class="oneofone-sup-perk oneofone-sup-perk--bottom oneofone-sup-perk--solo">
       <img src="{{ grip_img }}" alt="" class="oneofone-sup-perk__img">
       <span class="oneofone-sup-perk__label">+1 Par Meias <span class="oneofone-sup-perk__gratis">Grátis</span></span>
       <s class="oneofone-sup-perk__price">{{ grip.price | money }}</s>
     </div>
+  </div>
+  {%- endcapture -%}
+
+  {%- capture card_3 -%}
+  <div class="oneofone-sup-opt" data-qty="3">
+    <div class="oneofone-sup-opt__badge">Promoção Natal</div>
+    <div class="oneofone-sup-opt__top">
+      <div class="oneofone-sup-opt__left">
+        <span class="oneofone-sup-opt__bullet"></span>
+        <span class="oneofone-sup-opt__text">
+          <span class="oneofone-sup-opt__name">LEVA 3, PAGA 2</span>
+          <span class="oneofone-sup-opt__sub">3 pares pelo preço de 2</span>
+        </span>
+      </div>
+      <div class="oneofone-sup-opt__prices">
+        <span class="oneofone-sup-opt__price">{{ pay_2_cents | money }}</span>
+        <s class="oneofone-sup-opt__compare">{{ regular_3_cents | money }}</s>
+      </div>
+    </div>
+
+    <div class="oneofone-sup-slots"></div>
+
+    {%- comment -%} Meias grátis + envio grátis, como no tema anterior: por selecionar → uma faixa; selecionado → meias em cima, envio em baixo. Envio só quando o pack chega aos 50 €. {%- endcomment -%}
+    {%- if pay_2_cents >= 5000 -%}{%- assign perk_envio = true -%}{%- else -%}{%- assign perk_envio = false -%}{%- endif -%}
+    <div class="oneofone-sup-perk oneofone-sup-perk--combined">
+      <span class="oneofone-sup-perk__label">{% if perk_envio %}Envio <span class="oneofone-sup-perk__gratis">Grátis</span> + {% endif %}1 Par <span class="oneofone-sup-perk__gratis">Grátis</span></span>
+      <s class="oneofone-sup-perk__price">{% if perk_envio %}{{ grip.price | plus: 495 | money }}{% else %}{{ grip.price | money }}{% endif %}</s>
+    </div>
+    <div class="oneofone-sup-perk {% if perk_envio %}oneofone-sup-perk--top{% else %}oneofone-sup-perk--bottom oneofone-sup-perk--solo{% endif %}">
+      <img src="{{ grip_img }}" alt="" class="oneofone-sup-perk__img">
+      <span class="oneofone-sup-perk__label">+1 Par Meias <span class="oneofone-sup-perk__gratis">Grátis</span></span>
+      <s class="oneofone-sup-perk__price">{{ grip.price | money }}</s>
+    </div>
+    {%- if perk_envio -%}
     <div class="oneofone-sup-perk oneofone-sup-perk--bottom">
       <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/truck-xxl.png?v=1788266470" alt="" class="oneofone-sup-perk__img oneofone-sup-perk__img--truck">
       <span class="oneofone-sup-perk__label">+ Envio <span class="oneofone-sup-perk__gratis">Grátis</span></span>
       <s class="oneofone-sup-perk__price">{{ 495 | money }}</s>
     </div>
+    {%- endif -%}
   </div>
+  {%- endcapture -%}
+
+  {%- capture card_6 -%}
+  <div class="oneofone-sup-opt" data-qty="6">
+    <div class="oneofone-sup-opt__badge">Promoção Natal</div>
+    <div class="oneofone-sup-opt__top">
+      <div class="oneofone-sup-opt__left">
+        <span class="oneofone-sup-opt__bullet"></span>
+        <span class="oneofone-sup-opt__text">
+          <span class="oneofone-sup-opt__name">LEVA 6, PAGA 4</span>
+          <span class="oneofone-sup-opt__sub">6 pares pelo preço de 4</span>
+        </span>
+      </div>
+      <div class="oneofone-sup-opt__prices">
+        <span class="oneofone-sup-opt__price">{{ pay_4_cents | money }}</span>
+        <s class="oneofone-sup-opt__compare">{{ regular_6_cents | money }}</s>
+      </div>
+    </div>
+
+    <div class="oneofone-sup-slots"></div>
+
+    {%- comment -%} Meias grátis + envio grátis, como no tema anterior: por selecionar → uma faixa; selecionado → meias em cima, envio em baixo. Envio só quando o pack chega aos 50 €. {%- endcomment -%}
+    {%- if pay_4_cents >= 5000 -%}{%- assign perk_envio = true -%}{%- else -%}{%- assign perk_envio = false -%}{%- endif -%}
+    <div class="oneofone-sup-perk oneofone-sup-perk--combined">
+      <span class="oneofone-sup-perk__label">{% if perk_envio %}Envio <span class="oneofone-sup-perk__gratis">Grátis</span> + {% endif %}1 Par <span class="oneofone-sup-perk__gratis">Grátis</span></span>
+      <s class="oneofone-sup-perk__price">{% if perk_envio %}{{ grip.price | plus: 495 | money }}{% else %}{{ grip.price | money }}{% endif %}</s>
+    </div>
+    <div class="oneofone-sup-perk {% if perk_envio %}oneofone-sup-perk--top{% else %}oneofone-sup-perk--bottom oneofone-sup-perk--solo{% endif %}">
+      <img src="{{ grip_img }}" alt="" class="oneofone-sup-perk__img">
+      <span class="oneofone-sup-perk__label">+1 Par Meias <span class="oneofone-sup-perk__gratis">Grátis</span></span>
+      <s class="oneofone-sup-perk__price">{{ grip.price | money }}</s>
+    </div>
+    {%- if perk_envio -%}
+    <div class="oneofone-sup-perk oneofone-sup-perk--bottom">
+      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/truck-xxl.png?v=1788266470" alt="" class="oneofone-sup-perk__img oneofone-sup-perk__img--truck">
+      <span class="oneofone-sup-perk__label">+ Envio <span class="oneofone-sup-perk__gratis">Grátis</span></span>
+      <s class="oneofone-sup-perk__price">{{ 495 | money }}</s>
+    </div>
+    {%- endif -%}
+  </div>
+  {%- endcapture -%}
+
+  {%- comment -%} Meias: 6, 3, 1. Restantes produtos: 1, 3. {%- endcomment -%}
+  {%- if show_6 -%}
+    {{ card_6 }}{{ card_3 }}{{ card_1 }}
+  {%- else -%}
+    {{ card_1 }}{{ card_3 }}
+  {%- endif -%}
 
   <button class="oneofone-sup-btn" id="oneofone-sup-btn" type="button">
     ADICIONAR AO CARRINHO +
   </button>
 </div>
+{%- comment -%} Banner LEVA 3 PAGA 2 por baixo do botão de compra {%- endcomment -%}
+{%- render '1of1-bf-banner' -%}
 
-{%- render '1of1-complete-the-set', section_id: section.id -%}
+{%- unless show_set == false -%}
+  {%- render '1of1-complete-the-set', section_id: section.id -%}
+{%- endunless -%}
 
 <style>
-  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
-  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
   @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
@@ -83,7 +171,7 @@
 
   #oneofone-sup {
     margin: 16px 0 16px;
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
   }
 
   /* Cartão */
@@ -91,7 +179,7 @@
     position: relative;
     border: 1.5px solid #e5e5e5;
     border-radius: 12px;
-    padding: 22px 14px;
+    padding: 18px 14px;
     margin-bottom: 16px;
     cursor: pointer;
     background: #fff;
@@ -110,7 +198,7 @@
     right: 20px;
     background: #fff304;
     color: #000;
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
     font-size: 12px;
     line-height: 1;
     text-transform: uppercase;
@@ -180,7 +268,7 @@
   }
 
   #oneofone-sup .oneofone-sup-opt__name {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratBold', sans-serif !important;
     font-size: 16px;
     line-height: 1.3;
     color: #000;
@@ -193,8 +281,8 @@
     flex-shrink: 0;
   }
   #oneofone-sup .oneofone-sup-opt__price {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
-    font-size: 16px;
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 17px;
     line-height: 1;
     color: #000;
   }
@@ -211,8 +299,8 @@
   }
 
   #oneofone-sup .oneofone-sup-slots__label {
-    font-family: 'PoppinsMedium', sans-serif;
-    font-size: 12px;
+    font-family: 'MontserratSemiBold', sans-serif;
+    font-size: 11px;
     color: #666;
   }
 
@@ -242,7 +330,7 @@
     border: 1px solid #ccc;
     background: #fff;
     color: #111;
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
     font-size: 15px;
     appearance: none;
     -webkit-appearance: none;
@@ -253,25 +341,84 @@
     background-position: right 10px center;
   }
 
-  /* Faixas de ofertas */
+
+  /* Botão */
+  #oneofone-sup .oneofone-sup-btn {
+    width: 100%;
+    margin-top: 6px;
+    background-color: #fff304;
+    color: #000;
+    border: 1px solid #ffe304;
+    border-radius: 9999px;
+    padding: 18px 30px;
+    font-family: 'MontserratExtraBold', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 6px 2px #0000001a, 0 2px 4px -1px #0000000f;
+    transition: all .3s ease;
+  line-height: 1.4857;
+}
+  #oneofone-sup .oneofone-sup-btn:hover:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px #000;
+  }
+  #oneofone-sup .oneofone-sup-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+  /* Aumenta um pouco e volta devagar */
+  #oneofone-sup .oneofone-sup-btn:not(:disabled) { background-image: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .6) 50%, transparent 58%); background-size: 300% 100%; background-repeat: no-repeat; animation: oneofone-sup-pulse 3.9s ease-in-out infinite, oneofone-atc-fade 3.9s ease-in-out infinite; }
+  @keyframes oneofone-sup-pulse { 0% { transform: scale(1); } 30.8% { transform: scale(1.022); } 61.5%, 100% { transform: scale(1); } }
+  @keyframes oneofone-atc-fade { 0% { background-position: 100% 0; } 61.5%, 100% { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { #oneofone-sup .oneofone-sup-btn { animation: none !important; background-image: none !important; } }
+
+  /* Combo estilo Flair: título + subtítulo, preço com riscado por baixo, faixa de envio */
+  #oneofone-sup .oneofone-sup-opt__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #oneofone-sup .oneofone-sup-opt__sub {
+    font-family: 'MontserratSemibold', sans-serif !important;
+    font-size: 12px;
+    line-height: 1.2;
+    color: #666;
+  }
+  #oneofone-sup .oneofone-sup-opt__prices {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  #oneofone-sup .oneofone-sup-opt__compare {
+    font-size: 13px;
+    font-family: 'Montserratregular', sans-serif !important;
+    font-weight: 400;
+    color: #999;
+    text-decoration: line-through;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  /* Faixas de ofertas: compactas, ar premium. Por selecionar → uma linha clara; selecionado → meias em cima, envio em baixo, em preto */
   #oneofone-sup .oneofone-sup-perk {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #D2D2D2;
+    background: #f3f3f3;
+    border-top: 1px solid #e7e7e7;
     color: #111;
-    margin: 14px -14px -22px -14px;
-    padding: 10px 14px;
+    margin: 12px -14px -18px -14px;
+    padding: 7px 14px;
     border-radius: 0 0 10.5px 10.5px;
     pointer-events: none;
     transition: background .18s, color .18s;
   }
   #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk {
     background: #111;
+    border-top-color: #111;
     color: #fff;
   }
 
-  /* Não selecionado → uma faixa; selecionado → meias em cima, envio em baixo */
   #oneofone-sup .oneofone-sup-perk--top,
   #oneofone-sup .oneofone-sup-perk--bottom,
   #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk--combined {
@@ -284,74 +431,69 @@
   #oneofone-sup .oneofone-sup-perk--top {
     margin-bottom: 0;
     border-radius: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
-  #oneofone-sup .oneofone-sup-perk--bottom {
+  #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk--bottom {
     margin-top: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-top: 0;
+  }
+  /* Sem envio grátis (pack abaixo de 50 €): a linha das meias fica sozinha */
+  #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk--bottom.oneofone-sup-perk--solo {
+    margin-top: 12px;
+    padding-top: 6px;
   }
 
+  /* Ícone num pequeno quadrado escuro */
   #oneofone-sup .oneofone-sup-perk__img {
     display: none;
-    width: 36px;
-    height: 36px;
-    object-fit: cover;
-    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    padding: 3px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
     flex-shrink: 0;
-    opacity: 0.9;
   }
   #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk__img {
     display: block;
   }
-  #oneofone-sup .oneofone-sup-perk__img--truck {
-    object-fit: contain;
-    border-radius: 0;
-    opacity: 1;
-  }
 
   #oneofone-sup .oneofone-sup-perk__label {
     flex: 1;
-    font-family: 'PoppinsSemiBold', sans-serif !important;
-    font-size: 13px;
-    color: #000;
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 13.5px;
+    line-height: 1.2;
+    letter-spacing: .01em;
+    color: #222;
   }
   #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk__label {
     color: #fff;
   }
   #oneofone-sup .oneofone-sup-perk__gratis {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratBold', sans-serif !important;
+    color: #111;
+  }
+  #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk__gratis {
+    color: #fff304;
   }
   #oneofone-sup .oneofone-sup-perk__price {
+    font-family: 'MontserratMedium', sans-serif;
     font-size: 12px;
-    color: #666666;
+    color: #9a9a9a;
   }
   #oneofone-sup .oneofone-sup-opt--active .oneofone-sup-perk__price {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.45);
   }
 
-  /* Botão */
-  #oneofone-sup .oneofone-sup-btn {
-    width: 100%;
-    margin-top: 6px;
-    background-color: #fff304;
-    color: #000;
-    border: 1px solid #ffe304;
-    border-radius: 9999px;
-    padding: 14px 30px;
-    font-family: 'PoppinsBold', sans-serif;
-    font-size: 14px;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 4px 6px 2px #0000001a, 0 2px 4px -1px #0000000f;
-    transition: all .3s ease;
-  }
-  #oneofone-sup .oneofone-sup-btn:hover:not(:disabled) {
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px #000;
-  }
-  #oneofone-sup .oneofone-sup-btn:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-  }
+  /* NATAL: vermelho premium */
+  #oneofone-sup .oneofone-sup-opt__badge { background: #b3121f; color: #fff; }
+  #oneofone-sup .oneofone-sup-opt__badge::before { border-right-color: #6a0912; }
+  #oneofone-sup .oneofone-sup-opt__badge::after { border-left-color: #6a0912; }
 </style>
 
 <script>
@@ -369,6 +511,17 @@
   var btn = document.getElementById('oneofone-sup-btn');
   var opts = Array.from(wrap.querySelectorAll('.oneofone-sup-opt'));
   var active = null;
+
+  // Texto do botão conforme o pack escolhido
+  function btnLabel() {
+    var qty = active && active.dataset.qty;
+    if (qty === '3') return 'LEVAR 3, PAGAR 2 +';
+    if (qty === '6') return 'LEVAR 6, PAGAR 4 +';
+    return 'ADICIONAR AO CARRINHO +';
+  }
+  function refreshBtn() {
+    if (!btn.disabled) btn.textContent = btnLabel();
+  }
 
   // Opção 1 = Tamanho da Manga, opção 2 = Tamanho da Caneleira
   function findVariant(o1, o2) {
@@ -439,8 +592,9 @@
     }
     sel.dataset.prev = sel.value;
     syncRow(row);
+    pushToNative(row);
     btn.disabled = false;
-    btn.textContent = 'ADICIONAR AO CARRINHO +';
+    btn.textContent = btnLabel();
   }
 
   // Valores escolhidos no seletor nativo (variant-selects), por ordem de opção
@@ -454,10 +608,95 @@
     });
   }
 
+  // Quando o cliente muda qualquer linha, o seletor nativo (em cima) acompanha
+  var syncingNative = false;
+  function pushToNative(row) {
+    var root = document.getElementById(NATIVE_ID);
+    if (!root) return;
+    var vals = [
+      (row.querySelector('.oneofone-sup-slot__select--1') || {}).value,
+      (row.querySelector('.oneofone-sup-slot__select--2') || {}).value
+    ];
+    var groups = root.querySelectorAll('fieldset, .select');
+    syncingNative = true;
+    try {
+      vals.forEach(function (val, i) {
+        var g = groups[i];
+        if (!g || val == null || val === '') return;
+        var radio = Array.prototype.find.call(g.querySelectorAll('input[type="radio"]'), function (r) { return r.value === val; });
+        if (radio) {
+          if (!radio.checked) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          return;
+        }
+        var sel = g.querySelector('select');
+        if (sel && sel.value !== val) {
+          sel.value = val;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    } finally {
+      syncingNative = false;
+    }
+  }
+
+  // Seletor nativo: tamanhos sem stock ficam bloqueados e, se a combinação escolhida
+  // está esgotada (ex.: mudar a manga para Criança com "Pequeno" selecionado),
+  // passa logo para o primeiro tamanho com stock
+  function enforceNative() {
+    var root = document.getElementById(NATIVE_ID);
+    if (!root || SINGLE || !HAS_OPT2) return;
+    var groups = root.querySelectorAll('fieldset, .select');
+    var g1 = groups[0], g2 = groups[1];
+    if (!g1 || !g2) return;
+    function checked(g) { var c = g.querySelector('input:checked, select'); return c ? c.value : null; }
+    function items(g) { return Array.prototype.slice.call(g.querySelectorAll('input[type="radio"], option')); }
+    function block(el, off) {
+      if (el.disabled !== off) el.disabled = off;
+      if (el.tagName === 'INPUT') el.classList.toggle('disabled', off);
+    }
+    var v1 = checked(g1);
+    items(g1).forEach(function (el) {
+      block(el, !VARIANTS.some(function (v) { return v.option1 === el.value && v.available; }));
+    });
+    items(g2).forEach(function (el) {
+      var v = findVariant(v1, el.value);
+      block(el, !(v && v.available));
+    });
+    var cur = findVariant(v1, checked(g2));
+    if (cur && cur.available) return;
+    var alt = items(g2).find(function (el) { return !el.disabled; });
+    if (!alt) return;
+    if (alt.tagName === 'OPTION') {
+      var sel = g2.querySelector('select');
+      sel.value = alt.value;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      alt.checked = true;
+      alt.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+  enforceNative();
+  // Se o tema voltar a desenhar o seletor, volta a bloquear os esgotados
+  (function () {
+    var root = document.getElementById(NATIVE_ID);
+    if (!root || !root.parentNode || !window.MutationObserver) return;
+    var timer;
+    new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(enforceNative, 50);
+    }).observe(root.parentNode, { childList: true, subtree: true });
+  })();
+
   // Quando o cliente muda o seletor nativo, as linhas do cartão ativo acompanham
   document.addEventListener('change', function (e) {
+    if (syncingNative) return; // alteração feita por nós (pushToNative): não voltar a mexer nas linhas
     var root = e.target.closest && e.target.closest('variant-selects');
-    if (!root || root.id !== NATIVE_ID || !active) return;
+    if (!root || root.id !== NATIVE_ID) return;
+    enforceNative();
+    if (!active) return;
     var nat = nativeValues();
     active.querySelectorAll('.oneofone-sup-slot').forEach(function (row) {
       [1, 2].forEach(function (n) {
@@ -471,7 +710,7 @@
       syncRow(row);
     });
     btn.disabled = false;
-    btn.textContent = 'ADICIONAR AO CARRINHO +';
+    btn.textContent = btnLabel();
   });
 
   function buildRow(slots, i, def) {
@@ -529,11 +768,12 @@
       active = opt;
       opt.classList.add('oneofone-sup-opt--active');
       buildSlots(opt, parseInt(opt.dataset.qty));
+      refreshBtn();
     });
   });
 
-  // x2 selecionado por defeito
-  var defaultOpt = wrap.querySelector('[data-qty="2"] .oneofone-sup-opt__top');
+  // x3 (compra 2, leva 1 grátis) selecionado por defeito
+  var defaultOpt = wrap.querySelector('[data-qty="3"] .oneofone-sup-opt__top');
   if (defaultOpt) defaultOpt.click();
 
   async function openCartDrawer() {
@@ -596,7 +836,7 @@
       if (res.ok) {
         await openCartDrawer();
         btn.disabled = false;
-        btn.textContent = 'ADICIONAR AO CARRINHO +';
+        btn.textContent = btnLabel();
       } else {
         var err = await res.json();
         var outOfStock = /esgotado|out of stock|sold out/i.test(err.description || '');

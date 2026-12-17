@@ -369,8 +369,10 @@
 /* Header icons (desktop) */
 .desktop-localization-wrapper {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* país e idioma sempre lado a lado (a fonte Montserrat é mais larga) */
+  align-items: center;
   justify-content: flex-end;
+  white-space: nowrap;
 }
 
 .desktop-localization-wrapper .localization-selector + .disclosure__list-wrapper {

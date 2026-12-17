@@ -325,10 +325,14 @@
         <article class="oof-card" data-product="{{ block.settings.product_handle }}" {{ block.shopify_attributes }}>
           <div class="oof-media">
             {%- if block.settings.image_left != blank -%}
-              <img src="{{ block.settings.image_left }}" alt="{{ block.settings.name | escape }}" loading="lazy" decoding="async">
+              {%- assign oof_image_left = block.settings.image_left -%}
+              {%- unless oof_image_left contains 'width=' -%}{%- if oof_image_left contains 'cdn.shopify.com/s/files' and oof_image_left contains '?v=' -%}{%- assign oof_image_left = oof_image_left | append: '&width=800' -%}{%- endif -%}{%- endunless -%}
+              <img src="{{ oof_image_left }}" alt="{{ block.settings.name | escape }}" loading="lazy" decoding="async">
             {%- endif -%}
             {%- if block.settings.image_right != blank -%}
-              <img src="{{ block.settings.image_right }}" alt="{{ block.settings.name | escape }} em ação" loading="lazy" decoding="async">
+              {%- assign oof_image_right = block.settings.image_right -%}
+              {%- unless oof_image_right contains 'width=' -%}{%- if oof_image_right contains 'cdn.shopify.com/s/files' and oof_image_right contains '?v=' -%}{%- assign oof_image_right = oof_image_right | append: '&width=800' -%}{%- endif -%}{%- endunless -%}
+              <img src="{{ oof_image_right }}" alt="{{ block.settings.name | escape }} em ação" loading="lazy" decoding="async">
             {%- endif -%}
           </div>
           <div class="oof-body">

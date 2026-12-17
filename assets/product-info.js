@@ -125,8 +125,8 @@ if (!customElements.get('product-info')) {
             callback(html);
           })
           .then(() => {
-            // set focus to last clicked option value
-            document.querySelector(`#${targetId}`)?.focus();
+            // set focus to last clicked option value (preventScroll: não subir a página ao trocar a variante)
+            document.querySelector(`#${targetId}`)?.focus({ preventScroll: true });
           })
           .catch((error) => {
             if (error.name === 'AbortError') {
@@ -377,7 +377,10 @@ if (!customElements.get('product-info')) {
       }
 
       get productForm() {
-        return this.querySelector(`product-form`);
+        // Só o formulário do produto principal. Antes apanhava o primeiro <product-form> da secção, que nalgumas páginas
+        // é o do "Combina perfeito com" (ex.: Meias Pro Grip) e ficava "Esgotado" ao mudar o tamanho nos seletores.
+        const mainForm = this.querySelector(`#product-form-${this.dataset.section}`);
+        return mainForm ? mainForm.closest('product-form') : null;
       }
 
       get productModal() {

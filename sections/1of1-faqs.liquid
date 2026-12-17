@@ -56,11 +56,21 @@
 </div>
 
 <style>
-  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
-  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
   @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
@@ -72,7 +82,7 @@
     margin: 0 auto;
     padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
     background: {{ section.settings.bg_color }};
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
   }
 
   .oneofone-faq--{{ uid }} .oneofone-faq__header {
@@ -84,7 +94,7 @@
     border-bottom: 1px solid #e6e6e6;
   }
   .oneofone-faq--{{ uid }} .oneofone-faq__eyebrow {
-    font-family: 'PoppinsBold', sans-serif !important;
+    font-family: 'MontserratBold', sans-serif !important;
     font-size: 21px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -127,7 +137,7 @@
   .oneofone-faq--{{ uid }} .oneofone-faq__item summary::-webkit-details-marker { display: none; }
 
   .oneofone-faq--{{ uid }} .oneofone-faq__q {
-    font-family: 'PoppinsSemiBold', sans-serif;
+    font-family: 'MontserratSemiBold', sans-serif;
     font-size: 10.5px;
     letter-spacing: 1.3px;
     text-transform: uppercase;
@@ -168,14 +178,14 @@
 
   .oneofone-faq--{{ uid }} .oneofone-faq__a {
     padding: 0 14px 16px;
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
     font-size: 13px;
     color: rgba(0,0,0,0.52);
     line-height: 1.8;
   }
   .oneofone-faq--{{ uid }} .oneofone-faq__a p { margin: 0 0 6px 0; }
   .oneofone-faq--{{ uid }} .oneofone-faq__a p:last-child { margin-bottom: 0; }
-  .oneofone-faq--{{ uid }} .oneofone-faq__a strong { font-family: 'PoppinsBold', sans-serif; color: #111; }
+  .oneofone-faq--{{ uid }} .oneofone-faq__a strong { font-family: 'MontserratBold', sans-serif; color: #111; }
 
   .oneofone-faq--{{ uid }} .oneofone-faq__extra { display: none; }
   .oneofone-faq--{{ uid }} .oneofone-faq__extra.is-open { display: block; }
@@ -187,7 +197,7 @@
     border: 1.5px solid rgba(0,0,0,0.18);
     border-radius: 99px;
     padding: 8px 18px;
-    font-family: 'PoppinsBold', sans-serif;
+    font-family: 'MontserratExtraBold', sans-serif;
     font-size: 10px;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -195,7 +205,8 @@
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     -webkit-tap-highlight-color: transparent;
-  }
+  line-height: 1.44;
+}
   .oneofone-faq--{{ uid }} .oneofone-faq__more:hover {
     background: #111;
     border-color: #111;
@@ -262,7 +273,7 @@
     {
       "name": "1of1 FAQs",
       "blocks": [
-        { "type": "faq", "settings": { "question": "Quanto tempo demora a entrega?", "answer": "<p>A tua encomenda é enviada no próprio dia ou no próximo dia útil e chega em 3 a 5 dias úteis.</p>" } },
+        { "type": "faq", "settings": { "question": "Quanto tempo demora a entrega?", "answer": "<p>As entregas demoram normalmente entre <strong>24/48 horas úteis</strong> a chegar a <strong>Portugal Continental</strong> e <strong>3/5 dias úteis</strong> para as Ilhas.</p>" } },
         { "type": "faq", "settings": { "question": "Têm garantia?", "answer": "<p>Sim. Todos os produtos 1OF1 incluem 3 anos de garantia contra defeitos de fabrico.</p>" } },
         { "type": "faq", "settings": { "question": "Têm envio gratuito?", "answer": "<p>Sim, todas as encomendas têm envio gratuito.</p>" } }
       ]

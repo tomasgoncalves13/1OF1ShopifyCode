@@ -130,6 +130,8 @@
               aria-labelledby="predictive-search-products"
             >
               {%- for product in predictive_search.resources.products -%}
+                {%- assign prenda_key = '|' | append: product.handle | append: '|' -%}
+                {%- if '|pro-grip-socks|airflow-proo|mini-caneleiras|' contains prenda_key -%}{%- continue -%}{%- endif -%}
                 <li
                   id="predictive-search-option-product-{{ forloop.index }}"
                   class="predictive-search__list-item"

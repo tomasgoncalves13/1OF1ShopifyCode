@@ -97,11 +97,21 @@
 </div>
 
 <style>
-  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
-  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
-  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
   @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
@@ -117,7 +127,7 @@
   }
   .oneofone-cts--{{ cts_uid }} .oneofone-cts__title {
     margin: 0 0 10px;
-    font-family: 'PoppinsBold', sans-serif !important;
+    font-family: 'MontserratBold', sans-serif !important;
     font-size: 19px;
     letter-spacing: 0.01em;
     text-transform: uppercase;
@@ -182,7 +192,7 @@
     border: 1.5px solid #ddd;
     background: #f7f7f7;
     color: #111;
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
     font-size: 11px;
     appearance: none;
     -webkit-appearance: none;
@@ -194,7 +204,7 @@
   }
   .oneofone-cts--{{ cts_uid }} .oneofone-cts__name {
     margin: 0 0 3px;
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
     font-size: 12.5px;
     color: #111;
   }
@@ -205,12 +215,12 @@
     gap: 6px;
   }
   .oneofone-cts--{{ cts_uid }} .oneofone-cts__price-now {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
     font-size: 13px;
     color: #111;
   }
   .oneofone-cts--{{ cts_uid }} .oneofone-cts__price-was {
-    font-family: 'PoppinsLight', sans-serif;
+    font-family: 'Montserratregular', sans-serif;
     font-size: 12px;
     color: #999;
     text-decoration: line-through;
@@ -228,11 +238,12 @@
     border: none;
     border-radius: 999px;
     padding: 9px 16px;
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratExtraBold', sans-serif !important;
     font-size: 12px;
     cursor: pointer;
     white-space: nowrap;
-  }
+  line-height: 1.5333 !important;
+}
   .oneofone-cts--{{ cts_uid }} .oneofone-cts__add[disabled] {
     background: #ccc;
     cursor: not-allowed;
@@ -250,12 +261,13 @@
     background: none;
     border: none;
     padding: 4px;
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratExtraBold', sans-serif !important;
     font-size: 12.5px;
     text-decoration: underline;
     color: #111;
     cursor: pointer;
-  }
+  line-height: 1.472 !important;
+}
 </style>
 
 <script>

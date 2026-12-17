@@ -136,12 +136,13 @@ class CartItems extends HTMLElement {
         section: 'cart-live-region-text',
         selector: '.shopify-section',
       },
-      {
+      // A página /cart pode não ter a secção main-cart-footer (o resumo vive dentro de main-cart-items)
+      document.getElementById('main-cart-footer') && {
         id: 'main-cart-footer',
         section: document.getElementById('main-cart-footer').dataset.id,
         selector: '.js-contents',
       },
-    ];
+    ].filter(Boolean);
   }
 
   updateQuantity(line, quantity, event, name, variantId) {

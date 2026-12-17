@@ -44,7 +44,7 @@
           "type": "pill",
           "settings": {
             "label": "Garantia 3 Anos",
-            "description": "Todos os produtos 1OF1 têm garantia de 3 anos contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto.",
+            "description": "Todos os produtos 1OF1 têm garantia de <strong>3 anos</strong> contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto.",
             "icon_type": "shield"
           }
         },
@@ -52,7 +52,7 @@
           "type": "pill",
           "settings": {
             "label": "Envio CTT",
-            "description": "Enviamos por CTT Expresso. A encomenda sai no dia útil seguinte e chega entre 3 a 5 dias. Recebes informações de rastreio por email. Envio grátis a partir de 40 euros.",
+            "description": "Entregas para Portugal Continental são feitas em média em <strong>24h - 48h</strong> por <strong>CTT EXPRESSO!</strong> Encomendas para as ilhas e estrangeiro levam em média <strong>3/5 dias</strong> a chegar!",
             "icon_type": "ctt"
           }
         },
@@ -60,7 +60,7 @@
           "type": "pill",
           "settings": {
             "label": "Testa 30 Dias",
-            "description": "Tens 30 dias para experimentar. Se não ficares satisfeito, devolves e reembolsamos o valor do produto. Sem complicações.",
+            "description": "Tens <strong>30 dias</strong> para experimentar. Se não ficares satisfeito, devolves e reembolsamos o valor do produto. Sem complicações.",
             "icon_type": "pin"
           }
         }

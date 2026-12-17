@@ -100,6 +100,16 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+  /* PC: logo ao centro e região/idioma/pesquisa/carrinho encostados à direita, longe do logo */
+  @media screen and (min-width: 990px) {
+    .header.header--middle-center.page-width {
+      max-width: none;
+      padding-left: 4rem;
+      padding-right: 4rem;
+      grid-template-columns: 1fr auto 1fr;
+    }
+    .header.header--middle-center .header__icons { justify-self: end; }
+  }
 {%- endstyle -%}
 
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
@@ -172,6 +182,15 @@
                 sizes: sizes,
                 preload: true
             }}
+            <img
+              class="header__heading-logo-white"
+              src="{{ '1of1-logo-white.png' | asset_url }}"
+              width="{{ settings.logo_width }}"
+              height="{{ logo_height }}"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            >
           </div>
         {%- else -%}
           <span class="h2">{{ shop.name }}</span>
@@ -207,6 +226,15 @@
                 sizes: sizes,
                 preload: true
             }}
+            <img
+              class="header__heading-logo-white"
+              src="{{ '1of1-logo-white.png' | asset_url }}"
+              width="{{ settings.logo_width }}"
+              height="{{ logo_height }}"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            >
           </div>
         {%- else -%}
           <span class="h2">{{ shop.name }}</span>
@@ -241,6 +269,21 @@
           </localization-form>
         {%- endif -%}
       </div>
+      {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+        <div class="oneofone-flag">
+          {%- form 'localization', id: 'OneofoneFlagForm', class: 'oneofone-flag__form' -%}
+            <span class="oneofone-flag__btn">
+              <img src="https://cdn.shopify.com/static/images/flags/{{ localization.country.iso_code | downcase }}.svg?width=48" alt="{{ localization.country.name | escape }}" width="22" height="22" loading="lazy" class="oneofone-flag__img">
+              <label class="visually-hidden" for="OneofoneFlagSelect">{{ 'localization.country_label' | t }}</label>
+              <select id="OneofoneFlagSelect" class="oneofone-flag__select" name="country_code" aria-label="{{ 'localization.country_label' | t }}" onchange="this.form.submit()">
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+                {%- endfor -%}
+              </select>
+            </span>
+          {%- endform -%}
+        </div>
+      {%- endif -%}
       {% render 'header-search', input_id: 'Search-In-Modal' %}
 
 
@@ -252,11 +295,13 @@
       {%- endfor -%}
 
       <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
-        {% if cart == empty %}
-          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-        {% else %}
-          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-        {% endif %}
+        <span class="svg-wrapper">
+          <svg class="icon icon-cart" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.53 44.83" style="transform: scale(0.9);">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12.36,10.93l29.38-.08q.72,16.41,1.45,32.8H10.66Z" transform="translate(-9.16 -0.32)"></path>
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19.39,10.85V9.52a7.7,7.7,0,1,1,15.39,0v1.33" transform="translate(-9.16 -0.32)"></path>
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19.12,15.46a7.7,7.7,0,0,0,15.08,0" transform="translate(-9.16 -0.32)"></path>
+          </svg>
+        </span>
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         {%- if cart != empty -%}
           <div class="cart-count-bubble">
@@ -641,6 +686,13 @@
 
 
 <style>
+/* Logo branco: só aparece no topo da página inicial, no telemóvel (ver main-banner-blackfriday.liquid) */
+.header__heading-logo-white {
+  display: none;
+  max-width: 100%;
+  height: auto;
+}
+
 .section-header {
   position: fixed;
   top: 0px;
@@ -656,3 +708,153 @@
 
 
 </style>
+
+{%- comment -%} Menu flutuante tipo "pill" ao fazer scroll + bolha do carrinho amarela {%- endcomment -%}
+<style>
+  @font-face { font-family: 'MontserratBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+
+  @font-face { font-family: 'MontserratSemiBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+
+  .header__icon span {
+    height: 100%;
+    font-family: MontserratSemiBold, sans-serif !important;
+  }
+
+  /* Cesto do carrinho: mesmo tamanho do Dazur (24px) */
+  .header__icon--cart .svg-wrapper svg.icon-cart { width: 24px !important; height: 24px !important; }
+  .header__icon--cart .svg-wrapper { transform: translateY(-1px); }
+
+  /* Bolha do carrinho: amarelo da marca, texto preto */
+  .header__icon--cart .cart-count-bubble {
+    background-color: #c1121f;
+    color: #fff;
+    font-family: 'MontserratBold', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 0.95rem;
+    line-height: 1;
+    min-width: 1.7rem;
+    width: auto;
+    height: 1.7rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    box-sizing: border-box;
+  }
+
+  /* O menu faz scroll com a página; quando sai do ecrã, aparece a pill flutuante */
+  html body .section-header {
+    position: relative !important;
+    top: auto !important;
+    will-change: auto !important;
+  }
+
+  html.oneofone-hdr-float body .section-header {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  html.oneofone-hdr-float body .section-header .header-wrapper {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    z-index: 90;
+    border: 0 !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    box-shadow: 0 10px 30px rgba(11, 31, 51, 0.14), 0 1px 3px rgba(11, 31, 51, 0.06);
+    animation: oneofone-hdr-in 0.36s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+
+  html.oneofone-hdr-float body .section-header .header-wrapper .header {
+    max-width: none;
+    height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 14px;
+    padding-right: 10px;
+  }
+
+  @keyframes oneofone-hdr-in {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media screen and (min-width: 990px) {
+    html.oneofone-hdr-float body .section-header .header-wrapper {
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: min(1240px, calc(100% - 48px));
+    }
+    html.oneofone-hdr-float body .section-header .header-wrapper .header {
+      padding-left: 24px;
+      padding-right: 20px;
+    }
+  }
+
+  /* Bandeira do país (só tele): fora da pill fica escondida */
+  .oneofone-flag { display: none; }
+  .oneofone-flag__btn { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+  .oneofone-flag__img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+  .oneofone-flag__select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+
+  /* Tele, pill flutuante: ☰ 🔍 | logo | 🇵🇹 🛒 (igual ao Dazur) */
+  @media screen and (max-width: 989px) {
+    html.oneofone-hdr-float body .section-header .header-wrapper .header {
+      grid-template-areas: "menu search heading flag cart";
+      grid-template-columns: 44px 44px minmax(0, 1fr) auto 44px;
+      column-gap: 6px;
+    }
+    html.oneofone-hdr-float body .section-header .header-wrapper .header__icons { display: contents; }
+    html.oneofone-hdr-float body .section-header .header-wrapper header-drawer { grid-area: menu; justify-self: start; margin-left: -8px; }
+    html.oneofone-hdr-float body .section-header .header-wrapper .header__search { grid-area: search; justify-self: start; }
+    html.oneofone-hdr-float body .section-header .header-wrapper .header__heading,
+    html.oneofone-hdr-float body .section-header .header-wrapper .header__heading-link { grid-area: heading; justify-self: center; text-align: center; }
+    html.oneofone-hdr-float body .section-header .header-wrapper .oneofone-flag { display: flex; grid-area: flag; }
+    html.oneofone-hdr-float body .section-header .header-wrapper #cart-icon-bubble { grid-area: cart; justify-self: end; margin-right: -4px; }
+    html.oneofone-hdr-float body .section-header .header-wrapper .header__heading-logo-wrapper { transform: scale(0.93); }
+    html.oneofone-hdr-float body .section-header .header-wrapper .oneofone-flag__img { width: 22px; height: 22px; }
+    html.oneofone-hdr-float body .section-header .header-wrapper .desktop-localization-wrapper { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.oneofone-hdr-float body .section-header .header-wrapper { animation: none; }
+  }
+</style>
+<script>
+  (function () {
+    var d = document.documentElement;
+    var sec = document.querySelector('.section-header');
+    if (!sec || sec.dataset.floatReady === '1') return;
+    sec.dataset.floatReady = '1';
+
+    // Guarda o espaço do menu quando ele fica fixo (evita saltos no conteúdo)
+    function holdSpace() {
+      if (d.classList.contains('oneofone-hdr-float')) return;
+      var h = sec.offsetHeight;
+      if (h > 0) sec.style.minHeight = h + 'px';
+    }
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      d.classList.toggle('oneofone-hdr-float', sec.getBoundingClientRect().bottom <= 0);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+
+    holdSpace();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { sec.style.minHeight = ''; holdSpace(); update(); });
+    window.addEventListener('load', function () { holdSpace(); update(); });
+  })();
+</script>

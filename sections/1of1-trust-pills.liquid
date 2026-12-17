@@ -45,6 +45,16 @@
 </div>
 
 <style>
+  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
+  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
+  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
+  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
+  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Montserratregular';   src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype'); font-display: swap; }
   #oneofone-tp-{{ uid }} {
     border: 1px solid {{ section.settings.border_color }};
     border-radius: 14px;
@@ -102,6 +112,7 @@
     padding: 12px 16px 14px;
     font-size: 12px; font-weight: 400; color: {{ section.settings.body_color }}; line-height: 1.65;
   }
+  #oneofone-tp-{{ uid }} .oneofone-tp__panel-body strong { font-family: 'MontserratBold', sans-serif; font-weight: normal; color: #141414; }
 
   @media screen and (min-width: 1024px) {
     #oneofone-tp-{{ uid }} {
@@ -144,6 +155,10 @@
     var panel = root.querySelector('.oneofone-tp__panel');
     var body  = root.querySelector('[data-oneofone-tp-body]');
     var texts = {{ section.blocks | map: 'settings' | map: 'description' | json }};
+    // Só permite <strong>…</strong>; todo o resto é texto escapado.
+    function fmt(t) {
+      return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&lt;(\/?)strong&gt;/g, '<$1strong>');
+    }
     var current = -1;
 
     items.forEach(function (btn) {
@@ -166,7 +181,7 @@
 
         btn.classList.add('is-active');
         btn.setAttribute('aria-expanded', 'true');
-        body.textContent = texts[idx] || '';
+        body.innerHTML = fmt(texts[idx]);
         panel.classList.add('is-open');
         panel.setAttribute('aria-hidden', 'false');
         current = idx;
@@ -296,7 +311,7 @@
           "type": "textarea",
           "id": "description",
           "label": "Descrição (mostrada ao clicar)",
-          "default": "Todos os produtos 1OF1 têm garantia de 3 anos contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto."
+          "default": "Todos os produtos 1OF1 têm garantia de <strong>3 anos</strong> contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto."
         },
         {
           "type": "select",
@@ -328,7 +343,7 @@
           "type": "pill",
           "settings": {
             "label": "Garantia 3 Anos",
-            "description": "Todos os produtos 1OF1 têm garantia de 3 anos contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto.",
+            "description": "Todos os produtos 1OF1 têm garantia de <strong>3 anos</strong> contra defeitos de fabrico. Se algo não estiver bem, tratamos do assunto.",
             "icon_type": "shield"
           }
         },
@@ -336,7 +351,7 @@
           "type": "pill",
           "settings": {
             "label": "Envio CTT",
-            "description": "Enviamos por CTT Expresso. A encomenda sai no dia útil seguinte e chega entre 3 a 5 dias. Recebes informações de rastreio por email. Envio grátis a partir de 40 euros.",
+            "description": "Entregas para Portugal Continental são feitas em média em <strong>24h - 48h</strong> por <strong>CTT EXPRESSO!</strong> Encomendas para as ilhas e estrangeiro levam em média <strong>3/5 dias</strong> a chegar!",
             "icon_type": "ctt"
           }
         },
@@ -344,7 +359,7 @@
           "type": "pill",
           "settings": {
             "label": "Testa 30 Dias",
-            "description": "Tens 30 dias para experimentar. Se não ficares satisfeito, devolves e reembolsamos o valor do produto. Sem complicações.",
+            "description": "Tens <strong>30 dias</strong> para experimentar. Se não ficares satisfeito, devolves e reembolsamos o valor do produto. Sem complicações.",
             "icon_type": "pin"
           }
         }

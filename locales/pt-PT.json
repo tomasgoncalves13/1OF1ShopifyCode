@@ -594,7 +594,7 @@
   "tabs": {
     "features": "Benefícios",
     "performance": "Características",
-    "main_title": "Canaleiras de Nível Superior",
+    "main_title": "Caneleiras de Nível Superior",
     "shipping_returns": "Envios",
     "adaptive_fit_alt": "Ajuste Adaptável",
     "adaptive_fit_title": "AJUSTE ADAPTÁVEL",
@@ -621,27 +621,27 @@
     "professional_quality_label": "Qualidade profissional:",
     "professional_quality_desc": "Confiada por jogadores de todos os níveis, do amador ao elite.",
     "shipping": "Envio:",
-    "free_shipping_over": "Envio Grátis acima de 40€ · CTT 2-4 Dias Úteis",
+    "free_shipping_over": "Envio Grátis acima de 50€ · CTT 2-4 Dias Úteis",
     "standard_delivery": "Entrega padrão: 1–2 dias úteis (Portugal), 2–3 (Espanha), 4–6 (UE), 7–10 (Internacional).",
     "returns": "Devoluções:",
     "return_policy": "Temos política de devolução de 30 dias",
     "return_conditions": "Os artigos devem ser devolvidos no estado original, com etiquetas e embalagem intacta, para reembolso total ou troca",
     "return_instructions": "Para devolver um produto, contacta a nossa equipa de apoio com os dados da encomenda para iniciar o processo",
     "shipping_portugal": "Portugal:",
-    "shipping_portugal_desc": "Envio Grátis acima de 40€ · CTT 2-4 Dias Úteis",
+    "shipping_portugal_desc": "Envio Grátis acima de 50€ · CTT 2-4 Dias Úteis",
     "shipping_spain": "Espanha:",
-    "shipping_spain_desc": "Envio Grátis acima de 40€ · CTT 3-5 Dias Úteis",
+    "shipping_spain_desc": "Envio Grátis acima de 50€ · CTT 3-5 Dias Úteis",
     "shipping_europe": "Resto da Europa:",
-    "shipping_europe_desc": "Envio Grátis acima de 40€ · CTT 4-7 Dias Úteis",
+    "shipping_europe_desc": "Envio Grátis acima de 50€ · CTT 4-7 Dias Úteis",
     "shipping_world": "Resto do Mundo:",
-    "shipping_world_desc": "Envio Grátis acima de 40€ · CTT 5-10 Dias Úteis",
+    "shipping_world_desc": "Envio Grátis acima de 50€ · CTT 5-10 Dias Úteis",
     "more_details": "Para mais detalhes, visita a nossa Política de Envio e Política de Devoluções.",
     "worldwide_shipping": "Oferecemos envio para todo o mundo",
     "money_back": "Testa 30 Dias Sem Risco",
     "locked_in": "Liberdade e confiança total em campo:",
     "locked_in_fit": "Ficam no sítio o jogo todo:",
     "protection": "Proteção, sem compromissos:",
-    "locked_in_text": "Ultra-leves e discretas, sentes-as como se não estivesses a usar nada.",
+    "locked_in_text": "Ultra-leves e discretas, sentes-as como se não estivesses a usar nada. Sem distrações, o foco fica todo no jogo.",
     "locked_in_fit_text": "Não escorregam. Não precisam de fita. Caneleiras que ficam fixas no sítio durante os 90 minutos.",
     "protection_text": "A tecnologia anti-impacto TTP dá-te a proteção de que precisas, sem afetar o teu rendimento.",
     "seamless_fit": "Ajuste Perfeito",
@@ -652,11 +652,11 @@
     "stylish_aesthetic": "Estética elegante"
   },
   "gift": {
-    "banner_highlight": "OFERTA INCLUÍDA",
-    "banner_title": "MEIAS PRO GRIP",
-    "banner_free": "GRÁTIS",
+    "banner_highlight": "PROMOÇÃO DE NATAL",
+    "banner_title": "LEVA 3, PAGA 2",
+    "banner_free": "Mistura à vontade, o produto mais barato é grátis.",
     "banner_old_price": "{{ price }}",
-    "banner_image_alt": "Meias Grip"
+    "banner_image_alt": "Natal"
   },
   "shipping": {
     "guarantee_alt": "Garantia",
@@ -949,7 +949,7 @@
     "bundles": "Packs"
   },
   "promo_bar": {
-    "offer": "MEIAS ANTIDERRAPANTES GRÁTIS!",
+    "offer": "NATAL · LEVA 3, PAGA 2",
     "shop_now": "COMPRAR"
   },
   "purpose_section": {
@@ -963,7 +963,7 @@
     "final_product_alt": "Produto final",
     "exclusive_products": "PRODUTOS EXCLUSIVOS",
     "final_p1": "Não nos contentámos com o comum. Por isso criámos melhor.",
-    "final_p2": "De Canaleiras Embutidas que ficam no lugar a caneleiras leves que não te abrandam, cada produto foi feito para performance — e criado para refletir quem tu és.",
+    "final_p2": "De Caneleiras Embutidas que ficam no lugar a caneleiras leves que não te abrandam, cada produto foi feito para performance — e criado para refletir quem tu és.",
     "final_p3": "Porque o futebol é mais do que um jogo — é autoexpressão."
   },
   "community_section": {
@@ -1062,7 +1062,7 @@
     "title": "Envio",
     "intro_1": "Na 1OF1 Fútbol, comprometemo-nos a entregar a sua encomenda de forma rápida e sem complicações.",
     "intro_2": "Cada encomenda é cuidadosamente embalada pela nossa equipa para garantir que chega em perfeitas condições.",
-    "free_shipping": "Envio Grátis acima de 40€ · CTT 2-4 Dias Úteis",
+    "free_shipping": "Envio Grátis acima de 50€ · CTT 2-4 Dias Úteis",
     "tracking_info": "Um código de rastreamento será enviado ao cliente no prazo de 24 horas após o processamento da encomenda. Todas as encomendas serão enviadas do nosso armazém em 1–2 dias úteis. Todos os prazos de envio são calculados a partir da data de expedição.",
     "portugal_title": "PORTUGAL 🇵🇹",
     "portugal_text": "Envio Padrão Rastreado (1–2 dias úteis)",
@@ -1200,10 +1200,22 @@
     "extra_15_2": "EXTRA",
     "extra_25_1": "25%",
     "extra_25_2": "EXTRA",
-    "gift_1": "MEIA",
+    "gift_1": "MEIAS",
     "gift_2": "GRÁTIS",
+    "free_airflow_1": "AIRFLOW",
+    "free_airflow_2": "GRÁTIS",
+    "free_mini_1": "MINI",
+    "free_mini_2": "GRÁTIS",
+    "rw_name_ship": "Envio|grátis",
+    "rw_name_socks": "Meias|Grip",
+    "rw_name_airflow": "Airflow|Pro",
+    "rw_name_mini": "Mini|Caneleiras",
     "free_shipping_unlocked": "DESBLOQUEASTE ENVIO GRÁTIS!",
-    "add_amount_free_shipping": "Faltam {{ amount }} para Envio Grátis"
+    "all_unlocked": "DESBLOQUEASTE TODAS AS OFERTAS!",
+    "add_amount_free_shipping": "Faltam {{ amount }} para Envio Grátis",
+    "add_amount_free_socks": "Faltam {{ amount }} para Meias Grátis",
+    "add_amount_free_airflow": "Faltam {{ amount }} para Airflow Grátis",
+    "add_amount_free_mini": "Faltam {{ amount }} para Mini Caneleiras Grátis"
   },
   "reserve_timer": {
     "last_units": "Últimas unidades. Reservado por"

@@ -656,13 +656,13 @@
     "return_conditions": "Los artículos deben devolverse en su estado original, con etiquetas y embalaje intactos, para reembolso total o cambio.",
     "return_instructions": "Para devolver un producto, contacta con nuestro equipo de soporte con los datos de tu pedido para iniciar el proceso.",
     "shipping_portugal": "Portugal:",
-    "shipping_portugal_desc": "1-2 días hábiles (envío gratuito a partir de €45)",
+    "shipping_portugal_desc": "1-2 días hábiles (envío gratuito a partir de €50)",
     "shipping_spain": "España:",
-    "shipping_spain_desc": "2-3 días hábiles (envío gratuito a partir de €45)",
+    "shipping_spain_desc": "2-3 días hábiles (envío gratuito a partir de €50)",
     "shipping_europe": "Resto de Europa:",
-    "shipping_europe_desc": "4-6 días hábiles (envío gratuito a partir de €45)",
+    "shipping_europe_desc": "4-6 días hábiles (envío gratuito a partir de €50)",
     "shipping_world": "Resto del Mundo:",
-    "shipping_world_desc": "7-10 días hábiles (envío gratuito a partir de €45)",
+    "shipping_world_desc": "7-10 días hábiles (envío gratuito a partir de €50)",
     "more_details": "Para más detalles, visita nuestra Política de Envíos y Política de Devoluciones.",
     "worldwide_shipping": "Ofrecemos envío mundial",
     "money_back": "Garantía de devolución de dinero en 30 días",
@@ -787,7 +787,7 @@
     "icon3_alt": "Con la confianza de los profesionales",
     "icon3_text": "Con la confianza de los profesionales",
     "icon4_alt": "Envío gratis",
-    "icon4_text": "Envío gratis a partir de 45€"
+    "icon4_text": "Envío gratis a partir de 50€"
   },
   "footer": {
     "logo_alt": "Logotipo de 1OF1 Fútbol",
@@ -836,7 +836,7 @@
     "guarantee_alt": "Icono de garantía de 30 días",
     "trusted": "Con la confianza de los profesionales",
     "trusted_alt": "Icono de confianza de los profesionales",
-    "free_shipping": "Envío gratuito a partir de 45€",
+    "free_shipping": "Envío gratuito a partir de 50€",
     "free_shipping_alt": "Icono de envío gratuito"
   },
   "favourites": {
@@ -1066,7 +1066,7 @@
     "title": "Envío",
     "intro_1": "En 1OF1 Fútbol, nos comprometemos a entregar tu pedido de forma rápida y sin complicaciones.",
     "intro_2": "Cada pedido es cuidadosamente embalado por nuestro equipo para garantizar que llegue en perfectas condiciones.",
-    "free_shipping": "Envío gratis para compras superiores a 45€ (Mundial).",
+    "free_shipping": "Envío gratis para compras superiores a 50€ (Mundial).",
     "tracking_info": "Se enviará un código de seguimiento al cliente en un plazo de 24 horas después de procesar el pedido. Todos los pedidos se enviarán desde nuestro almacén en 1–2 días hábiles. Todos los plazos de entrega se calculan desde la fecha de envío.",
     "portugal_title": "PORTUGAL 🇵🇹",
     "portugal_text": "Envío Estándar Rastreado (1–2 días hábiles)",

@@ -1,13 +1,15 @@
 <style>
   @font-face {
-    font-family: 'PoppinsSemibold';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype');
-  }
+    font-family: 'MontserratSemiBold';
+    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
 
   @font-face {
-    font-family: 'PoppinsRegular';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Poppins-Regular.ttf?v=1753909133') format('truetype');
-  }
+    font-family: 'Montserratregular';
+    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
   .carrossel-ctt-container {
     position: relative;
@@ -31,7 +33,7 @@
   .carrossel-ctt-logo { width: 80px; }
 
   .carrossel-ctt-title {
-    font-family: 'PoppinsSemibold', sans-serif;
+    font-family: 'MontserratSemiBold', sans-serif;
     font-weight: 600;
     margin: 10px;
     font-size: 18px;
@@ -39,7 +41,7 @@
     text-transform: uppercase;
   }
   .carrossel-ctt-text {
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
     font-weight: 400;
     font-size: 13px;
     color: #555;
@@ -97,7 +99,7 @@
 
   /* Título */
   .carrossel-ctt-title {
-    font-family: 'PoppinsSemibold', sans-serif;
+    font-family: 'MontserratSemiBold', sans-serif;
     font-weight: 600;
     font-size: 24px;
     margin: 0 0 20px 0; /* margem inferior maior */
@@ -107,7 +109,7 @@
 
   /* Texto */
   .carrossel-ctt-text {
-    font-family: 'PoppinsMedium', sans-serif;
+    font-family: 'MontserratMedium', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 1.6;
@@ -135,13 +137,13 @@
 
 <section class="carrossel-ctt-container">
   <div class="carrossel-ctt">
-      <img class="carrossel-ctt-logo" id="carrossel-logo" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/CLAIM_YOUR_EXCLUSIVE_DISCOUNT.png?v=1765578737" alt="{{ 'carrossel-ctt.logo_alt' | t }}">
+      <img loading="lazy" decoding="async" class="carrossel-ctt-logo" id="carrossel-logo" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/CLAIM_YOUR_EXCLUSIVE_DISCOUNT.png?v=1765578737" alt="{{ 'carrossel-ctt.logo_alt' | t }}">
       <h2 class="carrossel-ctt-title" id="carrossel-title">{{ 'carrossel-ctt.slide_1_title' | t }}</h2>
       <p class="carrossel-ctt-text" id="carrossel-text">{{ 'carrossel-ctt.slide_1_text' | t }}</p>
   </div>
   <div class="carrossel-ctt-navigation">
-      <img class="carrossel-ctt-arrow-left" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_6.png?v=1748183986" alt="{{ 'carrossel-ctt.prev_alt' | t }}" id="prev-slide">
-      <img class="carrossel-ctt-arrow-right" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_7.png?v=1748183986" alt="{{ 'carrossel-ctt.next_alt' | t }}" id="next-slide">
+      <img loading="lazy" decoding="async" class="carrossel-ctt-arrow-left" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_6.png?v=1748183986" alt="{{ 'carrossel-ctt.prev_alt' | t }}" id="prev-slide">
+      <img loading="lazy" decoding="async" class="carrossel-ctt-arrow-right" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_7.png?v=1748183986" alt="{{ 'carrossel-ctt.next_alt' | t }}" id="next-slide">
   </div>
 </section>
 

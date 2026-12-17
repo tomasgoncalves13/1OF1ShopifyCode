@@ -90,7 +90,7 @@
             "image_desktop": "shopify://shop_images/revision_13.jpg",
             "tag": "Bestseller",
             "title": "Mais Vendidos",
-            "button_label": "VER CANELEIRAS",
+            "button_label": "VER BESTSELLERS",
             "link": "/collections/shin-pads"
           }
         },
@@ -108,7 +108,7 @@
           "type": "slide",
           "settings": {
             "image_desktop": "shopify://shop_images/final-image_58.jpg",
-            "tag": "",
+            "tag": "Meias",
             "title": "Meias",
             "button_label": "VER MEIAS",
             "link": "/collections/socks"
@@ -138,7 +138,7 @@
         "heading_color": "#000000",
         "tag_bg": "#ffffff",
         "tag_color": "#000000",
-        "button_bg": "#ffffff",
+        "button_bg": "#fff304",
         "button_color": "#000000",
         "padding_top": 0,
         "padding_bottom": 60
@@ -333,7 +333,14 @@
           "type": "faq",
           "settings": {
             "question": "Quanto tempo demora a entrega?",
-            "answer": "<p>O teu pedido é enviado no próprio dia ou no próximo dia útil e chega em <strong>2 a 4 dias úteis</strong>.</p>"
+            "answer": "<p>As entregas demoram normalmente entre <strong>24/48 horas úteis</strong> a chegar a <strong>Portugal Continental</strong> e <strong>3/5 dias úteis</strong> para as Ilhas.</p>"
+          }
+        },
+        "q_track": {
+          "type": "faq",
+          "settings": {
+            "question": "Posso acompanhar a minha encomenda?",
+            "answer": "<p><strong>Sim.</strong> Assim que a encomenda for enviada, receberá um número de rastreio por e-mail.</p>"
           }
         },
         "q3": {
@@ -366,8 +373,9 @@
         }
       },
       "block_order": [
-        "q1",
         "q2",
+        "q_track",
+        "q1",
         "q3",
         "q4",
         "q5",

@@ -1,0 +1,353 @@
+{%- liquid
+  assign uid = section.id | replace: '_', '-'
+  assign video_count = 0
+  for block in section.blocks
+    if block.settings.video != blank or block.settings.asset != blank
+      assign video_count = video_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if video_count > 0 or request.design_mode -%}
+<div class="oneofone-vinf oneofone-vinf--{{ uid }}{% if section.settings.large_cards %} oneofone-vinf--large{% endif %}{% if section.settings.autoscroll %} oneofone-vinf--loop{% endif %}" id="oneofone-vinf-{{ uid }}">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="oneofone-vinf__title">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+
+  {%- if section.settings.show_stars -%}
+    <img class="oneofone-vinf__stars" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nome_31_2.png?v=1775505343" alt="Estrelas de avaliação excelente" width="130" height="26" loading="lazy" decoding="async">
+  {%- endif -%}
+
+  <div class="oneofone-vinf__carousel">
+    <button type="button" class="oneofone-vinf__nav oneofone-vinf__nav--prev" aria-label="Anterior" hidden>&#8249;</button>
+    <div class="oneofone-vinf__row">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign video = block.settings.video
+          assign thumb_url = ''
+          assign full_url = ''
+          for source in video.sources
+            if source.format == 'mp4'
+              if source.width <= 1080
+                assign full_url = source.url
+              endif
+              if thumb_url == '' and source.width >= 360
+                assign thumb_url = source.url
+              endif
+            endif
+          endfor
+          if thumb_url == ''
+            assign thumb_url = full_url
+          endif
+          assign poster = ''
+          assign poster_big = ''
+          if full_url != ''
+            assign poster = video.preview_image | image_url: width: 480
+            assign poster_big = video.preview_image | image_url: width: 1080
+          elsif block.settings.asset != blank
+            assign full_url = block.settings.asset | append: '.mp4' | asset_url
+            assign thumb_url = full_url
+            assign poster = block.settings.asset | append: '.jpg' | asset_url
+            assign poster_big = poster
+          endif
+        -%}
+        {%- if full_url != '' -%}
+          <button type="button" class="oneofone-vinf__card" data-full="{{ full_url }}" data-poster="{{ poster_big }}" aria-label="Ver vídeo {{ forloop.index }}" {{ block.shopify_attributes }}>
+            <video class="oneofone-vinf__thumb" muted loop playsinline preload="none" poster="{{ poster }}" data-src="{{ thumb_url }}"></video>
+            <span class="oneofone-vinf__play" aria-hidden="true"></span>
+          </button>
+        {%- elsif request.design_mode -%}
+          <div class="oneofone-vinf__card oneofone-vinf__card--empty" {{ block.shopify_attributes }}>Escolhe um vídeo</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <button type="button" class="oneofone-vinf__nav oneofone-vinf__nav--next" aria-label="Seguinte" hidden>&#8250;</button>
+  </div>
+
+  <dialog class="oneofone-vinf__modal" aria-label="Leitor de vídeo">
+    <div class="oneofone-vinf__shell">
+      <video class="oneofone-vinf__big" controls playsinline></video>
+      <button type="button" class="oneofone-vinf__close" aria-label="Fechar">&#10005;</button>
+      <button type="button" class="oneofone-vinf__arrow oneofone-vinf__arrow--prev" aria-label="Vídeo anterior">&#8249;</button>
+      <button type="button" class="oneofone-vinf__arrow oneofone-vinf__arrow--next" aria-label="Próximo vídeo">&#8250;</button>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  @font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
+  @font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
+  @font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
+  @font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
+  @font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Montserratregular';   src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype'); font-display: swap; }
+
+  .oneofone-vinf--{{ uid }} { padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; background: #fff; text-align: center; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__title { font-family: 'MontserratExtraBold', sans-serif !important; font-size: 20px; line-height: 1.3; text-transform: uppercase; color: #000; margin: 0 16px 8px; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__stars { display: block; width: 130px; height: auto; margin: 0 auto 18px; }
+
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__carousel { position: relative; max-width: 1200px; margin: 0 auto; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; padding: 0 16px; scrollbar-width: none; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__row::-webkit-scrollbar { display: none; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__card { position: relative; flex: 0 0 44%; aspect-ratio: 9 / 16; scroll-snap-align: start; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #111; cursor: pointer; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__card--empty { display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'MontserratSemiBold', sans-serif; font-size: 12px; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__thumb { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__play { position: absolute; left: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0, 0, 0, .55); }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__play::after { content: ""; position: absolute; left: 12px; top: 9px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; }
+
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__nav,
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__arrow,
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__close { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0 0 3px; border: 0; border-radius: 50%; background: #fff; color: #000; font-size: 24px; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); cursor: pointer; }
+  .oneofone-vinf--{{ uid }} [hidden] { display: none; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__nav { top: 50%; transform: translateY(-50%); }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__nav--prev { left: 6px; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__nav--next { right: 6px; }
+
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__modal { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__modal[open] { display: flex; align-items: center; justify-content: center; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__modal::backdrop { background: rgba(0, 0, 0, .88); }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__shell { position: relative; width: min(92vw, calc(86vh * 9 / 16)); aspect-ratio: 9 / 16; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__big { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 14px; background: #000; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__close { top: 10px; right: 10px; font-size: 16px; padding: 0; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__arrow { top: 45%; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__arrow--prev { left: 8px; }
+  .oneofone-vinf--{{ uid }} .oneofone-vinf__arrow--next { right: 8px; }
+
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--large .oneofone-vinf__card { flex-basis: calc(50% - 5px); }
+
+  @media (min-width: 750px) {
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__title { font-size: 26px; }
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__row { gap: 14px; }
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__card { flex-basis: 220px; }
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__card:first-child { margin-left: auto; }
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__card:last-child { margin-right: auto; }
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__arrow--prev { left: -52px; }
+    .oneofone-vinf--{{ uid }} .oneofone-vinf__arrow--next { right: -52px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--large .oneofone-vinf__card { flex-basis: 300px; }
+  }
+
+  /* Carrossel principal: margem branca, um cartão por deslize, loop */
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__title { font-family: 'MontserratMedium', sans-serif !important; font-size: 18px; letter-spacing: .06em; margin-bottom: 5px; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__stars { width: 110px; margin-bottom: 4px; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__carousel { max-width: none; margin: 12px 14px 0; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__row { gap: 14px; padding: 6px 32px; scroll-padding: 0; scroll-snap-type: x mandatory; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__row.is-jumping { scroll-snap-type: none; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__card { flex: 0 0 42%; margin: 0; border-radius: 18px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__play { left: 50%; top: 50%; bottom: auto; width: 40px; height: 40px; transform: translate(-50%, -50%); background: rgba(0, 0, 0, .28); pointer-events: none; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__play::after { left: 16px; top: 13px; border-width: 7px 0 7px 12px; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav { width: 32px; height: 42px; padding: 0; border-radius: 10px; background: rgba(255, 255, 255, .92); box-shadow: none; font-size: 0; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav[hidden] { display: none; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav::before { content: ""; width: 8px; height: 8px; border-top: 2px solid rgba(0, 0, 0, .65); border-right: 2px solid rgba(0, 0, 0, .65); transform: rotate(45deg); }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--prev::before { transform: rotate(-135deg); }
+
+  @media (min-width: 900px) {
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__carousel { max-width: 1200px; margin: 12px auto 0; padding: 0 28px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__row { justify-content: safe center; padding: 6px 0; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__card { flex-basis: clamp(180px, 16vw, 240px); }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--prev { left: -6px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--next { right: -6px; }
+  }
+  @media (min-width: 990px) {
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__title { font-size: 28px; letter-spacing: .02em; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__carousel { max-width: 1272px; margin-top: 28px; padding: 0 68px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__row { gap: 16px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__card { flex-basis: calc(20% - 12.8px); border-radius: 8px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--prev { left: 0; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--next { right: 0; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('oneofone-vinf-{{ uid }}');
+    if (!root || root.dataset.vinfReady === '1') return;
+    root.dataset.vinfReady = '1';
+
+    var row = root.querySelector('.oneofone-vinf__row');
+    var cards = Array.prototype.slice.call(row.querySelectorAll('button.oneofone-vinf__card'));
+    var total = cards.length;
+    var loop = root.classList.contains('oneofone-vinf--loop') && total > 1;
+    var allCards = cards.slice();
+    var firstCopy = null;
+    var prev = root.querySelector('.oneofone-vinf__nav--prev');
+    var next = root.querySelector('.oneofone-vinf__nav--next');
+    var modal = root.querySelector('.oneofone-vinf__modal');
+    var big = root.querySelector('.oneofone-vinf__big');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var visible = new Set();
+    var current = 0;
+
+    function playThumb(video) {
+      if (reduceMotion || modal.open) return;
+      if (!video.src) video.src = video.dataset.src;
+      video.muted = true;
+      video.play().catch(function () {});
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.intersectionRatio >= 0.5) {
+          visible.add(video);
+          playThumb(video);
+        } else {
+          visible.delete(video);
+          video.pause();
+        }
+      });
+    }, { threshold: [0, 0.5] });
+
+    function addCopy(before) {
+      var fragment = document.createDocumentFragment();
+      var copies = cards.map(function (card) {
+        var copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.setAttribute('tabindex', '-1');
+        copy.removeAttribute('data-shopify-editor-block');
+        fragment.appendChild(copy);
+        return copy;
+      });
+      row.insertBefore(fragment, before);
+      allCards = allCards.concat(copies);
+      return copies[0];
+    }
+
+    // Posição de scroll em que um cartão fica encostado ao início da fila.
+    function positionOf(card) {
+      return card.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+    }
+
+    function jump(left) {
+      row.classList.add('is-jumping');
+      row.scrollLeft = left;
+      requestAnimationFrame(function () { row.classList.remove('is-jumping'); });
+    }
+
+    // Quando o deslize pára numa cópia, salta para o cartão original igual.
+    function recenter() {
+      var start = positionOf(cards[0]);
+      var width = start - positionOf(firstCopy);
+      if (width <= 0) return;
+      var half = (positionOf(cards[1]) - start) / 2;
+      if (row.scrollLeft < start - half) jump(row.scrollLeft + width);
+      else if (row.scrollLeft > start + width - half) jump(row.scrollLeft - width);
+    }
+
+    function startLoop() {
+      firstCopy = addCopy(cards[0]);
+      var width = positionOf(cards[0]) - positionOf(firstCopy);
+      var copiesAfter = width > 0 ? Math.ceil(row.clientWidth / width) + 1 : 1;
+      for (var i = 0; i < copiesAfter; i++) addCopy(null);
+      jump(positionOf(cards[0]));
+
+      var timer;
+      var touching = false;
+      function settle() {
+        clearTimeout(timer);
+        timer = setTimeout(function () { if (!touching) recenter(); }, 140);
+      }
+      row.addEventListener('scroll', settle, { passive: true });
+      row.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(function (type) {
+        row.addEventListener(type, function () { touching = false; settle(); }, { passive: true });
+      });
+      window.addEventListener('resize', function () { jump(positionOf(cards[0])); });
+    }
+
+    function toggleArrows() {
+      if (loop) { prev.hidden = false; next.hidden = false; return; }
+      var fits = row.scrollWidth <= row.clientWidth + 2;
+      prev.hidden = fits;
+      next.hidden = fits;
+    }
+
+    function slide(direction) {
+      if (loop) {
+        row.scrollBy({ left: direction * (cards[0].offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
+        return;
+      }
+      var max = row.scrollWidth - row.clientWidth;
+      var step = cards[0].offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0);
+      var target = row.scrollLeft + direction * step;
+      if (direction > 0 && row.scrollLeft >= max - 2) target = 0;
+      if (direction < 0 && row.scrollLeft <= 2) target = max;
+      row.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    function show(index) {
+      current = (index + cards.length) % cards.length;
+      big.poster = cards[current].dataset.poster;
+      big.src = cards[current].dataset.full;
+      big.play().catch(function () {});
+    }
+
+    if (loop) startLoop();
+
+    allCards.forEach(function (card) {
+      var index = Array.prototype.indexOf.call(row.querySelectorAll('button.oneofone-vinf__card'), card) % total;
+      observer.observe(card.querySelector('video'));
+      card.addEventListener('click', function () {
+        visible.forEach(function (video) { video.pause(); });
+        modal.showModal();
+        show(index);
+      });
+    });
+
+    prev.addEventListener('click', function () { slide(-1); });
+    next.addEventListener('click', function () { slide(1); });
+    root.querySelector('.oneofone-vinf__arrow--prev').addEventListener('click', function () { show(current - 1); });
+    root.querySelector('.oneofone-vinf__arrow--next').addEventListener('click', function () { show(current + 1); });
+    root.querySelector('.oneofone-vinf__close').addEventListener('click', function () { modal.close(); });
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) modal.close();
+    });
+    modal.addEventListener('close', function () {
+      big.pause();
+      big.removeAttribute('src');
+      big.load();
+      visible.forEach(playThumb);
+    });
+
+    if (cards.length) {
+      toggleArrows();
+      window.addEventListener('resize', toggleArrows);
+    }
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "1OF1 Vídeos Influencers",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "RESULTADOS COMPROVADOS" },
+    { "type": "checkbox", "id": "autoscroll", "label": "Carrossel em loop (estilo principal)", "default": false },
+    { "type": "checkbox", "id": "large_cards", "label": "Cartões grandes (2 por ecrã no telemóvel)", "default": false },
+    { "type": "checkbox", "id": "show_stars", "label": "Mostrar 5 estrelas", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Espaço em cima", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "label": "Espaço em baixo", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 28 }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Vídeo",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Vídeo (vertical)" },
+        { "type": "text", "id": "asset", "label": "Ou ficheiro do tema (sem extensão)", "info": "Usado se não escolheres um vídeo acima. Ex.: natal-helena" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "1OF1 Vídeos Influencers",
+      "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }]
+    }
+  ]
+}
+{% endschema %}

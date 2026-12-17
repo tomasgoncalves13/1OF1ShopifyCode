@@ -15,6 +15,83 @@
     
 </script>
   <head>
+    {%- comment -%}
+      Prendas Black Friday: só entram no carrinho pelo script do carrinho (pedido com a propriedade _1of1_gift).
+      Na página do produto os botões de compra ficam desativados com "Adicionado automaticamente".
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' -%}
+      {%- assign prenda_key = '|' | append: product.handle | append: '|' -%}
+      {%- if '|pro-grip-socks|airflow-proo|mini-caneleiras|' contains prenda_key -%}
+        <meta name="robots" content="noindex">
+        <style>
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+          .shopify-payment-button, shopify-accelerated-checkout, .oneofone-mbway-strip, .oneofone-prenda-hide { display: none !important; }
+          button[name="add"], .product-form__submit, form[action*="/cart/add"] [type="submit"] { pointer-events: none !important; opacity: .55 !important; }
+        </style>
+        <script>
+          (function () {
+            var LABEL = 'ADICIONADO AUTOMATICAMENTE';
+            var SEL = 'button[name="add"], .product-form__submit, form[action*="/cart/add"] [type="submit"]';
+            // Formulários de compra: não enviar
+            document.addEventListener('submit', function (e) {
+              if (e.target && e.target.closest && e.target.closest('form[action*="/cart/add"], form[data-type="add-to-cart-form"], #quick-buy-form')) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+              }
+            }, true);
+            // Links diretos de compra (/cart/add?..., ex.: "Pagar com MBWay") não funcionam nesta página
+            document.addEventListener('click', function (e) {
+              var a = e.target && e.target.closest && e.target.closest('a[href*="/cart/add"]');
+              if (a) { e.preventDefault(); e.stopImmediatePropagation(); }
+            }, true);
+            // Pedidos ao carrinho por JavaScript: só passam os do script das prendas
+            var origFetch = window.fetch;
+            window.fetch = function (input, init) {
+              var url = typeof input === 'string' ? input : (input && input.url) || '';
+              var body = init && typeof init.body === 'string' ? init.body : '';
+              if (/\/cart\/add/.test(url) && body.indexOf('_1of1_gift') === -1) {
+                return Promise.reject(new Error('Prenda Grátis: adicionada automaticamente'));
+              }
+              return origFetch.apply(this, arguments);
+            };
+            function lock() {
+              document.querySelectorAll(SEL).forEach(function (b) {
+                b.disabled = true;
+                b.setAttribute('aria-disabled', 'true');
+                var span = b.querySelector('span');
+                var target = span || b;
+                if (target.textContent.trim() !== LABEL) target.textContent = LABEL;
+              });
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+              lock();
+              new MutationObserver(lock).observe(document.body, { childList: true, subtree: true, characterData: true });
+            });
+          })();
+        </script>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if request.page_type == 'index' -%}
+      <script>
+        /* Página inicial no telemóvel: cabeçalho transparente por cima do banner enquanto estamos no topo
+           (classe bf-hero-top); assim que há scroll fica branco com o logo preto. Estilos em main-banner-blackfriday.liquid */
+        (function () {
+          var d = document.documentElement;
+          var mq = window.matchMedia('(max-width: 749px)');
+          function atTop() {
+            var y = window.pageYOffset || d.scrollTop || 0;
+            d.classList.toggle('bf-hero-top', mq.matches && y < 6);
+          }
+          function init() {
+            d.classList.toggle('bf-hero', mq.matches);
+            atTop();
+          }
+          init();
+          window.addEventListener('scroll', atTop, { passive: true });
+          if (mq.addEventListener) mq.addEventListener('change', init);
+        })();
+      </script>
+    {%- endif -%}
     <meta name="google-site-verification" content="r0tmOBqMWM1sGH6yiv9Pwafgytpa9yPyaGie_hi7mt4" />
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -270,6 +347,28 @@
       }
     {% endstyle %}
 
+    {%- comment -%}
+      Letra base do site: Montserrat (ficheiros já alojados na Shopify), em vez das fontes de origem do Dawn
+      (Assistant no texto e Bodoni Moda nos títulos) que apareciam em sítios não personalizados:
+      pesquisa, seletor de idioma, formulários, títulos genéricos, etc.
+      Uma só família com os pesos certos, para o negrito não ser "falso".
+    {%- endcomment -%}
+    <style>
+      @font-face { font-family: 'OneOfOneMontserrat'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'OneOfOneMontserrat'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-weight: 500; font-display: swap; }
+      @font-face { font-family: 'OneOfOneMontserrat'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-weight: 600; font-display: swap; }
+      @font-face { font-family: 'OneOfOneMontserrat'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'OneOfOneMontserrat'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-weight: 800; font-display: swap; }
+      :root {
+        --font-body-family: 'OneOfOneMontserrat', sans-serif;
+        --font-body-weight: 500;
+        --font-body-weight-bold: 700;
+        --font-heading-family: 'OneOfOneMontserrat', sans-serif;
+        --font-heading-weight: 700;
+      }
+      input, select, textarea, button { font-family: inherit; }
+    </style>
+
     {{ 'base.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
@@ -469,57 +568,6 @@ document.addEventListener("DOMContentLoaded", function() {
   updateShippingStatus();
 });
 </script>
-<script>
-  function initQuickBuyModal() {
-  const modal = document.getElementById('quick-buy-modal');
-  const image = modal.querySelector('#variant-main-image');
-  const input = modal.querySelector('#variant-id-input');
-  const addToCartBtn = modal.querySelector('#add-to-cart-button');
-  const variantData = JSON.parse(modal.querySelector('script[data-variant-json]').textContent);
-
-  let selectedOptions = {};
-
-  function updateVariantSelection() {
-    const selectedVariant = variantData.find(variant =>
-      variant.options.every((opt, i) => selectedOptions[i] === opt)
-    );
-
-    if (selectedVariant) {
-      input.value = selectedVariant.id;
-      if (selectedVariant.featured_image) {
-        image.src = selectedVariant.featured_image.src;
-      }
-      addToCartBtn.disabled = false;
-    } else {
-      input.value = '';
-      addToCartBtn.disabled = true;
-    }
-  }
-
-  // Adiciona event listeners
-  const buttons = modal.querySelectorAll('.variant-button');
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      const index = parseInt(button.getAttribute('data-option-index'));
-      const value = button.getAttribute('data-option-value');
-
-      modal.querySelectorAll(`.variant-button[data-option-index="${index}"]`).forEach(b => b.classList.remove('active'));
-      button.classList.add('active');
-
-      selectedOptions[index] = value;
-      updateVariantSelection();
-    });
-  });
-
-  // ⬅️ Clica nas primeiras variantes de cada grupo DEPOIS dos listeners estarem prontos
-  const optionGroups = modal.querySelectorAll('.variant-options-wrapper');
-  optionGroups.forEach(group => {
-    const first = group.querySelector('.variant-button');
-    if (first) first.click(); // isso dispara o listener acima
-  });
-}
-
-</script>
 <style>
   .menu-drawer .collection-card,
   .menu-drawer .collection-link,
@@ -601,7 +649,7 @@ document.addEventListener("DOMContentLoaded", function() {
   border: 1.5px solid #000 !important;
   border-radius: 9999px !important;
   line-height: 1.3 !important;
-  font-family: 'Poppins ExtraBold', sans-serif !important;
+  font-family: 'MontserratExtraBold', sans-serif !important;
   font-size: 18px !important;
   font-weight: normal !important;
   letter-spacing: 0 !important;
@@ -774,5 +822,23 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-  </body>
+  <script>
+  /* Dissuasor: bloqueia clique direito, F12 e atalhos do inspetor. Não corre no editor do Shopify. */
+  (function () {
+    if (window.Shopify && Shopify.designMode) return;
+    var ok = function (t) { return t && t.closest && t.closest('input, textarea, select, [contenteditable]'); };
+    document.addEventListener('contextmenu', function (e) { if (!ok(e.target)) e.preventDefault(); });
+    document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+      if (e.keyCode === 123 ||
+          (c && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+          (c && (k === 'u' || k === 's')) ||
+          (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'u'))) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
 </html>

@@ -29,14 +29,14 @@
   }
 
   @font-face {
-  font-family: 'PoppinsSemiBold';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratSemiBold';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
   font-display: swap;
 }
 
 #ProductCount,
 #ProductCount * {
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
 
 }
   
@@ -165,7 +165,24 @@
               "
             >
               {% assign skip_card_product_styles = false %}
+              {%- liquid
+                assign promo_show = false
+                if section.settings.promo_enable and paginate.current_page == 1
+                  assign promo_show = true
+                endif
+                assign promo_pos = section.settings.promo_position
+                assign promo_pos_desktop = section.settings.promo_position_desktop
+              -%}
+              {%- comment -%} A imagem é desenhada duas vezes: uma para telemóvel/tablet e outra para PC (cada uma escondida no outro ecrã) {%- endcomment -%}
               {%- for product in collection.products -%}
+                {%- if promo_show and forloop.index == promo_pos -%}
+                  {%- render 'oneofone-collection-promo-tile', section: section, device: 'mobile' -%}
+                {%- endif -%}
+                {%- if promo_show and forloop.index == promo_pos_desktop -%}
+                  {%- render 'oneofone-collection-promo-tile', section: section, device: 'desktop' -%}
+                {%- endif -%}
+                {%- assign prenda_key = '|' | append: product.handle | append: '|' -%}
+                {%- if '|pro-grip-socks|airflow-proo|mini-caneleiras|' contains prenda_key -%}{%- continue -%}{%- endif -%}
                 {% assign lazy_load = false %}
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}
@@ -192,6 +209,12 @@
                 </li>
                 {%- assign skip_card_product_styles = true -%}
               {%- endfor -%}
+              {%- if promo_show and collection.products.size < promo_pos -%}
+                {%- render 'oneofone-collection-promo-tile', section: section, device: 'mobile' -%}
+              {%- endif -%}
+              {%- if promo_show and collection.products.size < promo_pos_desktop -%}
+                {%- render 'oneofone-collection-promo-tile', section: section, device: 'desktop' -%}
+              {%- endif -%}
             </ul>
 
             {%- if paginate.pages > 1 -%}
@@ -212,6 +235,45 @@
   "name": "t:sections.main-collection-product-grid.name",
   "class": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Imagem promocional na grelha"
+    },
+    {
+      "type": "checkbox",
+      "id": "promo_enable",
+      "label": "Mostrar imagem promocional",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "promo_position",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Posição na grelha (telemóvel)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "promo_position_desktop",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Posição na grelha (PC)",
+      "default": 4
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Imagem",
+      "info": "Se ficar vazio, usa a imagem Leva 3 Paga 2 do tema."
+    },
+    {
+      "type": "url",
+      "id": "promo_link",
+      "label": "Link (opcional)"
+    },
     {
       "type": "range",
       "id": "products_per_page",

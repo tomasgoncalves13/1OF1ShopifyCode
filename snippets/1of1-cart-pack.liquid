@@ -13,7 +13,7 @@
   assign pack_keys = ''
   for it in cart.items
     assign it_handle = '|' | append: it.product.handle | append: '|'
-    if sock_handles contains it_handle and it.properties['_1of1_gift'] == blank
+    if sock_handles contains it_handle and it.properties['_1of1_gift'] == blank and it.final_line_price > 0
       if first == null
         assign first = it
       elsif it.product.title != first.product.title
@@ -60,13 +60,13 @@
       {%- assign done = '|' -%}
       {%- for it in cart.items -%}
         {%- assign it_handle = '|' | append: it.product.handle | append: '|' -%}
-        {%- if sock_handles contains it_handle and it.properties['_1of1_gift'] == blank -%}
+        {%- if sock_handles contains it_handle and it.properties['_1of1_gift'] == blank and it.final_line_price > 0 -%}
           {%- assign vid = '|' | append: it.variant.id | append: '|' -%}
           {%- unless done contains vid -%}
             {%- assign done = done | append: it.variant.id | append: '|' -%}
             {%- assign v_qty = 0 -%}
             {%- for other in cart.items -%}
-              {%- if other.variant.id == it.variant.id and other.properties['_1of1_gift'] == blank -%}
+              {%- if other.variant.id == it.variant.id and other.properties['_1of1_gift'] == blank and other.final_line_price > 0 -%}
                 {%- assign v_qty = v_qty | plus: other.quantity -%}
               {%- endif -%}
             {%- endfor -%}
@@ -77,24 +77,20 @@
         {%- endif -%}
       {%- endfor -%}
     </ul>
-    {%- comment %} Selo do pack, igual ao "50% DESCONTO": 4-5 pares → PACK 4, 6+ → PACK 6 (como os descontos) {% endcomment -%}
-    {%- if pack_qty >= 6 -%}
-      <div class="badge-carrinho" style="margin-top:6px !important;">PACK 6 MEIAS</div>
-    {%- elsif pack_qty >= 4 -%}
-      <div class="badge-carrinho" style="margin-top:6px !important;">PACK 4 MEIAS</div>
-    {%- endif -%}
   </td>
 
   <td class="cart-item__totals right" role="cell" headers="CartDrawer-ColumnTotal">
-    <div class="cart-item__price-wrapper">
-      {%- if pack_original > pack_final -%}
-        <div class="cart-item__discounted-prices">
-          <s class="cart-item__old-price price price--end">{{ pack_original | money }}</s>
-          <span class="price price--end">{{ pack_final | money }}</span>
-        </div>
-      {%- else -%}
-        <span class="price price--end">{{ pack_final | money }}</span>
-      {%- endif -%}
+    <div class="oneofone-ci-remove">
+      <button
+        type="button"
+        class="button button--tertiary cart-remove-button"
+        aria-label="Remover {{ pack_qty }}x {{ pack_title | escape }}"
+        data-oob-pack-remove="{{ pack_keys }}"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-remove.svg' | inline_asset_content -}}
+        </span>
+      </button>
     </div>
   </td>
 
@@ -123,16 +119,16 @@
           </button>
         </div>
       </div>
-      <button
-        type="button"
-        class="button button--tertiary cart-remove-button"
-        aria-label="Remover {{ pack_qty }}x {{ pack_title | escape }}"
-        data-oob-pack-remove="{{ pack_keys }}"
-      >
-        <span class="svg-wrapper">
-          {{- 'icon-remove.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      {%- comment -%} Como as linhas normais: preços à direita, na linha da quantidade, e o POUPA por baixo {%- endcomment -%}
+      <div class="oneofone-ci-prices">
+        <div class="oneofone-ci-prices__row">
+          <span class="oneofone-ci-prices__now{% if pack_original > pack_final %} is-sale{% endif %}">{{ pack_final | money }}</span>
+          {%- if pack_original > pack_final -%}<s class="oneofone-ci-prices__was">{{ pack_original | money }}</s>{%- endif -%}
+        </div>
+        {%- if pack_original > pack_final -%}
+          <span class="oneofone-ci-save">POUPA {{ pack_original | minus: pack_final | money }}</span>
+        {%- endif -%}
+      </div>
     </div>
     </quantity-popover>
   </td>

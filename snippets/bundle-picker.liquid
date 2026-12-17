@@ -84,6 +84,8 @@
     ADICIONAR AO CARRINHO +
   </button>
 </div>
+{%- comment -%} Banner LEVA 3 PAGA 2 por baixo do botão de compra {%- endcomment -%}
+{%- render '1of1-bf-banner' -%}
 
 <script>
 (function () {
@@ -360,11 +362,21 @@
 </script>
 
 <style>
-@font-face { font-family: 'PoppinsExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype'); }
-@font-face { font-family: 'PoppinsBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype'); }
-@font-face { font-family: 'PoppinsSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype'); }
-@font-face { font-family: 'PoppinsMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype'); }
-@font-face { font-family: 'PoppinsLight';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype'); }
+@font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+@font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
 @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
 @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
@@ -373,7 +385,7 @@
 
 .oob-bundle {
   margin: 24px 0;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
 }
 
 
@@ -406,7 +418,7 @@
   right: 20px;
   background: #fff304;
   color: #000;
-  font-family: 'PoppinsSemiBold', sans-serif;
+  font-family: 'MontserratSemiBold', sans-serif;
   font-size: 12px;
   line-height: 1;
   text-transform: uppercase;
@@ -489,7 +501,7 @@
 }
 
 .oob-bp-name {
-  font-family: 'PoppinsSemiBold', sans-serif;
+  font-family: 'MontserratSemiBold', sans-serif;
   font-size: 20px;
   display: block;
   overflow-wrap: break-word;
@@ -498,7 +510,7 @@
 }
 
 .oob-bp-sub {
-  font-family: 'PoppinsLight', sans-serif;
+  font-family: 'Montserratregular', sans-serif;
   font-size: 12px;
   color: #888;
   display: block;
@@ -518,7 +530,7 @@
 }
 
 .oob-bp-new {
-  font-family: 'PoppinsSemiBold', sans-serif;
+  font-family: 'MontserratSemiBold', sans-serif;
   font-size: 20px;
   color: #000;
   line-height: 1;
@@ -543,7 +555,7 @@
 }
 
 .oob-bp-slots-label {
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 13px;
   color: #666;
 }
@@ -602,7 +614,7 @@
   gap: 14px;
   padding: 10px 12px;
   border-bottom: 1px solid #eee;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 15px;
   color: #111;
   cursor: pointer;
@@ -640,7 +652,7 @@
   border: 1px solid #ccc;
   background: #fff;
   color: #111;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 15px;
   appearance: none;
   -webkit-appearance: none;
@@ -733,7 +745,7 @@
 
 .oob-bp-gift-label {
   flex: 1;
-  font-family: 'PoppinsSemiBold', sans-serif;
+  font-family: 'MontserratSemiBold', sans-serif;
   font-size: 13px;
   font-style: normal;
   color: #000;
@@ -744,7 +756,7 @@
 }
 
 .oob-bp-gift-gratis {
-  font-family: 'PoppinsSemiBold', sans-serif;
+  font-family: 'MontserratSemiBold', sans-serif;
 }
 
 .oob-bp-gift-price {
@@ -765,7 +777,7 @@
     border: 1.5px solid #000;
     border-radius: 9999px;
     padding: 14px 30px;
-    font-family: 'PoppinsBold', sans-serif;
+    font-family: 'MontserratExtraBold', sans-serif;
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0px;
@@ -777,6 +789,7 @@
     display: block;
     box-shadow: 0 4px 6px 2px #0000001a, 0 2px 4px -1px #0000000f;
     border: 1px solid #ffe304;
+  line-height: 1.4857;
 }
 
 .oob-bp-btn:hover:not(:disabled) {
@@ -788,4 +801,7 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+.oob-bp-badge { background: #b3121f; color: #fff; }
+.oob-bp-badge::before { border-right-color: #6a0912; }
+.oob-bp-badge::after { border-left-color: #6a0912; }
 </style>

@@ -399,86 +399,34 @@
 
 <style>
     @font-face {
-      font-family: 'PoppinsExtraBold';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype');
-    }
+      font-family: 'MontserratExtraBold';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
     @font-face {
-      font-family: 'PoppinsSemiBold';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype');
-    }
+      font-family: 'MontserratSemiBold';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
 
     @font-face {
-      font-family: 'PoppinsMedium';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
-    }
+      font-family: 'MontserratMedium';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
     @font-face {
-      font-family: 'PoppinsLight';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype');
-    }
+      font-family: 'Montserratregular';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
     @font-face {
-      font-family: 'PoppinsBold';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype');
-    }
-
-    .free-gift-banner-wrapper {
-      position: relative;
-      overflow: visible;
-      margin-bottom: 20px;
-      margin-top: 45px;
-    }
-
-    .free-gift-banner {
-      background-color: #000;
-      border-radius: 10px;
-      padding: 7px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .free-gift-text {
-      color: #ffffff;
-      line-height: 1.2;
-      text-transform: uppercase !important;
-    }
-
-    .free-gift-text .highlight {
-      font-family: 'PoppinsBold', sans-serif !important;
-      color: #ffbf00 !important;
-      margin-top: 4px;
-      margin-bottom: 2px;
-      display: block;
-      font-size: 15px !important;
-    }
-
-    .free-gift-text .main-title {
-      font-family: 'PoppinsBold', sans-serif !important;
-      font-size: 24px !important;
-      display: block;
-      margin-top: 0px;
-    }
-
-    .free-gift-text .price-line {
-      font-family: 'PoppinsMedium', sans-serif !important;
-      font-size: 20px !important;
-      margin-top: 0px;
-      display: block;
-      color: #ffbf00 !important;
-    }
-
-    .free-gift-text .price-line s {
-      color: #d0d1d0 !important;
-      font-size: 17px !important;
-      margin-left: 8px;
-      margin-top: -3px;
-      font-family: 'PoppinsMedium', sans-serif !important;
-    }
+      font-family: 'MontserratBold';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
     .free-gift-image {
       position: absolute;
@@ -489,12 +437,6 @@
     }
 
     @media (max-width: 600px) {
-      .free-gift-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-right: 100px;
-      }
-
       .free-gift-image {
         position: absolute;
         height: 130px;
@@ -505,16 +447,7 @@
   </style>
 
 
-  <div class="free-gift-banner-wrapper">
-    <div class="free-gift-banner">
-      <div class="free-gift-text">
-        <span class="highlight">{{ 'custom.free_gift_included' | t }}</span>
-        <span class="main-title">{{ 'custom.pro_grip_socks' | t }}</span>
-        <span class="price-line">{{ 'custom.free_price' | t }} <s>€16,95</s></span>
-      </div>
-    </div>
-    <img class="free-gift-image" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/12_PARES_1.png?v=1776593917" alt="{{ 'custom.grip_socks_alt' | t }}">
-  </div>
+  {%- render '1of1-bf-promo-banner' -%}
 
   {% render 'inventory-indicator' %}
 
@@ -528,23 +461,13 @@
     -%}
 
   <div class="payment-shipping-strip">
-    <div class="payment-icons">
-      <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/2_c8984a24-36be-46c1-a1b4-1aa219f1a2ea.png?v=1765588534" alt="MbWay" /></div>
-      <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/1_50a29e6f-9dec-4ae7-86d7-69e37b4b112c.png?v=1765588534" alt="Apple Pay" /></div>
-      <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/4_8e04768f-b412-45be-a62e-d00f6390edaf.png?v=1765588533" alt="Paypal" /></div>
-      <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/3_ec3574b5-7998-4b20-9881-840e30381430.png?v=1765588534" alt="Multibanco" /></div>
-      <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/5_2e8d4079-0d01-4aaa-be14-2aa261edbacb.png?v=1765588534" alt="Visa" /></div>
-      <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/6_db4a52b1-f5a7-4690-8cb0-eb65a9182127.png?v=1765588534" alt="Mastercard" /></div>
-    </div>
-
-
     <div class="shipping-guarantee-row">
       <div class="shipping-box">
         <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Icons_2_tras.png?v=1747061742" alt="{{ 'custom.free_shipping_alt' | t }}" class="shipping-icon" />
         <span>
           {{ 'custom.free_shipping' | t }}<br>
           {{ 'custom.on_orders' | t }}<br>
-          {{ 'custom.over_amount' | t: amount: '€40' }}
+          {{ 'custom.over_amount' | t: amount: '€50' }}
         </span>
       </div>
 
@@ -639,18 +562,18 @@
   /* Valores das variantes (S, M, L, etc) */
   .variant-input__value,
   .swatch__item {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
   }
 
   /* Títulos das variantes (ex: Sleeve Size) */
   .variant-input__label,
   .product-form__input label {
-    font-family: 'PoppinsMedium', sans-serif !important;
+    font-family: 'MontserratMedium', sans-serif !important;
   }
 
       /* Título de variantes (ex: PAD SIZE, SLEEVE SIZE) */
   legend.form__label {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
   }
   
 </style>

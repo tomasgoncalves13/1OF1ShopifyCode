@@ -10,7 +10,7 @@
   assign m_final = 0
   assign m_keys = ''
   for it in cart.items
-    if it.variant.id == variant_id and it.properties['_1of1_gift'] == blank
+    if it.variant.id == variant_id and it.properties['_1of1_gift'] == blank and it.final_line_price > 0
       if first == null
         assign first = it
       endif
@@ -58,28 +58,25 @@
     {%- endunless -%}
     {%- if compare_unit > first.price -%}
       {%- if first.product.handle == 'shin-pad-sleeve' or first.product.handle == 'kids-built-in-shin-pads' -%}
-        <div class="badge-carrinho" style="margin-top:6px !important;">
+        <div class="badge-carrinho badge-carrinho--desconto" style="margin-top:6px !important;">
           50% DESCONTO
         </div>
       {%- endif -%}
     {%- endif -%}
-    {%- if m_qty >= 2 and first.product.handle == 'mini-shin-pads' -%}
-      <div class="badge-carrinho" style="margin-top:6px !important;">PACK 2 MINI</div>
-    {%- elsif m_qty >= 2 and first.product.handle contains 'airflow' -%}
-      <div class="badge-carrinho" style="margin-top:6px !important;">PACK 2 AIRFLOW</div>
-    {%- endif -%}
   </td>
 
   <td class="cart-item__totals right" role="cell" headers="CartDrawer-ColumnTotal">
-    <div class="cart-item__price-wrapper">
-      {%- if compare_total > m_final -%}
-        <div class="cart-item__discounted-prices">
-          <s class="cart-item__old-price price price--end">{{ compare_total | money }}</s>
-          <span class="price price--end">{{ m_final | money }}</span>
-        </div>
-      {%- else -%}
-        <span class="price price--end">{{ m_final | money }}</span>
-      {%- endif -%}
+    <div class="oneofone-ci-remove">
+      <button
+        type="button"
+        class="button button--tertiary cart-remove-button"
+        aria-label="Remover {{ first.product.title | escape }}"
+        data-oob-pack-remove="{{ m_keys }}"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-remove.svg' | inline_asset_content -}}
+        </span>
+      </button>
     </div>
   </td>
 
@@ -108,16 +105,16 @@
           </button>
         </div>
       </div>
-      <button
-        type="button"
-        class="button button--tertiary cart-remove-button"
-        aria-label="Remover {{ first.product.title | escape }}"
-        data-oob-pack-remove="{{ m_keys }}"
-      >
-        <span class="svg-wrapper">
-          {{- 'icon-remove.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      {%- comment -%} Como as linhas normais: preços à direita, na linha da quantidade, e o POUPA por baixo {%- endcomment -%}
+      <div class="oneofone-ci-prices">
+        <div class="oneofone-ci-prices__row">
+          <span class="oneofone-ci-prices__now{% if compare_total > m_final %} is-sale{% endif %}">{{ m_final | money }}</span>
+          {%- if compare_total > m_final -%}<s class="oneofone-ci-prices__was">{{ compare_total | money }}</s>{%- endif -%}
+        </div>
+        {%- if compare_total > m_final -%}
+          <span class="oneofone-ci-save">POUPA {{ compare_total | minus: m_final | money }}</span>
+        {%- endif -%}
+      </div>
     </div>
     </quantity-popover>
   </td>

@@ -1,0 +1,106 @@
+{%- comment -%}
+  Barra de objetivos Black Friday (envio grátis + brindes).
+  Usada no cart drawer e na página /cart. Os escalões vivem só aqui
+  (o cart drawer repete o de envio grátis numa variável própria).
+{%- endcomment -%}
+{%- comment -%} Black Friday: escalões (cêntimos). Têm de coincidir com os descontos automáticos da Shopify. {%- endcomment -%}
+{% assign free_shipping_threshold_cents = 5000 %}
+{%- comment -%} Meia grátis em todas as encomendas: a partir de 1 € (tem de coincidir com o GIFT_TIERS do cart-drawer) {%- endcomment -%}
+{% assign gift_socks_min_cents = 100 %}
+{% assign gift_airflow_min_cents = 7500 %}
+{% assign gift_mini_min_cents = 10000 %}
+{% assign cart_total_cents = cart.total_price %}
+{%- comment -%} Meias no início do traço (0%, sem valor), depois envio 50€ (33%), Airflow 75€ (67%) e Mini 100€ (100%); o enchimento é linear dentro de cada troço {%- endcomment -%}
+{% if cart_total_cents < free_shipping_threshold_cents %}
+  {% assign progress = cart_total_cents | times: 33.333 | divided_by: free_shipping_threshold_cents %}
+  {% assign next_threshold = free_shipping_threshold_cents %}
+  {% assign next_key = 'add_amount_free_shipping' %}
+{% elsif cart_total_cents < gift_airflow_min_cents %}
+  {% assign progress = cart_total_cents | minus: free_shipping_threshold_cents | times: 33.333 | divided_by: 2500 | plus: 33.333 %}
+  {% assign next_threshold = gift_airflow_min_cents %}
+  {% assign next_key = 'add_amount_free_airflow' %}
+{% elsif cart_total_cents < gift_mini_min_cents %}
+  {% assign progress = cart_total_cents | minus: gift_airflow_min_cents | times: 33.333 | divided_by: 2500 | plus: 66.667 %}
+  {% assign next_threshold = gift_mini_min_cents %}
+  {% assign next_key = 'add_amount_free_mini' %}
+{% else %}
+  {% assign progress = 100 %}
+  {% assign next_threshold = gift_mini_min_cents %}
+  {% assign next_key = '' %}
+{% endif %}
+{% assign remaining_cents = next_threshold | minus: cart_total_cents %}
+{% if remaining_cents < 0 %}
+  {% assign remaining_cents = 0 %}
+{% endif %}
+{% assign remaining_amount = remaining_cents | money_without_trailing_zeros %}
+{% assign airflow_icon = all_products['airflow'].featured_image %}
+{% assign mini_icon = all_products['mini-shin-pads'].featured_image %}
+
+{%- comment -%} Barra de objetivos Black Friday: 4 nós redondos (meias, envio, Airflow, Mini) {%- endcomment -%}
+{%- assign rw_socks_product = all_products['grip-socks'] -%}
+{%- if rw_socks_product.featured_image == blank -%}{%- assign rw_socks_product = all_products['pro-grip-socks'] -%}{%- endif -%}
+{%- assign rw_keys = 'socks,ship,airflow,mini' | split: ',' -%}
+<div class="oneofone-rw">
+  <p class="oneofone-rw__msg">
+    {%- if next_key == '' -%}
+      {{ 'cart_progress.all_unlocked' | t }}
+    {%- else -%}
+      {%- comment -%} Como a Flair: o valor que falta destacado e o próximo prémio a negrito {%- endcomment -%}
+      {%- assign progress_msg = 'cart_progress.' | append: next_key -%}
+      {%- assign rw_msg = progress_msg | t: amount: '%%AMT%%' -%}
+      {%- assign rw_parts = rw_msg | split: '%%AMT%%' -%}
+      {%- assign rw_after = rw_parts[1] -%}
+      {%- assign rw_join = '' -%}
+      {%- if rw_after contains ' para ' -%}{%- assign rw_join = ' para ' -%}{%- elsif rw_after contains ' for a ' -%}{%- assign rw_join = ' for a ' -%}{%- elsif rw_after contains ' for ' -%}{%- assign rw_join = ' for ' -%}{%- endif -%}
+      {{- rw_parts[0] -}}<span class="oneofone-rw__amt oneofone-rw__amt--{{ next_key | remove: 'add_amount_free_' }}">{{ remaining_amount }}</span>
+      {%- if rw_join != '' -%}
+        {%- assign rw_split = rw_after | split: rw_join -%}
+        {{- rw_split[0] }}{{ rw_join -}}<b class="oneofone-rw__reward">{{ rw_split[1] }}</b>
+      {%- else -%}
+        {{- rw_after -}}
+      {%- endif -%}
+    {%- endif -%}
+  </p>
+
+  <div class="oneofone-rw__steps">
+    <div class="oneofone-rw__track"><div class="oneofone-rw__fill" data-pct="{{ progress }}" style="width: {{ progress }}%;"></div></div>
+    {%- assign rw_next_set = false -%}
+    {%- for k in rw_keys -%}
+      {%- case k -%}
+        {%- when 'ship' -%}
+          {%- assign rw_min = free_shipping_threshold_cents -%}
+          {%- assign rw_img = 'https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nom2e.png?v=1778291496' -%}
+          {%- assign rw_photo = false -%}
+        {%- when 'socks' -%}
+          {%- assign rw_min = gift_socks_min_cents -%}
+          {%- if rw_socks_product.featured_image -%}{%- assign rw_img = rw_socks_product.featured_image | image_url: width: 80, height: 80, crop: 'center' -%}{%- else -%}{%- assign rw_img = 'https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Design_sem_nome_00641e79-e1ef-41db-bcdb-002af8c84355.png?v=1778291497' -%}{%- endif -%}
+          {%- assign rw_photo = true -%}
+        {%- when 'airflow' -%}
+          {%- assign rw_min = gift_airflow_min_cents -%}
+          {%- assign rw_img = airflow_icon | image_url: width: 80, height: 80, crop: 'center' -%}
+          {%- assign rw_photo = true -%}
+        {%- when 'mini' -%}
+          {%- assign rw_min = gift_mini_min_cents -%}
+          {%- assign rw_img = mini_icon | image_url: width: 80, height: 80, crop: 'center' -%}
+          {%- assign rw_photo = true -%}
+      {%- endcase -%}
+      {%- case k -%}{%- when 'socks' -%}{%- assign rw_left = 0 -%}{%- when 'ship' -%}{%- assign rw_left = 33.333 -%}{%- when 'airflow' -%}{%- assign rw_left = 66.667 -%}{%- else -%}{%- assign rw_left = 100 -%}{%- endcase -%}
+      {%- assign rw_state = '' -%}
+      {%- if cart_total_cents >= rw_min -%}
+        {%- assign rw_state = 'is-done' -%}
+      {%- elsif rw_next_set == false -%}
+        {%- assign rw_state = 'is-next' -%}
+        {%- assign rw_next_set = true -%}
+      {%- endif -%}
+      {%- assign rw_name_key = 'cart_progress.rw_name_' | append: k -%}
+      <div class="oneofone-rw__step {{ rw_state }}" style="left:{{ rw_left }}%;">
+        <span class="oneofone-rw__price">{%- if k == 'socks' -%}&nbsp;{%- else -%}{{ rw_min | divided_by: 100 }}€{%- endif -%}</span>
+        <span class="oneofone-rw__node">
+          {%- if rw_img != blank -%}<img class="oneofone-rw__img{% if rw_photo %} oneofone-rw__img--photo{% endif %}" src="{{ rw_img }}" alt="" width="40" height="40" loading="lazy">{%- endif -%}
+          <span class="oneofone-rw__ok" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+        <span class="oneofone-rw__name">{%- assign rw_name_lines = rw_name_key | t | split: '|' -%}{%- for line in rw_name_lines -%}<span class="oneofone-rw__line">{{ line }}</span>{%- endfor -%}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>

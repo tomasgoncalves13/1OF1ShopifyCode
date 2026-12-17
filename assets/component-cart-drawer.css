@@ -451,7 +451,7 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 .fixed-checkout-footer .footer-subtotal {
   display: flex;
   justify-content: space-between;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 14px;
   color: black;
 }
@@ -510,13 +510,15 @@ body.cart-drawer-open {
 }
 
 @font-face {
-  font-family: 'PoppinsMedium';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratMedium';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'PoppinsExtraBold';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratExtraBold';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
 }
 
 .fixed-checkout-footer {
@@ -538,7 +540,7 @@ body.cart-drawer-open {
 .fixed-checkout-footer .footer-subtotal {
   display: flex;
   justify-content: space-between;
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 14px;
   color: black;
 }
@@ -550,8 +552,8 @@ width: 100%;
     color: #000;
     border: 1.5px solid #000;
     border-radius: 9999px;
-    padding: 14px 30px;
-    font-family: 'PoppinsBold', sans-serif;
+    padding: 16px 30px;
+    font-family: 'MontserratBold', sans-serif;
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0px;
@@ -574,7 +576,7 @@ width: 100%;
 }
 
 .fixed-checkout-footer .trust-text .trust-title {
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 13px;
   color: black;
   margin: 0;
@@ -593,22 +595,23 @@ width: 100%;
 .cart__footer .totals, 
 .cart__footer .totals__subtotal-value,
 .cart__footer .totals__subtotal-label {
-  font-family: 'Poppins Medium' !important;
+  font-family: 'MontserratMedium' !important;
 }
 
 @font-face {
-  font-family: 'PoppinsSemiBold';
-  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype');
+  font-family: 'MontserratSemiBold';
+  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
 }
 
 .drawer__heading {
-  font-family: 'PoppinsRegular', sans-serif !important;
+  font-family: 'MontserratBold', sans-serif !important;
   text-transform: uppercase !important;
 }
 
 th#CartDrawer-ColumnProduct.caption-with-letter-spacing,
 th#CartDrawer-ColumnTotal.right.caption-with-letter-spacing {
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   text-transform: uppercase;
 }
 
@@ -632,7 +635,7 @@ th#CartDrawer-ColumnTotal.right.caption-with-letter-spacing {
 
 
 .drawer__heading {
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   font-size: 18px;
   text-transform: uppercase;
   margin: 0;

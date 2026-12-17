@@ -1,0 +1,99 @@
+{% comment %}
+  Botão "Adicionar ao carrinho" fixo no fundo (só telemóvel).
+  Aparece depois de o botão principal sair do ecrã por cima; esconde-se com o carrinho aberto.
+  Carrega no botão principal, por isso adiciona o pack / tamanhos escolhidos.
+{% endcomment %}
+<style>
+  @font-face { font-family: 'MontserratSemiBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  .oneofone-satc { display: none; }
+  @media screen and (max-width: 749px) {
+    .oneofone-satc { display: flex; align-items: center; gap: 11px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -2px 10px rgba(0, 0, 0, .1); transform: translateY(100%); visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
+    .oneofone-satc.is-visible { transform: translateY(0); visibility: visible; transition: transform .3s ease; }
+    body.overflow-hidden .oneofone-satc { display: none; }
+  }
+  .oneofone-satc__img { flex: none; width: 52px; height: 52px; object-fit: contain; border: 1px solid #eee; border-radius: 10px; background: #fff; }
+  .oneofone-satc__text { flex: 1; min-width: 0; text-align: left; letter-spacing: 0; }
+  .oneofone-satc__title { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: 'MontserratBold', sans-serif; font-size: 12.5px; line-height: 1.25; letter-spacing: 0; color: #111; }
+  .oneofone-satc__info { margin: 3px 0 0; font-family: 'MontserratSemiBold', sans-serif; font-size: 11px; line-height: 1.3; letter-spacing: 0; color: #666; }
+  .oneofone-satc__info:empty { display: none; }
+  .oneofone-satc__btn { flex: none; margin: 0; padding: 14px 22px; background: #fff304; color: #000; border: 1px solid #ffe304; border-radius: 9999px; font-family: 'MontserratExtraBold', sans-serif; font-size: 12.5px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
+  .oneofone-satc__btn:disabled { opacity: .5; cursor: default; }
+  /* Mesmo movimento do botão principal */
+  .oneofone-satc__btn:not(:disabled) { background-image: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .6) 50%, transparent 58%); background-size: 300% 100%; background-repeat: no-repeat; animation: oneofone-satc-halo 3.9s ease-in-out infinite, oneofone-atc-fade 3.9s ease-in-out infinite; }
+  @keyframes oneofone-satc-halo { 0% { transform: scale(1); } 30.8% { transform: scale(1.035); } 61.5%, 100% { transform: scale(1); } }
+  @keyframes oneofone-atc-fade { 0% { background-position: 100% 0; } 61.5%, 100% { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .oneofone-satc__btn { animation: none !important; background-image: none !important; } }
+</style>
+{%- assign satc_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image -%}
+<div class="oneofone-satc">
+  {%- if satc_image -%}
+    <img class="oneofone-satc__img" src="{{ satc_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy">
+  {%- endif -%}
+  <div class="oneofone-satc__text">
+    <p class="oneofone-satc__title">{{ product.title | escape }}</p>
+    <p class="oneofone-satc__info"></p>
+  </div>
+  <button type="button" class="oneofone-satc__btn">Adicionar</button>
+</div>
+<script>
+  (function () {
+    var bar = document.querySelector('.oneofone-satc');
+    if (!bar || bar.dataset.satcReady === '1') return;
+    bar.dataset.satcReady = '1';
+    var btn = bar.querySelector('button');
+    function mainButton() {
+      // Procurado de cada vez: o Dawn volta a desenhar o produto quando se muda de variante
+      var list = document.querySelectorAll('#oneofone-sup .oneofone-sup-btn, product-info .product-form__submit');
+      for (var i = 0; i < list.length; i++) { if (list[i].offsetParent !== null) return list[i]; }
+      return null;
+    }
+    var info = bar.querySelector('.oneofone-satc__info');
+    function text(el) { return el ? el.textContent.trim() : ''; }
+    // 2.ª linha: o que vai ser adicionado (pack + preço, ou variante + preço)
+    function summary() {
+      var opt = document.querySelector('#oneofone-sup .oneofone-sup-opt--active');
+      var price = opt ? text(opt.querySelector('.oneofone-sup-opt__price'))
+        : text(document.querySelector('product-info .price--on-sale .price-item--sale') || document.querySelector('product-info .price__regular .price-item--regular')
+        || document.querySelector('product-info [id^="price-"]'));
+      var label = '';
+      if (opt && Number(opt.dataset.qty) > 1) {
+        label = text(opt.querySelector('.oneofone-sup-opt__name')).toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); });
+      } else {
+        var json = document.querySelector('product-info variant-selects [data-selected-variant]');
+        try {
+          var variant = json && JSON.parse(json.textContent);
+          if (variant && variant.title !== 'Default Title') label = variant.title.replace(/\s*\([^)]*\)/g, '').split(' / ').join(' · ');
+        } catch (e) {}
+      }
+      return [label, price].filter(Boolean).join(' · ');
+    }
+    var queued = false;
+    function update() {
+      queued = false;
+      var main = mainButton();
+      var passed = !!main && main.getBoundingClientRect().bottom < 0;
+      bar.classList.toggle('is-visible', passed);
+      if (main) {
+        btn.disabled = main.disabled;
+        btn.textContent = main.disabled ? 'Esgotado' : 'Adicionar';
+      }
+      if (passed) { var line = summary(); if (info.textContent !== line) info.textContent = line; }
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    document.addEventListener('DOMContentLoaded', queue);
+    btn.addEventListener('click', function () { var main = mainButton(); if (main) main.click(); });
+    // A imagem acompanha a variante escolhida (ex.: cor das meias)
+    if (typeof subscribe === 'function' && window.PUB_SUB_EVENTS) {
+      subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
+        var img = bar.querySelector('.oneofone-satc__img');
+        var media = event.data.variant && event.data.variant.featured_image;
+        if (img && media) img.src = media.src + (media.src.indexOf('?') < 0 ? '?' : '&') + 'width=120';
+      });
+    }
+    queue();
+  })();
+</script>

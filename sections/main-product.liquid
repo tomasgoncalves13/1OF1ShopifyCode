@@ -331,7 +331,7 @@
 -->
 {%- when 'price' -%}
 
-{% unless product.handle == 'grip-socks' or product.handle == 'kids-pro-grip-socks' or product.handle == 'pro-grip-socks' %}
+{%- comment -%} Preço em todos os produtos, meias incluídas {%- endcomment -%}
 <div class="oneofone-pb" id="price-{{ section.id }}" {{ block.shopify_attributes }}>
 
   {% if product.selected_or_first_available_variant.compare_at_price %}
@@ -344,8 +344,16 @@
     {{ product.selected_or_first_available_variant.price | money }}
   </span>
 
+  {%- assign oof_v = product.selected_or_first_available_variant -%}
+  {%- if oof_v.compare_at_price > oof_v.price -%}
+    <span class="oneofone-pb-save">POUPA {{ oof_v.compare_at_price | minus: oof_v.price | money }}</span>
+  {%- endif -%}
+
 </div>
-{% endunless %}
+
+{%- comment -%} Retângulo amarelo LEVA 3 PAGA 2 com "Saber mais" por baixo do preço; a imagem do banner passou para baixo do botão de compra {%- endcomment -%}
+{%- render '1of1-bf-promo-banner' -%}
+
 
 
                 {%- if product.quantity_price_breaks_configured? -%}
@@ -688,26 +696,13 @@
 
 
 {% if product.handle == 'grip-socks' or product.handle == 'kids-pro-grip-socks' or product.handle == 'pro-grip-socks' %}
-  {% render 'bundle-picker' %}
+  {% render '1of1-sleeve-upsell-picker', name: 'Meias Antiderrapantes', slot_label: 'Cor, Tamanho', show_set: false, show_6: true %}
 {% endif %}
 
 
   <!-- FREE GIFT INCLUDED BANNER -->
 {% assign h = product.handle %}
 {% unless h == 'grip-socks' or h == 'kids-pro-grip-socks' or h == 'pro-grip-socks' %}
-{% if product.metafields.custom.show_grip_offer == true and template.suffix != 'shin-pad-sleeve-upsell' %}
-
-<div class="free-gift-banner-wrapper">
-  <div class="free-gift-banner">
-    <div class="free-gift-text">
-      <span class="highlight">{{ 'gift.banner_highlight' | t }}</span>
-      <span class="main-title">{{ 'gift.banner_title' | t }}</span>
-      <span class="price-line">{{ 'gift.banner_free' | t }} <s>{{ 'gift.banner_old_price' | t: price: '€16,95' }}</s></span>
-    </div>
-  </div>
-  <img class="free-gift-image" src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/12_PARES_1.png?v=1776593917" alt="{{ 'gift.banner_image_alt' | t }}">
-</div>
-{% endif %}
 
 
 {% render 'inventory-indicator' %}
@@ -748,31 +743,40 @@
 
 
   <style>
-    @font-face {
-      font-family: 'PoppinsExtraBold';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype');
+    /* Título do produto sem espaçamento entre letras */
+    #MainProduct-{{ section.id }} .product__title h1 {
+      letter-spacing: 0;
     }
+    @font-face {
+      font-family: 'MontserratExtraBold';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
      @font-face {
-      font-family: 'PoppinsSemiBold';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.semibold.ttf?v=1747688794') format('truetype');
-    }
+      font-family: 'MontserratSemiBold';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
   
   
     @font-face {
-      font-family: 'PoppinsMedium';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
-    }
+      font-family: 'MontserratMedium';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
  @font-face {
-      font-family: 'PoppinsLight';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.light.ttf?v=1748130416') format('truetype');
-    }
+      font-family: 'Montserratregular';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
    @font-face {
-      font-family: 'PoppinsBold';
-      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.bold.ttf?v=1747688795') format('truetype');
-    }
+      font-family: 'MontserratBold';
+      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'MontserratSemiBold';
@@ -812,7 +816,7 @@
 }
 
 .oneofone-item {
-  font-family: 'PoppinsMedium', sans-serif;
+  font-family: 'MontserratMedium', sans-serif;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -840,11 +844,25 @@
   margin-top: 6px;
 }
 
+.oneofone-pb-save {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #ff0300;
+  color: #fff;
+  font-family: 'MontserratSemiBold', sans-serif;
+  font-size: 10px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .oneofone-pb-compare {
   font-size: 13px;
   font-family: 'MontserratRegular', sans-serif !important;
   font-weight: 400;
-  color: #c0c0c0;
+  color: #999;
   text-decoration: line-through;
   white-space: nowrap;
 }
@@ -918,7 +936,7 @@
 }
 
 .oneofone-mbway-title {
-  font-family: 'PoppinsBold', sans-serif;
+  font-family: 'MontserratBold', sans-serif;
   font-size: 12.5px;
   line-height: 1.3;
   letter-spacing: 0.01em;
@@ -926,7 +944,7 @@
 }
 
 .oneofone-mbway-sub {
-  font-family: 'PoppinsLight', sans-serif;
+  font-family: 'Montserratregular', sans-serif;
   font-size: 10px;
   letter-spacing: 0.01em;
   line-height: 1.3;
@@ -945,7 +963,7 @@
 }
 
 .oneofone-mbway-cta-text {
-  font-family: 'PoppinsBold', sans-serif;
+  font-family: 'MontserratBold', sans-serif;
   font-size: 10.5px;
       letter-spacing: 0.06em;
   color: #fff;
@@ -992,7 +1010,7 @@
 }
 
     h1, h2.h1 {
-    font-family: 'PoppinsBold', sans-serif !important;
+    font-family: 'MontserratBold', sans-serif !important;
       text-transform: uppercase !important;
   }
 
@@ -1008,7 +1026,7 @@
   
 .instock-pulse {
   margin-top
-  font-family: 'PoppinsMedium', sans-serif !important;
+  font-family: 'MontserratMedium', sans-serif !important;
   color: #FB8920;
 }
 
@@ -1018,91 +1036,32 @@
   .price__sale,
   .variant-item__old-price,
   .price-per-item--current {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
   }
 
   
   /* Valores das variantes (S, M, L, etc) */
   .variant-input__value,
   .swatch__item {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
   }
 
   /* Títulos das variantes (ex: Sleeve Size) */
   .variant-input__label,
   .product-form__input label {
-    font-family: 'PoppinsMedium', sans-serif !important;
+    font-family: 'MontserratMedium', sans-serif !important;
   }
 
       /* Título de variantes (ex: PAD SIZE, SLEEVE SIZE) */
   legend.form__label {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
   }
 
       .caption-large.light,
   .product__inventory span {
-    font-family: 'PoppinsSemiBold', sans-serif !important;
+    font-family: 'MontserratSemiBold', sans-serif !important;
   }
     
-    .free-gift-banner-wrapper {
-      position: relative;
-      overflow: visible;
-      margin-bottom: 20px;
-      margin-top: 20px;
-    }
-
-    .free-gift-banner {
-      margin-top: 40px;
-      margin-bottom: 15px;
-      background-color: #000;
-      border-radius: 10px;
-      padding: 5px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .free-gift-text {
-      color: #ffffff;
-      line-height: 1.2;
-      text-transform: uppercase !important;
-    }
-
-    .free-gift-text .highlight {
-      font-family: 'PoppinsSemiBold', sans-serif !important;
-      color: #ffbf00 !important;
-      margin-top: 4px;
-      margin-bottom: 2px;
-      display: block;
-      font-size: 15px !important;
-    }
-
-    .free-gift-text .main-title {
-      font-family: 'PoppinsSemiBold', sans-serif !important;
-      font-size: 24px !important;
-      display: block;
-      margin-top: 0px;
-    }
-
-    .free-gift-text .price-line {
-      font-family: 'PoppinsMedium', sans-serif !important;
-      font-size: 20px !important;
-      margin-top: 0px;
-      display: block;
-      color: #ffbf00 !important;
-    }
-
-    .free-gift-text .price-line s {
-      color: #d0d1d0 !important;
-      font-size: 17px !important;
-      margin-left: 8px;
-      margin-top: -3px;
-      font-family: 'PoppinsMedium', sans-serif !important;
-    }
-
     .free-gift-image {
       position: absolute;
       right: 20px;
@@ -1112,12 +1071,6 @@
     }
 
     @media (max-width: 600px) {
-      .free-gift-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-right: 100px;
-      }
-
       .free-gift-image {
         position: absolute;
         height: 125px;
@@ -1163,7 +1116,7 @@
 }
 
 .mbway-text {
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   font-size: 10.5x; /* Tamanho do texto "Pagamento Fácil e Seguro" */
   color: #333;
   font-weight: 500;
@@ -1171,7 +1124,7 @@
 
 /* Estilo da seta */
 .mbway-arrow {
-  font-family: 'PoppinsSemiBold', sans-serif !important;
+  font-family: 'MontserratSemiBold', sans-serif !important;
   font-size: 10.5px; /* Tamanho menor para o texto da seta */
   color: #fff; /* Cor da seta (texto) em branco */
   background: linear-gradient(90deg, #4f92c7, #38beef);
@@ -1199,17 +1152,9 @@
       show_pickup_availability: true
     -%}
 
-
 <!-- Início da seção de pagamentos e garantias -->
 <div class="payment-shipping-strip">
-  <div class="payment-icons">
-    <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/2_c8984a24-36be-46c1-a1b4-1aa219f1a2ea.png?v=1765588534" alt="MbWay" /></div>
-    <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/1_50a29e6f-9dec-4ae7-86d7-69e37b4b112c.png?v=1765588534" alt="Apple Pay" /></div>
-    <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/4_8e04768f-b412-45be-a62e-d00f6390edaf.png?v=1765588533" alt="Paypal" /></div>
-    <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/3_ec3574b5-7998-4b20-9881-840e30381430.png?v=1765588534" alt="Multibanco" /></div>
-    <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/5_2e8d4079-0d01-4aaa-be14-2aa261edbacb.png?v=1765588534" alt="Visa" /></div>
-    <div class="payment-card"><img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/6_db4a52b1-f5a7-4690-8cb0-eb65a9182127.png?v=1765588534" alt="Mastercard" /></div>
-  </div>
+  {%- render '1of1-bf-banner' -%}
 
   {%- render '1of1-complete-the-set', section_id: section.id -%}
 
@@ -1472,6 +1417,8 @@
 </product-info>
 
           
+
+{% render '1of1-sticky-atc' %}
 
 {% schema %}
 {

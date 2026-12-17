@@ -8,7 +8,7 @@ Shopify storefront theme for **1OF1 Fútbol** (1of1futbol.com). Forked from **Da
 
 ## Working conventions specific to this theme
 
-- **NEVER push to the live theme without pulling first.** The user edits the live theme in the Shopify admin editor (banners, images, section settings), and those edits only exist on the live theme, not in this repo. Pushing stale local files silently overwrites them (this already happened to the homepage banner images in `templates/index.json`). Mandatory procedure before ANY `shopify theme push` to the live theme (id 196596859214):
+- **NEVER push to the live theme without pulling first.** The user edits the live theme in the Shopify admin editor (banners, images, section settings), and those edits only exist on the live theme, not in this repo. Pushing stale local files silently overwrites them (this already happened to the homepage banner images in `templates/index.json`). Mandatory procedure before ANY `shopify theme push` to the live theme (id 209754259790):
   1. Pull the live theme into the scratchpad (`shopify theme pull --theme <live id> --path <scratchpad dir> --nodelete`) and diff every file you intend to push against the live copy (ignore CRLF and the auto-generated header comment).
   2. If the live copy has differences that are NOT part of the current task, copy the live version into the repo first, commit it as a sync, and only then apply your change on top. Never push a file whose live version contains edits you haven't merged.
   3. Push only the specific files changed for the task (`--only`), never whole folders of templates. Never push `config/settings_data.json` (it holds app embed settings, e.g. TrueRoas tracking, that live only on the theme).
@@ -32,7 +32,7 @@ Shopify storefront theme for **1OF1 Fútbol** (1of1futbol.com). Forked from **Da
   - `'MontserratMedium'`
   - `'Montserratregular'` — note the lowercase `r` in "regular"; copy this string verbatim or it won't resolve.
 
-  All names are one word, no spaces. Match the casing exactly. Poppins is the primary family; Montserrat is the secondary/accent. The theme's CSS applies `h2, h3 { font-family: 'PoppinsBold' !important }` globally, so when overriding headings inside a section you must repeat `!important` to win.
+  All names are one word, no spaces. Match the casing exactly. **For all NEW UI work (banners, modals, cards, pickers, badges), use Montserrat almost always, and avoid Poppins** (owner's preference, 2026-11). Poppins only remains where existing theme code already uses it; don't convert old code unless asked. The theme's CSS applies `h2, h3 { font-family: 'PoppinsBold' !important }` globally, so when overriding headings inside a section you must repeat `!important` to win.
 
   **Mandatory: every new section MUST re-declare the `@font-face` block at the top of its `<style>` tag.** Inheritance/global declarations are unreliable across the editor preview and isolated section contexts — without re-declaring inside the section, the custom fonts fall back to the browser default. Paste this block verbatim at the top of the `<style>` in every section that uses any Poppins/Montserrat name:
 

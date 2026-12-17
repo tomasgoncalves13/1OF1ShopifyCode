@@ -1,0 +1,188 @@
+{%- comment -%}
+  Banner Black Friday (LEVA 3, PAGA 2) com o quadrado 3=2 e o popup "Saber mais".
+  Usado na página de produto (main-product) e no produto em destaque da página inicial (featured-product).
+{%- endcomment -%}
+<div class="free-gift-banner-wrapper">
+  <div class="free-gift-banner">
+    <div class="free-gift-tile" aria-hidden="true"><span>3=2</span></div>
+    <div class="free-gift-text">
+      <span class="highlight">{{ 'gift.banner_highlight' | t }}</span>
+      <span class="main-title">{{ 'gift.banner_title' | t }}</span>
+      <span class="price-line">{{ 'gift.banner_free' | t }} <button type="button" class="free-gift-learn" data-bfm-open>Saber mais <span aria-hidden="true">›</span></button></span>
+    </div>
+  </div>
+</div>
+
+<div class="oneofone-bfm" data-bfm role="dialog" aria-modal="true" aria-labelledby="bfm-heading-{{ section.id }}" aria-hidden="true">
+  <div class="oneofone-bfm__dim" data-bfm-close tabindex="-1"></div>
+  <div class="oneofone-bfm__panel">
+    <div class="oneofone-bfm__grab" aria-hidden="true"></div>
+    <button type="button" class="oneofone-bfm__x" data-bfm-close aria-label="Fechar">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg>
+    </button>
+    <div class="oneofone-bfm__hero">
+      <span class="oneofone-bfm__ghost" aria-hidden="true">3=2</span>
+      <h2 class="oneofone-bfm__heading" id="bfm-heading-{{ section.id }}">LEVA 3 <br>PAGA <span>2</span></h2>
+      <p class="oneofone-bfm__lead">Natal na 1OF1.</p>
+    </div>
+    <div class="oneofone-bfm__body">
+      <div class="oneofone-bfm__row"><span class="oneofone-bfm__n">1</span><div><b>Como funciona</b><p>Junta 3 artigos ao carrinho e o mais barato sai grátis. Quantas vezes quiseres: 6 artigos, 2 grátis. 9 artigos, 3 grátis.</p></div></div>
+      <div class="oneofone-bfm__row"><span class="oneofone-bfm__n">2</span><div><b>Mistura à vontade</b><p>Caneleiras, meias, mangas: qualquer mistura conta. Um pack conta como um artigo.</p></div></div>
+      <div class="oneofone-bfm__row"><span class="oneofone-bfm__n">3</span><div><b>Por exemplo</b><p>Caneleiras + meias antiderrapantes + meias cortadas: as meias cortadas são grátis.</p></div></div>
+      <div class="oneofone-bfm__row"><span class="oneofone-bfm__n">4</span><div><b>Brindes extra</b><p>Meias grátis em todas as encomendas e mais brindes à medida que gastas mais. O carrinho mostra quanto falta.</p>
+        <ul class="oneofone-bfm__gifts">
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7.5 2h7v10l4.3 3.9c1.7 1.6.6 5.1-1.8 5.1h-6.5a3 3 0 0 1-3-3z"></path><path d="M7.5 5.5h7"></path></svg></i>Meias grátis</li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"></path><circle cx="6" cy="17.5" r="1.8" fill="currentColor"></circle><circle cx="17" cy="17.5" r="1.8" fill="currentColor"></circle></svg></i>Envio grátis</li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5h7.5v6a3.75 3.75 0 0 1-7.5 0z"></path><path d="M13.5 6.5H21v6a3.75 3.75 0 0 1-7.5 0z"></path></svg></i>Airflow Pro</li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5h7.5v6a3.75 3.75 0 0 1-7.5 0z"></path><path d="M13.5 6.5H21v6a3.75 3.75 0 0 1-7.5 0z"></path></svg></i>Mini caneleiras</li>
+        </ul></div></div>
+      <button type="button" class="oneofone-bfm__cta" data-bfm-close>Percebi, continuar a comprar</button>
+      <p class="oneofone-bfm__fine">O artigo grátis é descontado no carrinho automaticamente.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.querySelector('[data-bfm]');
+  if (!modal || modal.dataset.ready === '1') return;
+  modal.dataset.ready = '1';
+  document.body.appendChild(modal);
+  var opener = null;
+  function open(el) { opener = el; modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden'; }
+  function close() { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; if (opener) opener.focus(); }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-bfm-open]');
+    if (o) { open(o); return; }
+    if (e.target.closest('[data-bfm-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+  // Arrastar para baixo para fechar
+  var panel = modal.querySelector('.oneofone-bfm__panel');
+  var startY = null, dy = 0;
+  panel.addEventListener('touchstart', function (e) {
+    if (panel.scrollTop > 0) { startY = null; return; }
+    startY = e.touches[0].clientY; dy = 0;
+  }, { passive: true });
+  panel.addEventListener('touchmove', function (e) {
+    if (startY === null) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy <= 0) { dy = 0; panel.style.transform = ''; panel.style.transition = ''; return; }
+    if (e.cancelable) e.preventDefault();
+    panel.style.transition = 'none';
+    panel.style.transform = 'translate(-50%, ' + dy + 'px)';
+  }, { passive: false });
+  function endDrag() {
+    if (startY === null) return;
+    var d = dy; startY = null; dy = 0;
+    panel.style.transition = '';
+    panel.style.transform = '';
+    if (d > 90) close();
+  }
+  panel.addEventListener('touchend', endDrag);
+  panel.addEventListener('touchcancel', endDrag);
+})();
+</script>
+
+<style>
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+    .free-gift-banner-wrapper { position: relative; margin: 0; }
+    .free-gift-banner {
+      display: flex; align-items: center; gap: 14px;
+      background: #fff304; border: 2px solid #000; border-radius: 12px;
+      padding: 10px 14px; margin: 12px 0 20px;
+    }
+    .free-gift-tile {
+      flex: 0 0 auto; width: 52px; height: 52px; border-radius: 9px;
+      background: #000; color: #fff304; display: flex; align-items: center; justify-content: center;
+      font-family: 'MontserratExtraBold', sans-serif; font-size: 17px; letter-spacing: -0.5px;
+    }
+    .free-gift-text { color: #000; line-height: 1.25; text-transform: none !important; min-width: 0; }
+    .free-gift-text .highlight {
+      display: block; font-family: 'MontserratBold', sans-serif !important;
+      font-size: 10px !important; letter-spacing: .1em; color: #000 !important; opacity: .7; text-transform: uppercase;
+    }
+    .free-gift-text .main-title {
+      display: block; font-family: 'MontserratExtraBold', sans-serif !important;
+      font-size: 18px !important; color: #000; text-transform: uppercase; line-height: 1.15;
+    }
+    .free-gift-text .price-line {
+      display: block; font-family: 'MontserratSemiBold', sans-serif !important;
+      font-size: 12.5px !important; color: #000 !important; margin-top: 2px;
+    }
+
+    .free-gift-learn {
+      display: inline; margin: 0 0 0 4px; padding: 0; background: none; border: 0; cursor: pointer; white-space: nowrap;
+      font-family: 'MontserratBold', sans-serif; font-size: 11px; letter-spacing: .06em;
+      text-transform: uppercase; color: #000; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .oneofone-bfm * { box-sizing: border-box; }
+    .oneofone-bfm { position: fixed; inset: 0; z-index: 2147483646; visibility: hidden; pointer-events: none; transition: visibility 0s linear .5s; --bf-a: #fff304; }
+    .oneofone-bfm.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+    .oneofone-bfm__dim { display: block !important; position: absolute; inset: 0; background: rgba(0,0,0,.6); opacity: 0; transition: opacity .4s; cursor: pointer; }
+    .oneofone-bfm.is-open .oneofone-bfm__dim { opacity: 1; }
+    .oneofone-bfm__panel {
+      position: absolute; left: 50%; bottom: 0; z-index: 2; width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; overscroll-behavior: contain;
+      background: #fff; color: #000; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.25);
+      transform: translate(-50%, 105%); transition: transform .5s cubic-bezier(.22,1,.36,1);
+      font-family: 'Montserratregular', sans-serif; font-size: 12px; line-height: 1.6;
+    }
+    .oneofone-bfm.is-open .oneofone-bfm__panel { transform: translate(-50%, 0); }
+    @media (min-width: 750px) {
+      .oneofone-bfm__panel { bottom: auto; top: 50%; max-width: 480px; max-height: none; overflow: visible; border-radius: 20px; opacity: 0; transform: translate(-50%, -46%); transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .3s; }
+      .oneofone-bfm.is-open .oneofone-bfm__panel { opacity: 1; transform: translate(-50%, -50%); }
+      .oneofone-bfm__hero { border-radius: 20px 20px 0 0; }
+      .oneofone-bfm .oneofone-bfm__grab { display: none !important; }
+      .oneofone-bfm .oneofone-bfm__heading br { display: inline; }
+    }
+    .oneofone-bfm__x {
+      position: absolute; top: 14px; right: 16px; z-index: 3; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    }
+    .oneofone-bfm__grab { display: block !important; position: absolute; top: 8px; left: 50%; z-index: 3; width: 44px; height: 5px; margin-left: -22px; border-radius: 99px; background: rgba(255,255,255,.55); }
+    .oneofone-bfm__hero { position: relative; overflow: hidden; background: #000; color: #fff; padding: 31px 20px 21px; }
+    .oneofone-bfm__ghost {
+      position: absolute; right: -6px; bottom: -14px; font-family: 'MontserratBold', sans-serif; font-size: 115px; line-height: 1;
+      color: #000; -webkit-text-stroke: 3px #555; paint-order: stroke fill; stroke-linejoin: round; pointer-events: none; white-space: nowrap;
+    }
+    .oneofone-bfm__heading {
+      position: relative; margin: 0; font-family: 'MontserratExtraBold', sans-serif !important; font-size: 46px; line-height: .92;
+      letter-spacing: -.01em; color: #fff; text-transform: uppercase;
+    }
+    .oneofone-bfm__heading span { color: var(--bf-a); }
+    .oneofone-bfm__heading br { display: none; }
+    @media (max-width: 520px) { .oneofone-bfm__heading { font-size: 40px; } .oneofone-bfm__heading br { display: inline; } }
+    .oneofone-bfm__lead { position: relative; margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #ddd; }
+    .oneofone-bfm__body { padding: 9px 18px 17px; }
+    .oneofone-bfm__row { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .oneofone-bfm__row:last-of-type { border-bottom: 0; }
+    .oneofone-bfm__row b { display: block; font-family: 'MontserratBold', sans-serif; font-weight: 400; font-size: 15px; line-height: 18px; text-transform: uppercase; }
+    .oneofone-bfm__row p { margin: 3px 0 0; font-family: 'MontserratMedium', sans-serif; font-size: 12px; line-height: 18.5px; color: #222; }
+    .oneofone-bfm__n {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--bf-a); color: #000;
+      display: flex; align-items: center; justify-content: center; font-family: 'MontserratBold', sans-serif; font-size: 14px; line-height: 30px;
+    }
+    .oneofone-bfm__gifts { list-style: none; margin: 9px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 8px; }
+    .oneofone-bfm__gifts li { display: flex; align-items: center; gap: 8px; font-family: 'MontserratSemiBold', sans-serif; font-size: 14px; line-height: 16.8px; }
+    .oneofone-bfm__gifts i { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--bf-a); border: 1px solid #000; display: flex; align-items: center; justify-content: center; }
+    .oneofone-bfm__gifts svg { width: 16px; height: 16px; }
+    .oneofone-bfm__cta {
+      display: block; width: 100%; margin: 12px 0 0; padding: 14px; border: 0; border-radius: 99px; background: #000; color: var(--bf-a); cursor: pointer;
+      font-family: 'MontserratBold', sans-serif; font-size: 15px; line-height: 15px; text-transform: uppercase;
+    }
+    .oneofone-bfm__fine { margin: 9px 0 0; text-align: center; font-size: 10px; line-height: 18.4px; color: #777; white-space: nowrap; }
+
+  /* NATAL: vermelho premium */
+    .free-gift-banner { background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%); border: 1px solid #6a0912; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 6px 18px rgba(122, 10, 20, .22); }
+    .free-gift-tile { background: #fff; color: #9d0f1b; }
+    .free-gift-text, .free-gift-text .highlight, .free-gift-text .main-title, .free-gift-text .price-line, .free-gift-learn { color: #fff !important; }
+    .free-gift-text .highlight { opacity: .85; }
+    .oneofone-bfm { --bf-a: #b3121f; }
+    .oneofone-bfm__hero { background: radial-gradient(120% 160% at 30% 0%, #b8141f 0%, #85101a 50%, #57080f 100%); }
+    .oneofone-bfm__ghost { color: transparent; -webkit-text-stroke: 3px rgba(255, 255, 255, .18); }
+    .oneofone-bfm__heading span { color: #fff; }
+    .oneofone-bfm__lead { color: #ffe3e5; }
+    .oneofone-bfm__n { color: #fff; }
+    .oneofone-bfm__gifts i { background: #fdeced; border-color: #b3121f; color: #9d0f1b; }
+    .oneofone-bfm__cta { background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%); color: #fff; }
+</style>

@@ -1,10 +1,11 @@
 <style>
   @font-face {
-    font-family: 'Poppins Medium';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
+    font-family: 'MontserratMedium';
+    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
     font-weight: 500;
     font-style: normal;
-  }
+  font-display: swap;
+}
 
   /* Ocultar em telas maiores (a partir de 768px) */
   @media screen and (min-width: 768px) {
@@ -38,7 +39,7 @@
     flex: 1; /* faz os itens crescerem igualmente */
     max-width: 70px; /* controla a largura */
     text-align: center;
-    font-family: 'Poppins Medium', sans-serif !important;
+    font-family: 'MontserratMedium', sans-serif !important;
     text-decoration: none;
     color: black !important;
   }
@@ -82,22 +83,22 @@
     {% endif %}
 
     <a href="{{ lang_prefix }}/collections/best-sellers" class="collection-item">
-      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Texto_do_seu_paragrafo_2.png?v=1749127833" alt="{{ 'collections_row.bestsellers_alt' | t }}" />
+      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Texto_do_seu_paragrafo_2.png?v=1749127833&width=800" alt="{{ 'collections_row.bestsellers_alt' | t }}" />
       <span>{{ 'collections_row.bestsellers' | t }}</span>
     </a>
 
     <a href="{{ lang_prefix }}/collections/shin-pads" class="collection-item">
-      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Texto_do_seu_paragrafo_1.png?v=1749127832" alt="{{ 'collections_row.shin_pads_alt' | t }}" />
+      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Texto_do_seu_paragrafo_1.png?v=1749127832&width=800" alt="{{ 'collections_row.shin_pads_alt' | t }}" />
       <span>{{ 'collections_row.shin_pads' | t }}</span>
     </a>
 
     <a href="{{ lang_prefix }}/collections/socks" class="collection-item">
-      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Texto_do_seu_paragrafo_798c6456-84d1-4d8c-b989-c1b9bef15911.png?v=1749127961" alt="{{ 'collections_row.socks_alt' | t }}" />
+      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Texto_do_seu_paragrafo_798c6456-84d1-4d8c-b989-c1b9bef15911.png?v=1749127961&width=800" alt="{{ 'collections_row.socks_alt' | t }}" />
       <span>{{ 'collections_row.socks' | t }}</span>
     </a>
 
     <a href="{{ lang_prefix }}/collections/bundles" class="collection-item">
-      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/aasd.png?v=1749127830" alt="{{ 'collections_row.bundles_alt' | t }}" />
+      <img src="https://cdn.shopify.com/s/files/1/0907/8472/7374/files/aasd.png?v=1749127830&width=800" alt="{{ 'collections_row.bundles_alt' | t }}" />
       <span>{{ 'collections_row.bundles' | t }}</span>
     </a>
   </div>

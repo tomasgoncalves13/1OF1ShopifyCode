@@ -1,483 +1,728 @@
+{%- comment -%}
+  Página /cart (estilo Flair): título, barra de objetivos, lista de produtos à esquerda e resumo à direita.
+  O resumo vive dentro desta secção (dentro de .js-contents) para ser redesenhado pelo cart.js a cada alteração;
+  por isso o template cart.json já não usa a secção main-cart-footer.
+{%- endcomment -%}
+{%- liquid
+  assign uid = section.id | replace: '_', '-'
+  assign free_shipping_threshold_cents = 5000
+-%}
+
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
-{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
-{{ 'component-totals.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
-{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
-{{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 
-{%- style -%}
-  @font-face {
-    font-family: 'Poppins ExtraBold';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.extrabold.ttf?v=1747688794') format('truetype');
-    font-display: swap;
+<style>
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'Montserratregular';     src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype');
+  font-display: swap;
+}
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratSemiBold';  src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-SemiBold.ttf?v=1775402091') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Montserratregular';   src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Regular.ttf?v=1775402219') format('truetype'); font-display: swap; }
+
+  .oneofone-cart--{{ uid }} {
+    display: block;
+    background: #fff;
+    color: #000;
+    padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 0 {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
-
-  @font-face {
-    font-family: 'Poppins Medium';
-    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/poppins.medium.ttf?v=1747688794') format('truetype');
-    font-display: swap;
+  .oneofone-cart--{{ uid }} .oneofone-cart__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
   }
-
-  .cart-title-custom {
-    font-family: 'Poppins ExtraBold', sans-serif !important;
+  .oneofone-cart--{{ uid }} .oneofone-cart__title {
+    margin: 0 0 18px;
+    text-align: center;
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
     text-transform: uppercase;
-    font-size: 22px;
+    color: #000;
   }
+  .oneofone-cart--{{ uid }}.is-empty .oneofone-cart__title { display: none; }
 
-  .continue-shopping-custom {
-    font-family: 'Poppins Medium', sans-serif !important;
-    text-transform: uppercase;
-    font-size: 12px;
+  /* Grelha: objetivos em cima; produtos à esquerda; resumo + extras à direita */
+  .oneofone-cart--{{ uid }} #main-cart-items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "goals" "items" "summary" "extras";
+    gap: 0 48px;
+    padding: 0;
+    border: 0;
   }
-
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  .oneofone-cart--{{ uid }} #main-cart-items > .js-contents { display: contents; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__goals {
+    grid-area: goals;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6e6e6;
   }
+  .oneofone-cart--{{ uid }} .oneofone-cart__items { grid-area: items; min-width: 0; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__summary { grid-area: summary; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__extras { grid-area: extras; }
 
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
+  @media (min-width: 990px) {
+    .oneofone-cart--{{ uid }} { padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__title { font-size: 42px; margin-bottom: 22px; }
+    .oneofone-cart--{{ uid }} #main-cart-items {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-areas: "goals goals" "items summary" "items extras";
+      grid-template-rows: auto auto 1fr;
     }
+    .oneofone-cart--{{ uid }} .oneofone-cart__goals { margin-bottom: 44px; }
   }
-{%- endstyle -%}
 
+  /* ---- Lista de produtos ---- */
+  .oneofone-cart--{{ uid }} .oneofone-cart__head,
+  .oneofone-cart--{{ uid }} .oneofone-cart__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px 110px;
+    align-items: center;
+    gap: 16px;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__head {
+    padding: 0 0 14px;
+    border-bottom: 1px solid #e6e6e6;
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 13px;
+    color: #000;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__head span:nth-child(2) { text-align: center; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__head span:nth-child(3) { text-align: right; }
+
+  .oneofone-cart--{{ uid }} .oneofone-cart__row {
+    position: relative;
+    margin: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__product {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__media {
+    flex: 0 0 104px;
+    width: 104px;
+    height: 104px;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__name {
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #000;
+    text-decoration: none;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__name:hover { text-decoration: underline; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__opt {
+    margin: 0;
+    font-family: 'Montserratregular', sans-serif !important;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #6b6b6b;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__unit {
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 13px;
+    color: #000;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__unit s { color: #9a9a9a; margin-left: 6px; font-family: 'Montserratregular', sans-serif !important; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f1f1f1;
+    font-family: 'MontserratBold', sans-serif !important;
+    font-size: 10.5px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: #000;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__pill svg { width: 11px; height: 11px; flex: 0 0 11px; }
+  /* "GRÁTIS · LEVA 3 PAGA 2" / "Desbloqueado": mesmo formato do selo 50% DESCONTO, preto com contorno e letra amarelos */
+  .oneofone-cart--{{ uid }} .oneofone-cart__pill--gift {
+    background: #000; color: #fff304; border: 1px solid #fff304;
+    padding: 3px 8px; border-radius: 4px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    font-family: 'MontserratSemiBold', sans-serif !important; font-size: 11px; line-height: 1.2; white-space: nowrap;
+  }
+  /* Meia grátis: "GRÁTIS" sem fundo, texto laranja com brilho a correr (como antes da Black Friday) */
+  .oneofone-cart--{{ uid }} .oneofone-cart__pill--meia { background: none; padding-left: 0; padding-right: 0; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__meia-shine {
+    position: relative; display: inline-block; font-weight: 800; letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #ff7a00 0%, #ff9d2f 50%, #ff7a00 100%);
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    text-shadow: 0 0 6px rgba(255, 157, 47, 0.28);
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__meia-shine::after {
+    content: attr(data-text); position: absolute; inset: 0; color: transparent;
+    background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 42%, rgba(255,255,255,0) 58%);
+    background-size: 220% 100%; background-repeat: no-repeat; background-position: 220% 50%;
+    -webkit-background-clip: text; background-clip: text;
+    animation: oneofone-meia-sheen 5s linear infinite; pointer-events: none;
+  }
+  @keyframes oneofone-meia-sheen { 0% { background-position: 220% 50%; } 60%, 100% { background-position: -220% 50%; } }
+  /* Prendas: nome e imagem não são links — sem sublinhado nem efeito ao passar o rato / tocar */
+  .oneofone-cart--{{ uid }} a[aria-disabled="true"] { text-decoration: none !important; cursor: default !important; pointer-events: none !important; -webkit-tap-highlight-color: transparent; }
+  /* "50% DESCONTO": igual ao selo do carrinho lateral (laranja antigo) */
+  .oneofone-cart--{{ uid }} .oneofone-cart__badge-desconto {
+    display: inline-flex; align-self: flex-start; width: fit-content; margin-top: 2px;
+    padding: 3px 8px; border-radius: 4px; border: none;
+    background: linear-gradient(135deg, #fb770f 0%, #ffba06 100%); color: #fff;
+    box-shadow: 0 3px 12px rgba(251, 119, 15, 0.32);
+    font-family: 'MontserratSemiBold', sans-serif !important; font-size: 11px; line-height: 1.2; white-space: nowrap;
+  }
+
+  /* Seletor de tamanho/cor do brinde */
+  .oneofone-cart--{{ uid }} .oneofone-cart__gift-select {
+    min-width: 112px;
+    height: 40px;
+    padding: 0 28px 0 14px;
+    border: 1.5px solid #d6d6d6;
+    border-radius: 999px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: 'MontserratSemiBold', sans-serif;
+    font-size: 13px;
+    color: #000;
+    cursor: pointer;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__gift-select:disabled { opacity: .5; cursor: wait; }
+
+  /* Quantidade */
+  .oneofone-cart--{{ uid }} .oneofone-cart__qty-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .oneofone-cart--{{ uid }} quantity-input.oneofone-cart__qty {
+    display: inline-flex;
+    align-items: center;
+    width: 112px;
+    min-height: 0;
+    height: 40px;
+    border: 1px solid #d6d6d6;
+    border-radius: 999px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .oneofone-cart--{{ uid }} quantity-input.oneofone-cart__qty::before,
+  .oneofone-cart--{{ uid }} quantity-input.oneofone-cart__qty::after { display: none !important; content: none !important; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__qty .quantity__button {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__qty .quantity__button svg { width: 10px; height: 10px; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__qty .quantity__input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 14px;
+    color: #000;
+    -moz-appearance: textfield;
+    opacity: 1;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__qty .quantity__input::-webkit-outer-spin-button,
+  .oneofone-cart--{{ uid }} .oneofone-cart__qty .quantity__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: #8a8a8a;
+    transition: color .2s;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__remove:hover { color: #000; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__remove svg { width: 16px; height: 16px; }
+  .oneofone-cart--{{ uid }} .cart-item__error { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: flex-start; gap: 4px; }
+  .oneofone-cart--{{ uid }} .cart-item__error:has(.cart-item__error-text:empty) { display: none; }
+  .oneofone-cart--{{ uid }} .cart-item__error-text { font-size: 11.5px; color: #c00; text-align: center; }
+  .oneofone-cart--{{ uid }} .cart-item__error-text:empty + .svg-wrapper,
+  .oneofone-cart--{{ uid }} .cart-item__error-text:empty { display: none; }
+  .oneofone-cart--{{ uid }} .cart-item__error .svg-wrapper { width: 12px; height: 12px; color: #c00; }
+
+  /* Total da linha */
+  .oneofone-cart--{{ uid }} .oneofone-cart__total {
+    position: relative;
+    text-align: right;
+    font-family: 'MontserratSemiBold', sans-serif !important;
+    font-size: 15px;
+    color: #000;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__total s {
+    display: block;
+    font-family: 'Montserratregular', sans-serif !important;
+    font-size: 12.5px;
+    color: #9a9a9a;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__total .loading__spinner {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__total .loading__spinner:not(.hidden) ~ * { visibility: hidden; }
+  .oneofone-cart--{{ uid }} #main-cart-items.cart__items--disabled .oneofone-cart__items { opacity: .55; pointer-events: none; }
+
+  /* ---- Resumo ---- */
+  .oneofone-cart--{{ uid }} .oneofone-cart__summary {
+    margin-top: 28px;
+    padding: 30px 28px 0;
+    border: 1px solid #e6e6e6;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: #fff;
+    align-self: start;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 8px;
+    font-family: 'Montserratregular', sans-serif !important;
+    font-size: 13px;
+    color: #000;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__line--discount { color: #01a06b; font-family: 'MontserratSemiBold', sans-serif !important; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__line--ship strong { font-family: 'MontserratBold', sans-serif !important; font-weight: 400; }
+  .oneofone-cart--{{ uid }} .oneofone-cart__grand {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 14px 0 20px;
+    padding-top: 14px;
+    border-top: 1px solid #e6e6e6;
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #000;
+  }
+  /* Botão igual ao "Adicionar ao carrinho" do site */
+  .oneofone-cart--{{ uid }} .oneofone-cart__checkout {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 30px;
+    background-color: #fff304;
+    color: #000;
+    border: 1px solid #ffe304;
+    border-radius: 9999px;
+    box-shadow: 0 4px 6px 2px #0000001a, 0 2px 4px -1px #0000000f;
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .3s ease;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__checkout:hover { background-color: #000; color: #fff; }
+
+  /* ---- Extras (botões rápidos + pagamentos) ---- */
+  .oneofone-cart--{{ uid }} .oneofone-cart__express {
+    padding: 14px 28px 26px;
+    border: 1px solid #e6e6e6;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    background: #fff;
+    margin-bottom: 16px;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__pay-title {
+    margin: 0 0 8px;
+    text-align: center;
+    font-family: 'MontserratMedium', sans-serif !important;
+    font-size: 12px;
+    color: #6b6b6b;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__pay {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .oneofone-cart--{{ uid }} .oneofone-cart__pay svg { width: 38px; height: 24px; display: block; }
+  .oneofone-cart--{{ uid }} #cart-errors:empty { display: none; }
+  .oneofone-cart--{{ uid }} #cart-errors { margin-top: 10px; color: #c00; font-size: 12px; text-align: center; }
+
+  /* ---- Carrinho vazio ---- */
+  .oneofone-cart--{{ uid }} .cart__warnings { padding: 40px 0; }
+  .oneofone-cart--{{ uid }} .cart__empty-text {
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    font-size: 26px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .oneofone-cart--{{ uid }} .cart__warnings .oneofone-cart__checkout { display: inline-block; width: auto; }
+
+  /* ---- Telemóvel ---- */
+  @media (max-width: 749px) {
+    .oneofone-cart--{{ uid }} .oneofone-cart__head { display: none; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__items { border-top: 1px solid #e6e6e6; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__row {
+      grid-template-columns: 84px minmax(0, 1fr) auto;
+      grid-template-areas: "media info info" "media qty total";
+      gap: 10px 14px;
+      align-items: start;
+      padding: 16px 0;
+    }
+    .oneofone-cart--{{ uid }} .oneofone-cart__product { display: contents; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__media { grid-area: media; width: 84px; height: 84px; flex-basis: 84px; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__info { grid-area: info; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__name { font-size: 14.5px; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__qty-cell { grid-area: qty; flex-direction: row; align-items: center; gap: 6px; }
+    .oneofone-cart--{{ uid }} quantity-input.oneofone-cart__qty { width: 100px; height: 36px; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__total { grid-area: total; align-self: center; font-size: 14px; }
+    .oneofone-cart--{{ uid }} .cart-item__error { grid-column: 2 / -1; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__summary { padding: 24px 20px 0; }
+    .oneofone-cart--{{ uid }} .oneofone-cart__express { padding: 14px 20px 22px; }
+  }
+
+  /* NATAL: vermelho premium */
+  .oneofone-cart--{{ uid }} .oneofone-cart__pill--gift:not(.oneofone-cart__pill--meia) { background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%); color: #fff; border-color: rgba(255, 255, 255, .4); box-shadow: 0 3px 12px rgba(122, 10, 20, .35); }
+</style>
 
 {%- unless settings.cart_type == 'drawer' -%}
+  {%- comment -%} Com o drawer ativo, o cart.js já é carregado pelo snippet cart-drawer {%- endcomment -%}
   <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 {%- endunless -%}
 
-<script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
-
-<cart-items class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
-  <div class="page-width">
-<div class="title-wrapper-with-link">
-  <h1 class="title title--primary cart-title-custom">{{ 'sections.cart.title' | t }}</h1>
-  <a href="{{ routes.all_products_collection_url }}" class="underlined-link continue-shopping-custom">
-    {{- 'general.continue_shopping' | t -}}
-  </a>
-</div>
+<cart-items class="oneofone-cart oneofone-cart--{{ uid }}{% if cart == empty %} is-empty{% endif %}">
+  <div class="oneofone-cart__wrap">
+    <h1 class="oneofone-cart__title">{{ section.settings.title }}</h1>
 
     <div class="cart__warnings">
-      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
+      <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
+      <a href="{{ routes.all_products_collection_url }}" class="oneofone-cart__checkout">
         {{ 'general.continue_shopping' | t }}
       </a>
-
-      {%- if shop.customer_accounts_enabled and customer == null -%}
-        <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
-        <p class="cart__login-paragraph">
-          {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
-        </p>
-      {%- endif -%}
     </div>
 
-    <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart">
-      <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
+    <form action="{{ routes.cart_url }}" class="cart__contents" method="post" id="cart">
+      <div id="main-cart-items" data-id="{{ section.id }}">
         <div class="js-contents">
           {%- if cart != empty -%}
-            <table class="cart-items">
-              <caption class="visually-hidden">
-                {{ 'sections.cart.title' | t }}
-              </caption>
-              <thead>
-                <tr>
-                  <th class="caption-with-letter-spacing" colspan="2" scope="col">
-                    {{ 'sections.cart.headings.product' | t }}
-                  </th>
-                  <th class="medium-hide large-up-hide right caption-with-letter-spacing" colspan="1" scope="col">
-                    {{ 'sections.cart.headings.total' | t }}
-                  </th>
-                  <th
-                    class="cart-items__heading--wide cart-items__heading--quantity small-hide caption-with-letter-spacing"
-                    colspan="1"
-                    scope="col"
-                  >
-                    {{ 'sections.cart.headings.quantity' | t }}
-                  </th>
-                  <th class="small-hide right caption-with-letter-spacing" colspan="1" scope="col">
-                    {{ 'sections.cart.headings.total' | t }}
-                  </th>
-                </tr>
-              </thead>
+            <div class="oneofone-cart__goals">
+              {%- render 'cart-goals-bar' -%}
+            </div>
 
-              <tbody>
-                {%- for item in cart.items -%}
-                  <tr class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
-                    <td class="cart-item__media">
-                      {% if item.image %}
-                        {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
-                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
-                        <div class="cart-item__image-container gradient global-media-settings">
-                          <img
-                            src="{{ item.image | image_url: width: 300 }}"
-                            class="cart-item__image"
-                            alt="{{ item.image.alt | escape }}"
-                            loading="lazy"
-                            width="150"
-                            height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
-                          >
-                        </div>
-                      {% endif %}
-                    </td>
+            <div class="oneofone-cart__items" role="table" aria-label="{{ 'sections.cart.caption' | t }}">
+              <div class="oneofone-cart__head" role="row">
+                <span role="columnheader">{{ 'sections.cart.headings.product' | t }}</span>
+                <span role="columnheader">{{ 'sections.cart.headings.quantity' | t }}</span>
+                <span role="columnheader">{{ 'sections.cart.headings.total' | t }}</span>
+              </div>
 
-                    <td class="cart-item__details">
-                      {%- if settings.show_vendor -%}
-                        <p class="caption-with-letter-spacing">{{ item.product.vendor }}</p>
+              {%- for item in cart.items -%}
+                {%- assign line = item.index | plus: 1 -%}
+                {%- liquid
+  comment
+    Brinde coberto pelo desconto na encomenda do seu escalão (ex.: "Meias Grátis (+60€)"): mostra-se a 0 € / GRÁTIS
+  endcomment
+  assign gift_free = false
+  if item.properties['_1of1_gift'] != blank
+    case item.properties['_1of1_gift']
+      when 'airflow'
+        assign gift_title = 'Airflow Grátis (+'
+      when 'mini'
+        assign gift_title = 'Mini Caneleiras Grátis (+'
+      else
+        assign gift_title = 'Meias Grátis (+'
+    endcase
+    if item.final_line_price == 0
+      assign gift_free = true
+    endif
+    for gift_discount in cart.cart_level_discount_applications
+      if gift_discount.title contains gift_title
+        assign gift_free = true
+      endif
+    endfor
+  endif
+-%}
+                <div class="cart-item oneofone-cart__row" id="CartItem-{{ line }}" role="row">
+                  <div class="oneofone-cart__product" role="cell">
+                    <a {% if item.properties['_1of1_gift'] == blank %}href="{{ item.url }}"{% else %}aria-disabled="true"{% endif %} class="oneofone-cart__media" tabindex="-1" aria-hidden="true">
+                      {%- if item.image -%}
+                        <img
+                          src="{{ item.image | image_url: width: 300 }}"
+                          alt="{{ item.image.alt | escape }}"
+                          loading="lazy"
+                          width="150"
+                          height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                        >
                       {%- endif -%}
+                    </a>
 
-                      <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+                    <div class="oneofone-cart__info">
+                      <a {% if item.properties['_1of1_gift'] == blank %}href="{{ item.url }}"{% else %}aria-disabled="true"{% endif %} class="oneofone-cart__name cart-item__name">{{ item.product.title | escape }}</a>
 
-                      {%- if item.original_price != item.final_price -%}
-                        <div class="cart-item__discounted-prices">
-                          <span class="visually-hidden">
-                            {{ 'products.product.price.regular_price' | t }}
-                          </span>
-
-
-                          </s>
-                          <span class="visually-hidden">
-                            {{ 'products.product.price.sale_price' | t }}
-                          </span>
-                          <strong class="cart-item__final-price product-option">
-                            {{ item.final_price | money }}
-                        {% if item.variant.compare_at_price > item.variant.price %}
-  <s>{{ item.variant.compare_at_price | money }}</s>
-{% endif %}
-
-                          </strong>
-                        </div>
-                      {%- else -%}
-                        <div class="product-option">
-                          {{ item.original_price | money }}
-                        {% if item.variant.compare_at_price > item.variant.price %}
-  <s>{{ item.variant.compare_at_price | money }}</s>
-{% endif %}
-
-                        </div>
-                      {%- endif -%}
-
-                      {%- if item.product.has_only_default_variant == false
-                        or item.properties.size != 0
-                        or item.selling_plan_allocation != null
-                      -%}
-                        <dl>
-                          {%- if item.product.has_only_default_variant == false -%}
-                            {%- for option in item.options_with_values -%}
-                              <div class="product-option">
-                                <dt>{{ option.name }}:</dt>
-                                <dd>{{ option.value }}</dd>
-                              </div>
-                            {%- endfor -%}
-                          {%- endif -%}
-
-                          {%- for property in item.properties -%}
-                            {%- assign property_first_char = property.first | slice: 0 -%}
-                            {%- if property.last != blank and property_first_char != '_' -%}
-                              <div class="product-option">
-                                <dt>{{ property.first }}:</dt>
-                                <dd>
-                                  {%- if property.last contains '/uploads/' -%}
-                                    <a href="{{ property.last }}" class="link" target="_blank">
-                                      {{ property.last | split: '/' | last }}
-                                    </a>
-                                  {%- else -%}
-                                    {{ property.last }}
-                                  {%- endif -%}
-                                </dd>
-                              </div>
-                            {%- endif -%}
-                          {%- endfor -%}
-                        </dl>
-
-                        <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
-                      {%- endif -%}
-
-                      <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
-                        {%- for discount in item.line_level_discount_allocations -%}
-                          <li class="discounts__discount">
-                            {{- 'icon-discount.svg' | inline_asset_content -}}
-                            {{ discount.discount_application.title | escape }}
-                          </li>
+                      {%- unless item.product.has_only_default_variant -%}
+                        {%- for option in item.options_with_values -%}
+                          <p class="oneofone-cart__opt">{{ option.name }}: {{ option.value }}</p>
                         {%- endfor -%}
-                      </ul>
-                    </td>
+                      {%- endunless -%}
 
-                    <td class="cart-item__totals right medium-hide large-up-hide">
-                      {%- render 'loading-spinner' -%}
-                      <div class="cart-item__price-wrapper">
-                        {%- if item.original_line_price != item.final_line_price -%}
-                          <dl class="cart-item__discounted-prices">
-                            <dt class="visually-hidden">
-                              {{ 'products.product.price.regular_price' | t }}
-                            </dt>
-                            <dd>
-                              <s class="cart-item__old-price price price--end">
-                                {{ item.original_line_price | money }}
-                              </s>
-                            </dd>
-                            <dt class="visually-hidden">
-                              {{ 'products.product.price.sale_price' | t }}
-                            </dt>
-                            <dd class="price price--end">
-                              {{ item.final_line_price | money }}
-                            </dd>
-                          </dl>
-                        {%- else -%}
-                          <span class="price price--end">
-                            {{ item.original_line_price | money }}
-                          </span>
+                      {%- for property in item.properties -%}
+                        {%- assign property_first_char = property.first | slice: 0 -%}
+                        {%- if property.last != blank and property_first_char != '_' -%}
+                          <p class="oneofone-cart__opt">{{ property.first }}: {{ property.last }}</p>
                         {%- endif -%}
+                      {%- endfor -%}
 
-                        {%- if item.variant.available and item.unit_price_measurement -%}
-                          <div class="unit-price caption">
-                            <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-                            {{ item.unit_price | money }}
-                            <span aria-hidden="true">/</span>
-                            <span class="visually-hidden"
-                              >&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span
-                            >
-                            {%- if item.unit_price_measurement.reference_value != 1 -%}
-                              {{- item.unit_price_measurement.reference_value -}}
-                            {%- endif -%}
-                            {{ item.unit_price_measurement.reference_unit }}
-                          </div>
+                      {%- if item.selling_plan_allocation -%}
+                        <p class="oneofone-cart__opt">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                      {%- endif -%}
+
+                      <div class="oneofone-cart__unit">
+                        {%- if gift_free -%}
+                        {{ 0 | money }} <s>{{ item.original_price | money }}</s>
+                        {%- else -%}
+                        {{ item.final_price | money }}
+                        {%- if item.variant.compare_at_price > item.final_price -%}
+                          <s>{{ item.variant.compare_at_price | money }}</s>
+                        {%- elsif item.original_price > item.final_price -%}
+                          <s>{{ item.original_price | money }}</s>
+                        {%- endif -%}
                         {%- endif -%}
                       </div>
-                    </td>
-                    {%- liquid
-                      assign has_qty_rules = false
-                      if item.variant.quantity_rule.increment > 1 or item.variant.quantity_rule.min > 1 or item.variant.quantity_rule.max != null
-                        assign has_qty_rules = true
-                      endif
 
-                      assign has_vol_pricing = false
-                      if item.variant.quantity_price_breaks.size > 0
-                        assign has_vol_pricing = true
-                      endif
-                    -%}
-                    <td class="cart-item__quantity{% if has_qty_rules or has_vol_pricing %} cart-item__quantity--info{% endif %}">
-                      <quantity-popover>
-                        <div class="cart-item__quantity-wrapper quantity-popover-wrapper">
-                          <label class="visually-hidden" for="Quantity-{{ item.index | plus: 1 }}">
-                            {{ 'products.product.quantity.label' | t }}
-                          </label>
-                          <div class="quantity-popover-container{% if has_qty_rules or has_vol_pricing %} quantity-popover-container--hover{% endif %}">
-                            {%- if has_qty_rules or has_vol_pricing -%}
-                              <button
-                                type="button"
-                                aria-expanded="false"
-                                class="quantity-popover__info-button quantity-popover__info-button--icon-only button button--tertiary small-hide medium-hide"
-                              >
-                                {{- 'icon-info.svg' | inline_asset_content -}}
-                              </button>
-                            {%- endif -%}
-                            <quantity-input class="quantity cart-quantity">
-                              <button class="quantity__button" name="minus" type="button">
-                                <span class="visually-hidden">
-                                  {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
-                                </span>
-                                <span class="svg-wrapper">
-                                  {{- 'icon-minus.svg' | inline_asset_content -}}
-                                </span>
-                              </button>
-                              <input
-                                class="quantity__input"
-                                data-quantity-variant-id="{{ item.variant.id }}"
-                                type="number"
-                                name="updates[]"
-                                value="{{ item.quantity }}"
-                                {% # theme-check-disable %}
-                                data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
-                                min="0"
-                                data-min="{{ item.variant.quantity_rule.min }}"
-                                {% if item.variant.quantity_rule.max != null %}
-                                  max="{{ item.variant.quantity_rule.max }}"
-                                {% endif %}
-                                step="{{ item.variant.quantity_rule.increment }}"
-                                {% # theme-check-enable %}
-                                aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
-                                id="Quantity-{{ item.index | plus: 1 }}"
-                                data-index="{{ item.index | plus: 1 }}"
-                              >
-                              <button class="quantity__button" name="plus" type="button">
-                                <span class="visually-hidden">
-                                  {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
-                                </span>
-                                <span class="svg-wrapper">
-                                  {{- 'icon-plus.svg' | inline_asset_content -}}
-                                </span>
-                              </button>
-                            </quantity-input>
-                          </div>
-                          <cart-remove-button
-                            id="Remove-{{ item.index | plus: 1 }}"
-                            data-index="{{ item.index | plus: 1 }}"
-                          >
-                            <a
-                              href="{{ item.url_to_remove }}"
-                              class="button button--tertiary"
-                              aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
-                            >
-                              <span class="svg-wrapper">
-                                {{- 'icon-remove.svg' | inline_asset_content -}}
-                              </span>
-                            </a>
-                          </cart-remove-button>
-                        </div>
-                        {%- if has_qty_rules or has_vol_pricing -%}
-                          <button
-                            type="button"
-                            class="quantity-popover__info-button quantity-popover__info-button--icon-with-label button button--tertiary large-up-hide"
-                            aria-expanded="false"
-                          >
-                            {{- 'icon-info.svg' | inline_asset_content -}}
-                            <span>
-                              {%- if has_vol_pricing -%}
-                                {{ 'products.product.volume_pricing.note' | t }}
-                              {%- elsif has_qty_rules -%}
-                                {{ 'products.product.quantity.note' | t }}
-                              {%- endif -%}
+                      {%- if item.final_line_price > 0 and item.variant.compare_at_price > item.variant.price -%}
+                        {%- if item.product.handle == 'shin-pad-sleeve' or item.product.handle == 'kids-built-in-shin-pads' -%}
+                          <span class="oneofone-cart__badge-desconto">50% DESCONTO</span>
+                        {%- endif -%}
+                      {%- endif -%}
+                      {%- if item.properties['_1of1_gift'] != blank or item.line_level_discount_allocations.size > 0 -%}
+                        <div class="oneofone-cart__pills">
+                          {%- if item.properties['_1of1_gift'] != blank -%}
+                            {%- case item.properties['_1of1_gift'] -%}{%- when 'airflow' -%}<span class="oneofone-cart__pill oneofone-cart__pill--gift">Desbloqueado 75€</span>{%- when 'mini' -%}<span class="oneofone-cart__pill oneofone-cart__pill--gift">Desbloqueado 100€</span>{%- else -%}<span class="oneofone-cart__pill oneofone-cart__pill--meia"><span class="oneofone-cart__meia-shine" data-text="GRÁTIS">GRÁTIS</span></span>{%- endcase -%}
+                          {%- elsif item.final_line_price == 0 -%}
+                            {%- assign free_label = 'GRÁTIS' -%}
+                            {%- for allocation in item.line_level_discount_allocations -%}
+                              {%- assign alloc_title = allocation.discount_application.title | downcase -%}
+                              {%- if alloc_title contains 'leva 3' -%}{%- assign free_label = 'COMPRA 2, LEVA 1 GRÁTIS' -%}{%- endif -%}
+                            {%- endfor -%}
+                            <span class="oneofone-cart__pill oneofone-cart__pill--gift">{{ free_label }}</span>
+                          {%- endif -%}
+                          {%- for discount in item.line_level_discount_allocations -%}
+                            {%- if discount.amount == 0 -%}{%- continue -%}{%- endif -%}
+                            <span class="oneofone-cart__pill">
+                              {{- 'icon-discount.svg' | inline_asset_content -}}
+                              {{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})
                             </span>
-                          </button>
-                        {%- endif -%}
-                        {%- if has_vol_pricing or has_qty_rules -%}
-                          <div
-                            class="cart-items__info global-settings-popup quantity-popover__info"
-                            tabindex="-1"
-                            hidden
-                          >
-                            {%- if has_qty_rules == false -%}
-                              <span class="volume-pricing-label caption">
-                                {{- 'products.product.volume_pricing.title' | t -}}
-                              </span>
-                            {%- endif -%}
-                            <div class="quantity__rules caption">
-                              {%- if item.variant.quantity_rule.increment > 1 -%}
-                                <span class="divider">
-                                  {{-
-                                    'products.product.quantity.multiples_of'
-                                    | t: quantity: item.variant.quantity_rule.increment
-                                  -}}
-                                </span>
-                              {%- endif -%}
-                              {%- if item.variant.quantity_rule.min > 1 -%}
-                                <span class="divider">
-                                  {{-
-                                    'products.product.quantity.min_of'
-                                    | t: quantity: item.variant.quantity_rule.min
-                                  -}}
-                                </span>
-                              {%- endif -%}
-                              {%- if item.variant.quantity_rule.max != null -%}
-                                <span class="divider">
-                                  {{-
-                                    'products.product.quantity.max_of'
-                                    | t: quantity: item.variant.quantity_rule.max
-                                  -}}
-                                </span>
-                              {%- endif -%}
-                            </div>
-                            <button
-                              class="button-close button button--tertiary large-up-hide"
-                              type="button"
-                              aria-label="{{ 'accessibility.close' | t }}"
-                            >
-                              <span class="svg-wrapper">
-                                {{- 'icon-close.svg' | inline_asset_content -}}
-                              </span>
-                            </button>
-                            {%- if item.variant.quantity_price_breaks.size > 0 -%}
-                              <volume-pricing class="parent-display">
-                                <ul class="list-unstyled">
-                                  <li>
-                                    <span>{{ item.variant.quantity_rule.min }}+</span>
-                                    {%- assign price = item.variant.price | money_with_currency -%}
-                                    <span> {{ 'sections.quick_order_list.each' | t: money: price }}</span>
-                                  </li>
-                                  {%- for price_break in item.variant.quantity_price_breaks -%}
-                                    <li>
-                                      <span>
-                                        {{- price_break.minimum_quantity -}}
-                                        <span aria-hidden="true">+</span></span
-                                      >
-                                      {%- assign price = price_break.price | money_with_currency -%}
-                                      <span> {{ 'sections.quick_order_list.each' | t: money: price }}</span>
-                                    </li>
-                                  {%- endfor -%}
-                                </ul>
-                              </volume-pricing>
-                            {%- endif -%}
-                          </div>
-                        {%- endif -%}
-                        <div class="cart-item__error" id="Line-item-error-{{ item.index | plus: 1 }}" role="alert">
-                          <small class="cart-item__error-text"></small>
-                          <span class="svg-wrapper">
-                            {{- 'icon-error.svg' | inline_asset_content -}}
-                          </span>
+                          {%- endfor -%}
                         </div>
-                      </quantity-popover>
-                    </td>
+                      {%- endif -%}
+                    </div>
+                  </div>
 
-                    <td class="cart-item__totals right small-hide">
-                      {%- render 'loading-spinner' -%}
-                      <div class="cart-item__price-wrapper">
-                        {%- if item.original_line_price != item.final_line_price -%}
-                          <dl class="cart-item__discounted-prices">
-                            <dt class="visually-hidden">
-                              {{ 'products.product.price.regular_price' | t }}
-                            </dt>
-                            <dd>
-                              <s class="cart-item__old-price price price--end">
-                                {{ item.original_line_price | money }}
-                              </s>
-                            </dd>
-                            <dt class="visually-hidden">
-                              {{ 'products.product.price.sale_price' | t }}
-                            </dt>
-                            <dd class="price price--end">
-                              {{ item.final_line_price | money }}
-                            </dd>
-                          </dl>
-                        {%- else -%}
-                          <span class="price price--end">
-                            {{ item.original_line_price | money }}
-                          </span>
+                  <div class="oneofone-cart__qty-cell" role="cell">
+                    {%- if item.properties['_1of1_gift'] != blank -%}
+                    {%- comment -%} Brinde: escolher tamanho/cor (a troca é tratada pelo script do cart drawer) {%- endcomment -%}
+                    <select
+                      id="GiftSize-{{ line }}"
+                      class="oneofone-cart__gift-select"
+                      aria-label="Tamanho"
+                      data-gift-size-picker
+                      data-current-variant="{{ item.variant.id }}"
+                    >
+                      {%- for v in item.product.variants -%}
+                        {%- if item.properties['_1of1_gift'] == 'airflow' or item.properties['_1of1_gift'] == 'mini' -%}
+                          {%- if v.available or v.id == item.variant.id -%}
+                            <option value="{{ v.id }}"{% if v.id == item.variant.id %} selected{% endif %}>{{ v.title }}</option>
+                          {%- endif -%}
+                        {%- elsif v.option1 == item.variant.option1 and v.available or v.id == item.variant.id -%}
+                          <option value="{{ v.id }}"{% if v.id == item.variant.id %} selected{% endif %}>{{ v.option1 }} {{ v.option2 }}</option>
                         {%- endif -%}
+                      {%- endfor -%}
+                    </select>
+                    {%- else -%}
+                    <label class="visually-hidden" for="Quantity-{{ line }}">{{ 'products.product.quantity.label' | t }}</label>
+                    <quantity-input class="quantity oneofone-cart__qty">
+                      <button class="quantity__button" name="minus" type="button">
+                        <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}</span>
+                        <span class="svg-wrapper">{{- 'icon-minus.svg' | inline_asset_content -}}</span>
+                      </button>
+                      <input
+                        class="quantity__input"
+                        data-quantity-variant-id="{{ item.variant.id }}"
+                        type="number"
+                        name="updates[]"
+                        value="{{ item.quantity }}"
+                        {% # theme-check-disable %}
+                        data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                        min="0"
+                        data-min="{{ item.variant.quantity_rule.min }}"
+                        {% if item.variant.quantity_rule.max != null %}
+                          max="{{ item.variant.quantity_rule.max }}"
+                        {% endif %}
+                        step="{{ item.variant.quantity_rule.increment }}"
+                        {% # theme-check-enable %}
+                        aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                        id="Quantity-{{ line }}"
+                        data-index="{{ line }}"
+                      >
+                      <button class="quantity__button" name="plus" type="button">
+                        <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}</span>
+                        <span class="svg-wrapper">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+                      </button>
+                    </quantity-input>
+                    {%- endif -%}
 
-                        {%- if item.variant.available and item.unit_price_measurement -%}
-                          <div class="unit-price caption">
-                            <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-                            {{ item.unit_price | money }}
-                            <span aria-hidden="true">/</span>
-                            <span class="visually-hidden"
-                              >&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span
-                            >
-                            {%- if item.unit_price_measurement.reference_value != 1 -%}
-                              {{- item.unit_price_measurement.reference_value -}}
-                            {%- endif -%}
-                            {{ item.unit_price_measurement.reference_unit }}
-                          </div>
-                        {%- endif -%}
-                      </div>
-                    </td>
-                  </tr>
-                {%- endfor -%}
-              </tbody>
-            </table>
+                    {%- comment -%} Prendas grátis não se podem tirar: sem botão de remover {%- endcomment -%}
+                    {%- unless item.properties['_1of1_gift'] != blank -%}
+                    <cart-remove-button id="Remove-{{ line }}" data-index="{{ line }}">
+                      <a
+                        href="{{ item.url_to_remove }}"
+                        class="oneofone-cart__remove"
+                        aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+                      >
+                        {{- 'icon-remove.svg' | inline_asset_content -}}
+                      </a>
+                    </cart-remove-button>
+                    {%- endunless -%}
+                  </div>
+
+                  <div class="oneofone-cart__total" role="cell">
+                    {%- render 'loading-spinner' -%}
+                    <div>
+                      {%- if gift_free -%}
+                        <s>{{ item.original_line_price | money }}</s>
+                        {{ 0 | money }}
+                      {%- else -%}
+                      {%- if item.original_line_price > item.final_line_price -%}
+                        <s>{{ item.original_line_price | money }}</s>
+                      {%- endif -%}
+                      {{ item.final_line_price | money }}
+                      {%- endif -%}
+                    </div>
+                  </div>
+
+                  <div class="cart-item__error" id="Line-item-error-{{ line }}" role="alert">
+                    <small class="cart-item__error-text"></small>
+                    <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <div class="oneofone-cart__summary">
+              {%- comment -%} Os descontos das prendas já aparecem nas linhas (0 € / GRÁTIS): tirar do subtotal e não repetir {%- endcomment -%}
+              {%- assign summary_subtotal = cart.items_subtotal_price -%}
+              {%- for discount in cart.cart_level_discount_applications -%}
+                {%- if discount.title contains 'Grátis (+' -%}
+                  {%- assign summary_subtotal = summary_subtotal | minus: discount.total_allocated_amount -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <p class="oneofone-cart__line">
+                <span>Subtotal</span>
+                <span>{{ summary_subtotal | money }}</span>
+              </p>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                {%- if discount.title contains 'Grátis (+' -%}{%- continue -%}{%- endif -%}
+                <p class="oneofone-cart__line oneofone-cart__line--discount">
+                  <span>{{ discount.title | escape }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </p>
+              {%- endfor -%}
+              <p class="oneofone-cart__line oneofone-cart__line--ship">
+                <span>Envio</span>
+                {%- if cart.total_price >= free_shipping_threshold_cents -%}
+                  <strong>Grátis</strong>
+                {%- else -%}
+                  <span>Calculado no checkout</span>
+                {%- endif -%}
+              </p>
+
+              <div class="oneofone-cart__grand">
+                <span>Total</span>
+                <span>{{ cart.total_price | money_with_currency }}</span>
+              </div>
+              <a href="{{ routes.root_url }}checkout" class="oneofone-cart__checkout">{{ 'cart.secure_checkout' | t }}</a>
+            </div>
           {%- endif -%}
+        </div>
+
+        <div class="oneofone-cart__extras">
+          {%- comment -%} Parte de baixo do retângulo do resumo (fora do .js-contents para os botões não serem redesenhados) {%- endcomment -%}
+          <div class="oneofone-cart__express">
+            {%- if additional_checkout_buttons -%}
+              <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
+                {{ content_for_additional_checkout_buttons }}
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if shop.enabled_payment_types.size > 0 -%}
+            <p class="oneofone-cart__pay-title">Aceitamos</p>
+            <ul class="oneofone-cart__pay" role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li>{{ type | payment_type_svg_tag }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <div id="cart-errors"></div>
         </div>
       </div>
 
       <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
-      <p
-        class="visually-hidden"
-        id="shopping-cart-line-item-status"
-        aria-live="polite"
-        aria-hidden="true"
-        role="status"
-      >
+      <p class="visually-hidden" id="shopping-cart-line-item-status" aria-live="polite" aria-hidden="true" role="status">
         {{ 'accessibility.loading' | t }}
       </p>
     </form>
@@ -488,6 +733,12 @@
 {
   "name": "t:sections.main-cart-items.name",
   "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "O teu carrinho"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",

@@ -1,0 +1,96 @@
+{% comment %}
+  Caixas de tamanho (manga e caneleira) das Caneleiras Embutidas.
+  Mantém os radios do Dawn (mesmos id/name/value), por isso a troca de variante continua igual.
+  Uso: {% render '1of1-sleeve-size-tiles', section: section, option: option, product_form_id: product_form_id %}
+{% endcomment %}
+{%- liquid
+  assign is_pt = false
+  if request.locale.iso_code contains 'pt'
+    assign is_pt = true
+  endif
+  assign pad_dims = '10 × 6 cm|12 × 7 cm|14 × 7 cm' | split: '|'
+  assign pad_roles = 'Extremos|Médios|Defesas' | split: '|'
+-%}
+<fieldset class="js product-form__input product-form__input--pill oneofone-vtile">
+  <legend class="form__label oneofone-vtile__legend">
+    <span class="oneofone-vtile__label">
+      {% if is_pt %}{% if option.position == 1 %}Manga{% else %}Caneleira{% endif %}{% else %}{{ option.name }}{% endif %}:
+      <strong>
+        {{- option.selected_value -}}
+      </strong>
+    </span>
+    <button type="button" class="oneofone-vtile__guide" data-oneofone-sg-open="{% if option.position == 1 %}manga{% else %}caneleira{% endif %}">
+      <span>{% if option.position == 1 %}Guia da Manga{% else %}Guia da Caneleira{% endif %}</span>
+      <svg width="19" height="12" viewBox="0 0 19 12" fill="none" aria-hidden="true"><rect width="19" height="12" rx="2" fill="#fff304"/><path d="M6.5 9l6-6M12.5 3H8M12.5 3v4.5" stroke="#111" stroke-width="1.4"/></svg>
+    </button>
+  </legend>
+  <div class="oneofone-vtile__grid oneofone-vtile__grid--{{ option.values.size }}">
+    {%- for value in option.values -%}
+      {%- liquid
+        assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0
+        assign parts = value.name | split: '('
+        assign title = parts[0] | strip
+        assign sub = ''
+        assign role = ''
+        if option.position == 1 and parts.size > 1
+          assign sub = parts[1] | remove: ')' | strip
+          if is_pt
+            assign sub = sub | append: ' anos'
+          endif
+        elsif option.position == 2 and option.values.size == 3
+          assign sub = pad_dims[forloop.index0]
+          if is_pt
+            assign role = pad_roles[forloop.index0]
+          endif
+        endif
+      -%}
+      <input
+        type="radio"
+        id="{{ input_id }}"
+        name="{{ option.name | append: '-' | append: option.position | escape }}"
+        value="{{ value | escape }}"
+        form="{{ product_form_id }}"
+        {% if value.selected %}checked{% endif %}
+        {% unless value.available %}class="disabled"{% endunless %}
+        data-product-url="{{ value.product_url }}"
+        data-option-value-id="{{ value.id }}"
+      >
+      <label for="{{ input_id }}">
+        <span class="oneofone-vtile__name">{{ title }}</span>
+        {%- if sub != '' %}<span class="oneofone-vtile__sub">{{ sub }}</span>{% endif -%}
+        {%- if role != '' %}<span class="oneofone-vtile__role">{{ role }}</span>{% endif -%}
+        {%- unless value.available %}<span class="visually-hidden label-unavailable">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>{% endunless -%}
+      </label>
+    {%- endfor -%}
+  </div>
+</fieldset>
+<style>
+  .oneofone-vtile.product-form__input { max-width: none; width: 100%; margin: 0 0 18px; }
+  .oneofone-vtile .oneofone-vtile__legend { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-bottom: 10px; font-family: 'Montserratregular', sans-serif; font-size: 14px; letter-spacing: 0; color: #000; }
+  .oneofone-vtile .oneofone-vtile__label { white-space: nowrap; }
+  .oneofone-vtile .oneofone-vtile__label strong { font-family: 'MontserratBold', sans-serif; font-weight: normal; margin-left: 4px; }
+  .oneofone-vtile .oneofone-vtile__guide { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; cursor: pointer; color: #000; font-family: 'MontserratSemiBold', sans-serif; font-size: 12px; white-space: nowrap; }
+  .oneofone-vtile .oneofone-vtile__grid { display: grid; gap: 8px; width: 100%; padding-bottom: 4px; }
+  .oneofone-vtile .oneofone-vtile__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oneofone-vtile .oneofone-vtile__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"] + label {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    width: 100%; min-height: 58px; margin: 0 !important; padding: 11px 4px 10px !important;
+    border: 1.5px solid #bdbdbd !important; border-radius: 12px !important; background: #fff !important; color: #000 !important;
+    text-align: center; text-decoration: none; cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"] + label:hover { border-color: #000 !important; }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"]:checked + label { border-color: #111 !important; box-shadow: 0 0 0 1.5px #111 !important; }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"]:checked + label::after {
+    content: "✓"; position: absolute; right: -6px; bottom: -6px; width: 18px; height: 18px; border-radius: 50%;
+    background: #000; color: #fff304; font: 700 11px/18px Arial, sans-serif; text-align: center;
+  }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"]:focus-visible + label { outline: 3px solid #fff304; outline-offset: 2px; }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"].disabled + label { opacity: .45; border-style: dashed !important; }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"].disabled + label .oneofone-vtile__name { text-decoration: line-through; }
+  .oneofone-vtile__name { font-family: 'MontserratExtraBold', sans-serif; font-size: 14px; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+  .oneofone-vtile__sub { font-family: 'Montserratregular', sans-serif; font-size: 12px; line-height: 1.2; color: #555; }
+  .oneofone-vtile__role { font-family: 'MontserratSemiBold', sans-serif; font-size: 12px; line-height: 1.2; }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"]:checked + label .oneofone-vtile__sub { font-family: 'MontserratBold', sans-serif; color: #000; }
+  .oneofone-vtile .oneofone-vtile__grid input[type="radio"]:checked + label .oneofone-vtile__role { font-family: 'MontserratBold', sans-serif; }
+</style>

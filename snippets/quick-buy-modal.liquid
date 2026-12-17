@@ -1,7 +1,7 @@
 <div id="quick-buy-modal" class="quick-buy-overlay" style="display:none">
   <div class="quick-buy-backdrop" onclick="closeQuickBuy()"></div>
   <div class="quick-buy-content">
-    <button class="quick-buy-close" onclick="closeQuickBuy()">×</button>
+    <button class="quick-buy-close" onclick="closeQuickBuy()" aria-label="Fechar">×</button>
 
     {% if product %}
       <div class="quick-buy-image-single">
@@ -9,12 +9,12 @@
       </div>
       <h2>{{ product.title }}</h2>
 
-      <!-- ✅ Sem method/action para não redirecionar -->
+      <!-- Sem method/action: o envio é feito por JavaScript (fetch), sem redirecionar -->
       <form id="quick-buy-form">
         <input type="hidden" name="form_type" value="product">
         <input type="hidden" name="utf8" value="✓">
-        <input type="hidden" name="id" id="variant-id-input" value="{{ product.variants.first.id }}">
-        
+        <input type="hidden" name="id" id="variant-id-input" value="{{ product.selected_or_first_available_variant.id }}">
+
         {% assign option_count = product.options.size | minus: 1 %}
         {% for option_index in (0..option_count) %}
           <div class="variant-options-wrapper" data-option-index="{{ option_index }}">
@@ -24,8 +24,8 @@
               {% for variant in product.variants %}
                 {% assign value = variant.options[option_index] %}
                 {% unless values contains value %}
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     class="variant-button"
                     data-option-index="{{ option_index }}"
                     data-option-value="{{ value }}"
@@ -53,73 +53,170 @@
 </div>
 
 <script>
-document.getElementById('quick-buy-form').addEventListener('submit', async function(e) {
-  e.preventDefault(); // ✅ Bloqueia o redirect
+(function () {
+  if (window.__oofQuickBuyReady) return;
+  window.__oofQuickBuyReady = true;
 
-  const variantId = document.getElementById('variant-id-input').value;
-  const btn = document.getElementById('add-to-cart-button');
+  function getModal() { return document.getElementById('quick-buy-modal'); }
 
-  btn.disabled = true;
-  btn.textContent = 'A ADICIONAR...';
+  // Chamada depois de o conteúdo do produto ser carregado para dentro do modal.
+  // Só deixa escolher variantes com stock; se a combinação escolhida estiver esgotada, muda para uma disponível.
+  window.initQuickBuyModal = function () {
+    var modal = getModal();
+    if (!modal) return;
+    var image = modal.querySelector('#variant-main-image');
+    var input = modal.querySelector('#variant-id-input');
+    var btn = modal.querySelector('#add-to-cart-button');
+    var dataEl = modal.querySelector('script[data-variant-json]');
+    if (!input || !btn || !dataEl) return;
 
-  try {
-    const response = await fetch('/cart/add.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: variantId, quantity: 1 })
+    var variants = JSON.parse(dataEl.textContent);
+    var buttons = Array.prototype.slice.call(modal.querySelectorAll('.variant-button'));
+    var selected = {};
+
+    function findVariant(sel) {
+      return variants.find(function (v) {
+        return v.options.every(function (o, i) { return sel[i] === o; });
+      });
+    }
+
+    function setSelection(v) {
+      selected = {};
+      v.options.forEach(function (o, i) { selected[i] = o; });
+    }
+
+    function update() {
+      var v = findVariant(selected);
+      input.value = v ? v.id : '';
+      if (v && v.featured_image && image) image.src = v.featured_image.src;
+
+      buttons.forEach(function (b) {
+        var i = parseInt(b.dataset.optionIndex, 10);
+        var val = b.dataset.optionValue;
+        // esgotado tendo em conta as opções já escolhidas acima (ex.: Criança + Médio)
+        var soldOut = !variants.some(function (x) {
+          if (!x.available || x.options[i] !== val) return false;
+          for (var j = 0; j < i; j++) { if (x.options[j] !== selected[j]) return false; }
+          return true;
+        });
+        b.classList.toggle('is-soldout', soldOut);
+        b.disabled = soldOut;
+        b.classList.toggle('active', selected[i] === val);
+      });
+
+      if (v && v.available) {
+        btn.disabled = false;
+        btn.textContent = 'ADICIONAR AO CARRINHO +';
+      } else {
+        btn.disabled = true;
+        btn.textContent = 'ESGOTADO';
+      }
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.disabled) return;
+        var i = parseInt(b.dataset.optionIndex, 10);
+        var val = b.dataset.optionValue;
+        var next = {};
+        Object.keys(selected).forEach(function (k) { next[k] = selected[k]; });
+        next[i] = val;
+        var cand = findVariant(next);
+        if (cand && cand.available) {
+          selected = next;
+        } else {
+          // combinação esgotada: escolhe a primeira variante disponível com este valor
+          var alt = variants.find(function (x) { return x.available && x.options[i] === val; });
+          if (!alt) return;
+          setSelection(alt);
+        }
+        update();
+      });
     });
 
-    if (!response.ok) throw new Error('Erro ao adicionar');
+    // seleção inicial: primeira variante com stock (ou a primeira, se estiver tudo esgotado)
+    var first = variants.find(function (x) { return x.available; }) || variants[0];
+    if (first) setSelection(first);
+    update();
+  };
 
-    // ✅ Fecha o quick buy
-    closeQuickBuy();
+  async function refreshCartAndOpen() {
+    try {
+      var response = await fetch('/?sections=cart-drawer,cart-icon-bubble');
+      var sections = await response.json();
+      var parser = new DOMParser();
 
-    // ✅ Tenta abrir o cart drawer — cobre os temas mais comuns
-    openCartDrawer();
-
-  } catch (err) {
-    console.error(err);
-    btn.textContent = 'ERRO — TENTA DE NOVO';
-  } finally {
-    btn.disabled = false;
+      if (sections['cart-icon-bubble']) {
+        var bubble = parser.parseFromString(sections['cart-icon-bubble'], 'text/html').querySelector('#cart-icon-bubble');
+        var curBubble = document.querySelector('#cart-icon-bubble');
+        if (bubble && curBubble) curBubble.innerHTML = bubble.innerHTML;
+      }
+      if (sections['cart-drawer']) {
+        var drawerEl = parser.parseFromString(sections['cart-drawer'], 'text/html').querySelector('#CartDrawer');
+        var curDrawer = document.querySelector('#CartDrawer');
+        if (drawerEl && curDrawer) curDrawer.innerHTML = drawerEl.innerHTML;
+      }
+      var drawer = document.querySelector('cart-drawer');
+      if (drawer && typeof drawer.open === 'function') {
+        drawer.open();
+      } else {
+        window.location.href = '/cart';
+      }
+    } catch (e) {
+      window.location.href = '/cart';
+    }
   }
-});
 
-function openCartDrawer() {
-  // Dawn / temas oficiais Shopify
-  const cartDrawer = document.querySelector('cart-drawer');
-  if (cartDrawer && typeof cartDrawer.open === 'function') {
-    cartDrawer.open();
-    return;
-  }
+  // O formulário é criado depois de a página carregar, por isso o envio é ouvido no documento todo
+  document.addEventListener('submit', async function (e) {
+    var form = e.target && e.target.closest ? e.target.closest('#quick-buy-form') : null;
+    if (!form) return;
+    e.preventDefault();
 
-  // Evento customizado (muitos temas ouvem isto)
-  document.dispatchEvent(new CustomEvent('cart:open'));
-  document.dispatchEvent(new CustomEvent('cart-drawer:open'));
+    var input = form.querySelector('#variant-id-input');
+    var btn = form.querySelector('#add-to-cart-button');
+    var id = input ? parseInt(input.value, 10) : 0;
+    if (!id || (btn && btn.disabled)) return;
 
-  // Broadcast channel (temas modernos)
-  if (typeof window.Shopify !== 'undefined') {
-    document.dispatchEvent(new CustomEvent('shopify:cart:updated'));
-  }
+    btn.disabled = true;
+    btn.textContent = 'A ADICIONAR...';
 
-  // Fallback: clica no ícone do carrinho se existir
-  const cartToggle =
-    document.querySelector('[data-cart-toggle]') ||
-    document.querySelector('[data-drawer-toggle="cart"]') ||
-    document.querySelector('a[href="/cart"].cart-icon') ||
-    document.querySelector('.cart-drawer-toggle');
+    try {
+      var res = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, quantity: 1 })
+      });
 
-  if (cartToggle) cartToggle.click();
-}
+      if (res.ok) {
+        var modal = getModal();
+        if (modal) modal.style.display = 'none';
+        await refreshCartAndOpen();
+        btn.disabled = false;
+        btn.textContent = 'ADICIONAR AO CARRINHO +';
+      } else {
+        var err = {};
+        try { err = await res.json(); } catch (x) {}
+        var outOfStock = /esgotado|out of stock|sold out|all .* in your cart/i.test(err.description || '');
+        btn.disabled = outOfStock;
+        btn.textContent = outOfStock ? 'ESGOTADO' : 'ERRO — TENTA NOVAMENTE';
+      }
+    } catch (x) {
+      btn.disabled = false;
+      btn.textContent = 'ERRO — TENTA NOVAMENTE';
+    }
+  });
+})();
 </script>
 
 <style>
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
   .quick-buy-overlay {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
     z-index: 9999;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.6);
     display: flex; justify-content: center; align-items: center;
   }
   .quick-buy-backdrop {
@@ -128,86 +225,112 @@ function openCartDrawer() {
     top: 0; left: 0;
   }
   .quick-buy-content {
-    background: white;
-    max-width: 500px;
+    background: #fff;
+    max-width: 440px;
     width: 90%;
-    padding: 20px;
-    border-radius: 10px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 20px;
     position: relative;
     z-index: 1;
     box-sizing: border-box;
   }
+  .quick-buy-content h2 {
+    margin: 0 0 16px;
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    font-size: 18px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #000;
+  }
   .quick-buy-image-single img {
     max-width: 100%;
-    border-radius: 8px;
-    margin-bottom: 15px;
+    max-height: 38vh;
+    object-fit: contain;
+    margin: 0 auto 14px;
+    border-radius: 12px;
     display: block;
   }
   .quick-buy-close {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    background: none;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f2f2f2;
     border: none;
-    font-size: 18px;
+    font-size: 20px;
     cursor: pointer;
     line-height: 1;
     z-index: 10;
+    color: #000;
   }
   .variant-options-wrapper label {
-    font-weight: bold;
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    font-family: 'MontserratBold', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #000;
   }
   .variant-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .variant-button {
-    background: none;
-    border: 1.5px solid #ccc;
-    border-radius: 10px;
-    padding: 8px 12px;
+    background: #fff;
+    border: 1.5px solid #d6d6d6;
+    border-radius: 999px;
+    padding: 9px 16px;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-size: 14px;
-    color: black;
+    font-size: 13px;
+    color: #000;
     white-space: nowrap;
-    font-family: PoppinsMedium, sans-serif;
+    font-family: 'MontserratSemiBold', sans-serif;
   }
   .variant-button.active {
     border-color: #000;
-    background: #fff;
-    font-family: PoppinsBold, sans-serif;
-  }
-  .add-to-cart-btn {
-    background: #fff304;
-    color: #000;
-    border: none;
-    padding: 12px 20px;
-    font-size: 15px;
-    border-radius: 99px;
-    cursor: pointer;
-    width: 100%;
-    transition: background 0.3s ease;
-        border-width: 1px;
-    border-style: solid;
-    border-color: #000;
-    box-shadow: 2px 2px 0 black;
-    font-family: 'PoppinsExtraBold', sans-serif !important;
-    display: inline-block;
-    letter-spacing: 0.5px;
-    border: 1.5px solid black;
-  }
-  .add-to-cart-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .add-to-cart-btn:hover:enabled {
     background: #000;
     color: #fff;
   }
+  .variant-button.is-soldout,
+  .variant-button:disabled {
+    opacity: 0.4;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    background: #fff;
+    color: #777;
+    border-style: dashed;
+  }
+  /* Botão de adicionar ao carrinho: igual ao da marca */
+  .add-to-cart-btn {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    background-color: #fff304;
+    color: #000;
+    border: 1px solid #ffe304;
+    border-radius: 9999px;
+    padding: 14px 30px;
+    font-family: 'MontserratExtraBold', sans-serif !important;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 6px 2px #0000001a, 0 2px 4px -1px #0000000f;
+    transition: all .3s ease;
+  line-height: 1.4857 !important;
+}
+  .add-to-cart-btn:hover:enabled {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px #000;
+  }
+  .add-to-cart-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
 </style>
-
