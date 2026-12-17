@@ -8,6 +8,8 @@ Shopify storefront theme for **1OF1 Fútbol** (1of1futbol.com). Forked from **Da
 
 ## Working conventions specific to this theme
 
+- **ONE folder only: this repo (`1OF1ShopifyCode`) is the single source of truth for the theme code, and it must always mirror the live theme.** NEVER create new theme folders or copies (no `1OF1-Natal`, `1OF1-BlackFriday`, `Backup-...`, `Copia ...` next to it) for tests, experiments or backups — that already caused the repo to drift from the live theme (synced again on 2026-12-17). Experiments go in git branches here, or in the session scratchpad when a throwaway pull is needed. Test via `shopify theme dev` from this folder. Before starting any task, confirm the repo matches live (pull into scratchpad + diff); if it doesn't, sync first and tell the user.
+
 - **NEVER push to the live theme without pulling first.** The user edits the live theme in the Shopify admin editor (banners, images, section settings), and those edits only exist on the live theme, not in this repo. Pushing stale local files silently overwrites them (this already happened to the homepage banner images in `templates/index.json`). Mandatory procedure before ANY `shopify theme push` to the live theme (id 209754259790):
   1. Pull the live theme into the scratchpad (`shopify theme pull --theme <live id> --path <scratchpad dir> --nodelete`) and diff every file you intend to push against the live copy (ignore CRLF and the auto-generated header comment).
   2. If the live copy has differences that are NOT part of the current task, copy the live version into the repo first, commit it as a sync, and only then apply your change on top. Never push a file whose live version contains edits you haven't merged.
