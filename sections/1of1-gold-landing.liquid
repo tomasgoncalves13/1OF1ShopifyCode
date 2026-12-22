@@ -1,0 +1,146 @@
+{%- liquid
+  assign uid = section.id | replace: '_', '-'
+  assign s = section.settings
+  assign pains = section.blocks | where: 'type', 'pain'
+  assign splits = section.blocks | where: 'type', 'split'
+  assign shots = section.blocks | where: 'type', 'shot'
+  assign sizes = section.blocks | where: 'type', 'size'
+-%}
+
+<div class="oneofone-gold oneofone-gold--{{ uid }}">
+  <div class="oneofone-gold__hero">
+    {%- if s.hero_image != blank -%}
+      <img src="{{ s.hero_image | asset_url }}" alt="{{ s.hero_title | escape }}" width="1200" height="1500" loading="lazy">
+    {%- endif -%}
+    <div class="oneofone-gold__hero-copy">
+      <span class="oneofone-gold__kicker">{{ s.hero_kicker }}</span>
+      <h2>{{ s.hero_title }}</h2>
+      <p>{{ s.hero_text }}</p>
+      <a class="oneofone-gold__cta" href="#MainContent">{{ s.cta_label }}</a>
+    </div>
+  </div>
+
+  <div class="oneofone-gold__wrap">
+    <h2>{{ s.pains_title }}</h2>
+    <div class="oneofone-gold__grid">
+      {%- for block in pains -%}
+        <div class="oneofone-gold__card" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- for block in splits -%}
+    <div class="oneofone-gold__split" {{ block.shopify_attributes }}>
+      <img src="{{ block.settings.image | asset_url }}" alt="{{ block.settings.title | escape }}" width="1200" height="1500" loading="lazy">
+      <div>
+        <span class="oneofone-gold__kicker">{{ block.settings.kicker }}</span>
+        <h2>{{ block.settings.title }}</h2>
+        {{ block.settings.text }}
+      </div>
+    </div>
+  {%- endfor -%}
+
+  <div class="oneofone-gold__wrap">
+    <h2>{{ s.gallery_title }}</h2>
+    <div class="oneofone-gold__rail">
+      {%- for block in shots -%}
+        <img src="{{ block.settings.image | asset_url }}" alt="Mini Caneleiras Gold 1OF1" width="1200" height="1500" loading="lazy" {{ block.shopify_attributes }}>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="oneofone-gold__wrap">
+    <h2>{{ s.sizes_title }}</h2>
+    <p>{{ s.sizes_text }}</p>
+    <div class="oneofone-gold__grid">
+      {%- for block in sizes -%}
+        <div class="oneofone-gold__card" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.name }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="oneofone-gold__wrap">
+    <h2>{{ s.end_title }}</h2>
+    <p>{{ s.end_text }}</p>
+    <a class="oneofone-gold__cta" href="#MainContent">{{ s.cta_label }}</a>
+  </div>
+</div>
+
+<style>
+  @font-face { font-family: 'MontserratExtraBold'; src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-ExtraBold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratBold';      src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Bold.ttf?v=1775402219') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'MontserratMedium';    src: url('https://cdn.shopify.com/s/files/1/0907/8472/7374/files/Montserrat-Medium.ttf?v=1775402219') format('truetype'); font-display: swap; }
+
+  .oneofone-gold--{{ uid }} { background: #0b0b0b; color: #fff; font-family: 'MontserratMedium'; font-size: 1.6rem; line-height: 1.6; }
+  .oneofone-gold--{{ uid }} img { display: block; width: 100%; height: auto; }
+  .oneofone-gold--{{ uid }} h2 { font-family: 'MontserratExtraBold' !important; color: #fff; text-transform: uppercase; font-size: clamp(2.6rem, 4.5vw, 4.4rem); line-height: 1.1; margin: 0 0 1.6rem; }
+  .oneofone-gold--{{ uid }} h3 { font-family: 'MontserratBold' !important; color: #e5c25a; font-size: 1.9rem; margin: 0 0 .8rem; }
+  .oneofone-gold--{{ uid }} p { margin: 0 0 1.4rem; color: #cfcfcf; }
+  .oneofone-gold--{{ uid }} ul { list-style: none; padding: 0; margin: 0; }
+  .oneofone-gold--{{ uid }} li { margin-bottom: .8rem; font-family: 'MontserratBold'; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__kicker { display: block; font-family: 'MontserratBold'; color: #e5c25a; letter-spacing: .18em; text-transform: uppercase; font-size: 1.2rem; margin-bottom: 1rem; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__cta { display: inline-block; background: linear-gradient(135deg, #f4da85, #c79a2b); color: #111; font-family: 'MontserratExtraBold'; text-transform: uppercase; text-decoration: none; padding: 1.6rem 3.6rem; border-radius: 4px; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__wrap { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; text-align: center; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__hero-copy,
+  .oneofone-gold--{{ uid }} .oneofone-gold__split > div { padding: 3rem 2rem 5rem; text-align: center; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__grid { display: grid; gap: 1.4rem; margin-top: 2.4rem; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__card { border: 1px solid rgba(229, 194, 90, .3); border-radius: 10px; padding: 2.4rem; background: #141414; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__card p { margin: 0; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__rail { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  .oneofone-gold--{{ uid }} .oneofone-gold__rail img { flex: 0 0 76%; min-width: 0; scroll-snap-align: center; border-radius: 10px; }
+
+  @media screen and (min-width: 750px) {
+    .oneofone-gold--{{ uid }} .oneofone-gold__hero,
+    .oneofone-gold--{{ uid }} .oneofone-gold__split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .oneofone-gold--{{ uid }} .oneofone-gold__hero-copy,
+    .oneofone-gold--{{ uid }} .oneofone-gold__split > div { padding: 4rem 6rem; text-align: left; }
+    .oneofone-gold--{{ uid }} .oneofone-gold__split:nth-of-type(odd) > img { order: 2; }
+    .oneofone-gold--{{ uid }} .oneofone-gold__grid { grid-template-columns: repeat(3, 1fr); }
+    .oneofone-gold--{{ uid }} .oneofone-gold__rail img { flex-basis: 31%; scroll-snap-align: start; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "1OF1 Gold Landing",
+  "settings": [
+    { "type": "text", "id": "hero_image", "label": "Imagem principal (ficheiro em assets)" },
+    { "type": "text", "id": "hero_kicker", "label": "Etiqueta" },
+    { "type": "text", "id": "hero_title", "label": "Título principal" },
+    { "type": "textarea", "id": "hero_text", "label": "Texto principal" },
+    { "type": "text", "id": "cta_label", "label": "Texto do botão", "default": "Quero as minhas" },
+    { "type": "text", "id": "pains_title", "label": "Título das dores" },
+    { "type": "text", "id": "gallery_title", "label": "Título da galeria" },
+    { "type": "text", "id": "sizes_title", "label": "Título dos tamanhos" },
+    { "type": "textarea", "id": "sizes_text", "label": "Texto dos tamanhos" },
+    { "type": "text", "id": "end_title", "label": "Título final" },
+    { "type": "textarea", "id": "end_text", "label": "Texto final" }
+  ],
+  "blocks": [
+    { "type": "pain", "name": "Dor", "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "textarea", "id": "text", "label": "Texto" }
+    ] },
+    { "type": "split", "name": "Imagem e benefício", "settings": [
+      { "type": "text", "id": "image", "label": "Imagem (ficheiro em assets)" },
+      { "type": "text", "id": "kicker", "label": "Etiqueta" },
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "richtext", "id": "text", "label": "Texto" }
+    ] },
+    { "type": "shot", "name": "Foto da galeria", "settings": [
+      { "type": "text", "id": "image", "label": "Imagem (ficheiro em assets)" }
+    ] },
+    { "type": "size", "name": "Tamanho", "settings": [
+      { "type": "text", "id": "name", "label": "Medida" },
+      { "type": "text", "id": "text", "label": "Texto" }
+    ] }
+  ],
+  "presets": [{ "name": "1OF1 Gold Landing" }]
+}
+{% endschema %}
