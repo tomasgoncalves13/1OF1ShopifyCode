@@ -160,6 +160,16 @@
     .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--prev { left: 0; }
     .oneofone-vinf--{{ uid }}.oneofone-vinf--loop .oneofone-vinf__nav--next { right: 0; }
   }
+
+  /* Cartões grandes + loop: mesmo tamanho dos cartões grandes, só que desliza em loop */
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--large.oneofone-vinf--loop .oneofone-vinf__carousel { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--large.oneofone-vinf--loop .oneofone-vinf__row { gap: 10px; padding: 0 16px; scroll-padding: 0 16px; justify-content: flex-start; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--large.oneofone-vinf--loop .oneofone-vinf__card { flex: 0 0 calc(50% - 5px); border-radius: 14px; }
+  .oneofone-vinf--{{ uid }}.oneofone-vinf--large.oneofone-vinf--loop .oneofone-vinf__nav { display: none; }
+  @media (min-width: 750px) {
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--large.oneofone-vinf--loop .oneofone-vinf__row { gap: 14px; }
+    .oneofone-vinf--{{ uid }}.oneofone-vinf--large.oneofone-vinf--loop .oneofone-vinf__card { flex-basis: 300px; }
+  }
 </style>
 
 <script>

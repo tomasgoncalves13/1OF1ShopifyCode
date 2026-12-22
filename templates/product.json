@@ -23,18 +23,33 @@
           "settings": {
             "asset": "natal-founder"
           }
+        },
+        "v_founder_lance": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-founder-lance"
+          }
+        },
+        "v_todos_a_mudar": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-todos-a-mudar"
+          }
         }
       },
       "block_order": [
         "v_founder",
-        "v_mafalda"
+        "v_mafalda",
+        "v_founder_lance",
+        "v_todos_a_mudar"
       ],
       "settings": {
         "heading": "",
         "show_stars": false,
         "large_cards": true,
         "padding_top": 0,
-        "padding_bottom": 28
+        "padding_bottom": 28,
+        "autoscroll": true
       }
     },
     "video_influencers": {
@@ -69,6 +84,12 @@
           "settings": {
             "asset": "natal-goncalo"
           }
+        },
+        "v_julia": {
+          "type": "video",
+          "settings": {
+            "asset": "natal-julia"
+          }
         }
       },
       "block_order": [
@@ -76,7 +97,8 @@
         "v_maria",
         "v_rodrigo",
         "v_goncalo",
-        "v_helena"
+        "v_helena",
+        "v_julia"
       ],
       "settings": {
         "autoscroll": true
