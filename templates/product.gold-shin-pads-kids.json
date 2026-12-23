@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "video_comunidade": {
@@ -122,18 +131,26 @@
           "settings": {
             "show_dynamic_checkout": true,
             "show_gift_card_recipient": true
-          }
+          },
+          "disabled": true
         },
         "description_CRe7TX": {
           "type": "description",
           "disabled": true,
           "settings": {}
+        },
+        "custom_liquid_upsell": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render '1of1-sleeve-upsell-picker', name: 'Mini Caneleiras Gold', slot_label: 'Tamanho' %}"
+          }
         }
       },
       "block_order": [
         "title",
         "price",
         "variant_picker",
+        "custom_liquid_upsell",
         "buy_buttons",
         "description_CRe7TX"
       ],
@@ -201,8 +218,14 @@
       }
     },
     "main_product_details": {
-      "type": "main-product-details",
-      "settings": {}
+      "type": "1of1-gold-details",
+      "settings": {
+        "tab_1": "Benefícios",
+        "tab_2": "Características",
+        "title": "Douradas de nível superior",
+        "benefits": "Conforto: Tão leves que ele se esquece delas, até ao momento em que lhe protegem a canela.\nEncaixe: O padrão antiderrapante na parte de trás ajuda a mantê-las no sítio dentro da meia.\nVisual: Dourado espelhado, linhas limpas e sem volume. Ele vai querer usá-las.\nPara o jogo: Feitas para carrinhos, entradas e bolas divididas.",
+        "features": "Acabamento dourado\nUltraleves\nPadrão antiderrapante\nSem fita nem velcros\nFormato mini\nLimpa com um pano"
+      }
     },
     "sleeve_reviews_carousel": {
       "type": "sleeve-reviews-carousel",
@@ -313,8 +336,14 @@
       "settings": {}
     },
     "1of1_sleeve_comparison": {
-      "type": "why-ballers-choose-1of1-sleeve-shin-pads",
-      "settings": {}
+      "type": "1of1-gold-compare",
+      "settings": {
+        "subtitle": "Como nós comparamos",
+        "title": "Porque pais e filhos escolhem as douradas",
+        "image": "shopify://shop_images/1of1-gold-recorte.png",
+        "left": "Formato mini e ultraleve\nProteção sem volume a mais\nPadrão antiderrapante\nSem fita e sem velcros\nDourado que dá nas vistas",
+        "right": "Estrutura grande e pesada\nVolume que incomoda a correr\nEscorregam e pedem ajustes\nPrecisam de fita para segurar\nVisual igual ao de toda a gente"
+      }
     },
     "reviews_trv": {
       "type": "1of1-reviews-trv",
@@ -497,138 +526,46 @@
       "type": "custom-footer-brand",
       "settings": {}
     },
-    "gold_landing": {
-      "type": "1of1-gold-landing",
+    "gold_highlights": {
+      "type": "1of1-sleeve-shinpads",
       "blocks": {
-        "pain_1": {
-          "type": "pain",
+        "f0": {
+          "type": "feature",
           "settings": {
-            "title": "\"Incomodam-me\"",
-            "text": "Caneleiras grandes pesam na perna e ele passa o treino a queixar-se."
+            "media_type": "image",
+            "image": "shopify://shop_images/1of1-gold-k-acabamento.jpg",
+            "alt": "Dourado espelhado",
+            "heading": "DOURADO ESPELHADO",
+            "text": "Um acabamento que apanha a luz dos holofotes. Ele vai querer mostrá-las à equipa toda."
           }
         },
-        "pain_2": {
-          "type": "pain",
+        "f1": {
+          "type": "feature",
           "settings": {
-            "title": "Sempre a puxá-las",
-            "text": "Velcros e tiras para apertar antes de cada jogo, e quem trata disso és tu."
+            "media_type": "image",
+            "image": "shopify://shop_images/1of1-gold-k-padrao.jpg",
+            "alt": "PADRÃO ANTI-DESLIZE",
+            "heading": "PADRÃO ANTI-DESLIZE",
+            "text": "A parte de trás tem um padrão que ajuda a evitar que escorreguem, para ele pensar só no jogo."
           }
         },
-        "pain_3": {
-          "type": "pain",
+        "f2": {
+          "type": "feature",
           "settings": {
-            "title": "Ele quer estilo",
-            "text": "Se não gosta delas, não as quer usar. Estas ele quer mostrar."
-          }
-        },
-        "split_1": {
-          "type": "split",
-          "settings": {
-            "image": "gold-k-dor.jpg",
-            "kicker": "O orgulho dele",
-            "title": "Douradas como um troféu",
-            "text": "<p>Acabamento dourado espelhado com o 1OF1 bem à vista.</p><ul><li>Dá nas vistas no balneário</li><li>Formato mini e discreto</li><li>Sem fita, sem velcros</li></ul>"
-          }
-        },
-        "split_2": {
-          "type": "split",
-          "settings": {
-            "image": "gold-k-calcar.jpg",
-            "kicker": "Fácil de calçar",
-            "title": "Ele faz sozinho",
-            "text": "<p>Põe a caneleira na canela e puxa a meia ou a manga por cima. Está pronto.</p>"
-          }
-        },
-        "split_3": {
-          "type": "split",
-          "settings": {
-            "image": "gold-k-detalhe.jpg",
-            "kicker": "Por dentro",
-            "title": "Interior preto texturado",
-            "text": "<p>O lado que encosta à perna é preto, com relevo ondulado e o 1OF1 marcado.</p>"
-          }
-        },
-        "shot_1": {
-          "type": "shot",
-          "settings": {
-            "image": "gold-k-g1.jpg"
-          }
-        },
-        "shot_2": {
-          "type": "shot",
-          "settings": {
-            "image": "gold-k-g2.jpg"
-          }
-        },
-        "shot_3": {
-          "type": "shot",
-          "settings": {
-            "image": "gold-k-g3.jpg"
-          }
-        },
-        "shot_4": {
-          "type": "shot",
-          "settings": {
-            "image": "gold-k-g4.jpg"
-          }
-        },
-        "shot_5": {
-          "type": "shot",
-          "settings": {
-            "image": "gold-k-g5.jpg"
-          }
-        },
-        "size_1": {
-          "type": "size",
-          "settings": {
-            "name": "8x5 CM",
-            "text": "O mais pequeno, para sentir o mínimo."
-          }
-        },
-        "size_2": {
-          "type": "size",
-          "settings": {
-            "name": "10x7 CM",
-            "text": "Um pouco mais de cobertura."
-          }
-        },
-        "size_3": {
-          "type": "size",
-          "settings": {
-            "name": "13x9 CM",
-            "text": "A maior cobertura desta edição."
+            "media_type": "image",
+            "image": "shopify://shop_images/1of1-gold-k-calcar.jpg",
+            "alt": "Prontas em segundos",
+            "heading": "PRONTAS EM SEGUNDOS",
+            "text": "Mete-as dentro da meia e vai jogar. Sem fita, sem velcros."
           }
         }
       },
       "block_order": [
-        "pain_1",
-        "pain_2",
-        "pain_3",
-        "split_1",
-        "split_2",
-        "split_3",
-        "shot_1",
-        "shot_2",
-        "shot_3",
-        "shot_4",
-        "shot_5",
-        "size_1",
-        "size_2",
-        "size_3"
+        "f0",
+        "f1",
+        "f2"
       ],
-      "settings": {
-        "hero_image": "gold-k-hero.jpg",
-        "hero_kicker": "Edição Limitada · Criança",
-        "hero_title": "O dourado que ele quer calçar",
-        "hero_text": "Mini caneleiras douradas, leves e sem velcros. Ele calça, sente-se jogador a sério e vai jogar.",
-        "cta_label": "Quero as dele",
-        "pains_title": "O teu filho reclama das caneleiras?",
-        "gallery_title": "Vê-as em campo",
-        "sizes_title": "Escolhe o tamanho",
-        "sizes_text": "Mede a canela do teu filho e compara com as medidas. Na dúvida entre dois, pensa na cobertura que queres.",
-        "end_title": "Há caneleiras. E há estas.",
-        "end_text": "Meias grip grátis na tua encomenda. Tens 30 dias para experimentar."
-      }
+      "settings": {}
     }
   },
   "order": [
@@ -637,7 +574,7 @@
     "trust_pills_1of1",
     "video_influencers",
     "main_product_details",
-    "gold_landing",
+    "gold_highlights",
     "sleeve_reviews_carousel",
     "video_unboxing_1of1",
     "flag-carousel",
