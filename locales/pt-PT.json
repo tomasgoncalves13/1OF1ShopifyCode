@@ -652,11 +652,11 @@
     "stylish_aesthetic": "Estética elegante"
   },
   "gift": {
-    "banner_highlight": "PROMOÇÃO DE NATAL",
+    "banner_highlight": "PROMOÇÃO DE ANO NOVO",
     "banner_title": "LEVA 3, PAGA 2",
     "banner_free": "Mistura à vontade, o produto mais barato é grátis.",
     "banner_old_price": "{{ price }}",
-    "banner_image_alt": "Natal"
+    "banner_image_alt": "Ano Novo"
   },
   "shipping": {
     "guarantee_alt": "Garantia",
@@ -949,7 +949,7 @@
     "bundles": "Packs"
   },
   "promo_bar": {
-    "offer": "NATAL · LEVA 3, PAGA 2",
+    "offer": "ANO NOVO · LEVA 3, PAGA 2",
     "shop_now": "COMPRAR"
   },
   "purpose_section": {

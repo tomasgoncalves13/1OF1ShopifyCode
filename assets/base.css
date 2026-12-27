@@ -4356,7 +4356,3 @@ inbox-online-store-chat.needsclick {
 }
 
 
-/* NATAL: selos sobre a imagem do produto */
-.dzpb--bf .dzpb__inner { background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%); border: 1px solid rgba(255, 255, 255, .4); box-shadow: 0 3px 12px rgba(122, 10, 20, .35); }
-.dzpb--bf .dzpb__text { color: #fff; }
-.dzpb--bf .dzpb__inner::before { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); }

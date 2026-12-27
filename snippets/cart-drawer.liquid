@@ -1805,25 +1805,6 @@ cart-drawer.active .drawer__inner {
 }
 
 
-  /* NATAL: vermelho premium */
-.cart-drawer .badge-carrinho:not(.badge-carrinho--desconto):not(.badge-carrinho--meia) {
-    background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%);
-    border: 1px solid rgba(255, 255, 255, .4) !important;
-    box-shadow: 0 3px 12px rgba(122, 10, 20, .35);
-    color: #fff !important;
-}
-.cart-drawer .badge-carrinho:not(.badge-carrinho--desconto):not(.badge-carrinho--meia)::before { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); }
-.cart-drawer .badge-carrinho:not(.badge-carrinho--meia) .badge-carrinho__shine { color: #fff; text-shadow: none; }
-.cart-drawer .badge-carrinho:not(.badge-carrinho--meia) .badge-carrinho__shine::after { display: none; }
-.oneofone-rw__fill { background: linear-gradient(90deg, #6a0912 0%, #c1121f 60%, #d62832 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 6px rgba(193, 18, 31, .45); }
-.oneofone-rw__step.is-done .oneofone-rw__node { background: #fff; border-color: #b3121f; }
-.oneofone-rw__step.is-next .oneofone-rw__node { border-color: #b3121f; animation-name: oneofone-rw-ring-natal, oneofone-rw-bump; }
-@keyframes oneofone-rw-ring-natal {
-  0%   { box-shadow: 0 0 0 0 rgba(193, 18, 31, .8), 0 0 10px 2px rgba(193, 18, 31, .45); }
-  70%  { box-shadow: 0 0 0 11px rgba(193, 18, 31, 0), 0 0 10px 2px rgba(193, 18, 31, .45); }
-  100% { box-shadow: 0 0 0 0 rgba(193, 18, 31, 0), 0 0 10px 2px rgba(193, 18, 31, .45); }
-}
-
 /* Brilho a passar na barra de progresso, ao ritmo dos botões */
 .oneofone-rw__fill { overflow: hidden; }
 .oneofone-rw__fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%); transform: translateX(-100%); animation: oneofone-rw-shine 3.9s ease-in-out infinite; }

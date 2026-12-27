@@ -1,41 +1,16 @@
 {%- comment -%}
   Bloco por baixo dos ícones de pagamento (produto e produto em destaque da página inicial):
-  cupão NATAL (copiar) -> banner LEVA 3, PAGA 2 -> barra de Natal (devoluções / entrega).
+  cupão 2027 (copiar) -> banner LEVA 3, PAGA 2 -> barra de devoluções / entrega.
   Imagem em 3 larguras (WebP q92) nos assets do tema; o browser escolhe a melhor via srcset.
   Se a página tiver mais do que um (seletor + botão nativo), o script mantém só o primeiro conjunto.
 {%- endcomment -%}
 <div class="oneofone-bfset">
-  {%- comment -%} O aviso de Natal esconde-se sozinho depois da data em data-until. {%- endcomment -%}
-  <div class="oneofone-xmas-ship" data-until="2026-12-18T23:59:59">
-    <svg class="oneofone-xmas-ship__gift" viewBox="0 0 24 24" aria-hidden="true"><path fill="#157a4e" d="M3 11h8v11H4a1 1 0 0 1-1-1zM13 11h8v10a1 1 0 0 1-1 1h-7zM2 7h9v3H2zM13 7h9v3h-9z"/><path fill="none" stroke="#157a4e" stroke-width="2" d="M12 7C10 2 5 3 7 6M12 7c2-5 7-4 5-1"/></svg>
-    <span data-xmas-open>O presente perfeito · <b>Chega antes do Natal</b></span>
-    <button type="button" class="oneofone-xmas-ship__info" data-xmas-open aria-label="Mais informação sobre o Natal">i</button>
-  </div>
-  <div class="oneofone-xmas-ov" hidden>
-    <div class="oneofone-xmas-pop" role="dialog" aria-modal="true" aria-label="Natal sem stress">
-      <button type="button" class="oneofone-xmas-pop__x" data-xmas-close aria-label="Fechar">&times;</button>
-      <p class="oneofone-xmas-pop__t">🎄 Natal sem stress</p>
-      <div class="oneofone-xmas-pop__q">
-        <p class="oneofone-xmas-pop__p">Chega antes do Natal?</p>
-        <p class="oneofone-xmas-pop__r">Sim, todas as encomendas feitas hoje <b class="is-red">chegam a tempo do Natal</b>.</p>
-      </div>
-      <div class="oneofone-xmas-pop__q">
-        <p class="oneofone-xmas-pop__p">Posso devolver depois do Natal?</p>
-        <p class="oneofone-xmas-pop__r">Sim. As devoluções foram alargadas até <b style="color: #215f22;">15 de janeiro</b>.</p>
-      </div>
-      <div class="oneofone-xmas-pop__q">
-        <p class="oneofone-xmas-pop__p">Pago portes de envio?</p>
-        <p class="oneofone-xmas-pop__r">O envio CTT é grátis em encomendas a partir de 50€.</p>
-      </div>
-      <button type="button" class="oneofone-xmas-pop__ok" data-xmas-close>Percebido</button>
-    </div>
-  </div>
   <div class="oneofone-seal">
     <svg class="oneofone-seal__icon" viewBox="0 0 24 24" fill="#4a4a4a" stroke="none" aria-hidden="true" focusable="false">
       <path d="M12 2L4 5v6c0 5.25 3.5 10.15 8 11.35C16.5 21.15 20 16.25 20 11V5L12 2z"></path>
       <path d="M9 12l2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
-    <button type="button" class="oneofone-seal__btn" data-seal-title="Prazo de trocas e devoluções aumentado" data-seal-text="Oferece à vontade neste Natal: podes trocar ou devolver até 15 de janeiro, mesmo que os 30 dias terminem antes.">Prazo de trocas e devoluções aumentado</button>
+    <button type="button" class="oneofone-seal__btn" data-seal-title="30 dias para experimentar" data-seal-text="Experimenta à vontade: tens 30 dias para trocar ou devolver.">30 dias para experimentar</button>
   </div>
 
   <div class="oneofone-pay">
@@ -49,10 +24,10 @@
     <img src="{{ '1of1-pay-gpay.png' | asset_url }}" alt="Google Pay" loading="lazy">
   </div>
 
-  <div class="oneofone-coupon" data-coupon="NATAL">
+  <div class="oneofone-coupon" data-coupon="2027">
     <span class="oneofone-coupon__pill">+10%</span>
     <span class="oneofone-coupon__extra">EXTRA</span>
-    <span class="oneofone-coupon__code">Código <strong>NATAL</strong></span>
+    <span class="oneofone-coupon__code">Código <strong>2027</strong></span>
     <button type="button" class="oneofone-coupon__btn" data-coupon-btn>
       <span class="oneofone-coupon__btn-label">COPIAR</span>
       <svg class="oneofone-coupon__btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -77,7 +52,7 @@
       height="331"
       loading="eager"
       decoding="async"
-      alt="Natal: leva 3, paga 2"
+      alt="Ano Novo: leva 3, paga 2"
     >
   </div>
 
@@ -102,13 +77,13 @@
     <span class="oneofone-xp__flake" style="left:15%;animation-duration:9s;animation-delay:3s;"></span>
 
     <div class="oneofone-xp__icon">
-      <span class="oneofone-xp__gift">🎁</span>
-      <span class="oneofone-xp__snow">❄️</span>
+      <span class="oneofone-xp__gift">🎆</span>
+      <span class="oneofone-xp__snow">✨</span>
     </div>
 
     <div class="oneofone-xp__content">
-      <p class="oneofone-xp__title">Oferece sem medo este Natal! 🎄</p>
-      <p class="oneofone-xp__line">Devoluções até <span class="oneofone-xp__pill">15 de janeiro</span></p>
+      <p class="oneofone-xp__title">Começa 2027 a jogar melhor ⚽</p>
+      <p class="oneofone-xp__line"><span class="oneofone-xp__pill">30 dias</span> para experimentar</p>
       <div class="oneofone-xp__sub">
         Envios em <span class="oneofone-xp__ul">24h - 48h</span>
         <span class="oneofone-xp__truck-move"><span class="oneofone-xp__truck">🚚</span></span>
@@ -198,11 +173,11 @@
   .oneofone-bfset .oneofone-stock__u b { min-width: 16px; text-align: center; font-family: 'MontserratBold', sans-serif; font-weight: normal; font-size: 12.5px; line-height: 12.5px; letter-spacing: .07em; color: #fff; font-variant-numeric: tabular-nums; }
   .oneofone-bfset .oneofone-stock__u small { font-family: 'MontserratSemiBold', sans-serif; font-size: 8px; line-height: 8px; letter-spacing: .04em; color: #E10600; }
 
-  /* Barra de Natal (copiada da referência, tipografia Montserrat) */
+  /* Barra de devoluções e envio */
   .oneofone-bfset .oneofone-xp {
     position: relative; overflow: hidden; border-radius: 10px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; text-align: left; color: #fff;
-    background: radial-gradient(circle at 42% 30%, #8a1f33 0%, transparent 45%), linear-gradient(110deg, #6b1426 0%, #4a0c19 55%, #2e0710 100%);
-    box-shadow: 0 4px 14px rgba(46, 7, 16, .16);
+    background: radial-gradient(circle at 42% 30%, #2a2a2a 0%, transparent 45%), linear-gradient(110deg, #161616 0%, #0b0b0b 55%, #000 100%);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .16);
   }
   .oneofone-bfset .oneofone-xp::after {
     content: ""; position: absolute; top: 0; left: -40%; width: 30%; height: 100%; pointer-events: none;
@@ -210,7 +185,7 @@
     animation: oneofone-xp-shine 4s ease infinite;
   }
   @keyframes oneofone-xp-shine { 100% { left: 130%; } }
-  .oneofone-bfset .oneofone-xp__flake { position: absolute; top: -10px; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .55); pointer-events: none; animation-name: oneofone-xp-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .oneofone-bfset .oneofone-xp__flake { position: absolute; top: -10px; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 243, 4, .7); pointer-events: none; animation-name: oneofone-xp-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
   @keyframes oneofone-xp-fall { 100% { transform: translateY(110px); } }
   .oneofone-bfset .oneofone-xp__icon { position: relative; z-index: 1; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .15); display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1; }
   .oneofone-bfset .oneofone-xp__gift { display: inline-block; animation: oneofone-xp-bounce 1.8s ease-in-out infinite; }
@@ -221,7 +196,7 @@
   .oneofone-bfset .oneofone-xp p { margin: 0; }
   .oneofone-bfset .oneofone-xp__title { font-family: 'MontserratExtraBold', sans-serif; font-size: 14px; color: #fff; line-height: 1.3; }
   .oneofone-bfset .oneofone-xp__line { margin-top: 2px !important; font-family: 'MontserratBold', sans-serif; font-size: 12px; color: #fff; line-height: 1.45; }
-  .oneofone-bfset .oneofone-xp__pill { background: #fff; color: #5a0f1f; padding: 0 6px; border-radius: 5px; font-family: 'MontserratExtraBold', sans-serif; white-space: nowrap; }
+  .oneofone-bfset .oneofone-xp__pill { background: #FFF304; color: #000; padding: 0 6px; border-radius: 5px; font-family: 'MontserratExtraBold', sans-serif; white-space: nowrap; }
   .oneofone-bfset .oneofone-xp__sub { margin-top: 2px; font-family: 'MontserratSemiBold', sans-serif; font-size: 10.5px; line-height: 1.5; color: rgba(255, 255, 255, .8); white-space: nowrap; }
   .oneofone-bfset .oneofone-xp__ul { border-bottom: 2px solid #FFF304; color: #fff; font-family: 'MontserratExtraBold', sans-serif; }
   .oneofone-bfset .oneofone-xp__truck-move { display: inline-block; margin: 0 4px; animation: oneofone-xp-drive 1.6s ease-in-out infinite; }
@@ -239,34 +214,6 @@
   }
   @media (max-width: 340px) { .oneofone-bfset .oneofone-xp__sub { font-size: 9px; } }
 
-  /* NATAL: vermelho premium */
-  .oneofone-bfset .oneofone-coupon { background: linear-gradient(135deg, #c1121f 0%, #8f0d18 55%, #6a0912 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
-  .oneofone-bfset .oneofone-coupon__pill { background: #fff; color: #9d0f1b; }
-  .oneofone-bfset .oneofone-coupon__btn { background: #fff; color: #9d0f1b; border-color: #fff; }
-  .oneofone-bfset .oneofone-coupon__btn:hover { background: #ffe9ea; }
-  .oneofone-bfset .oneofone-xp__ul { border-bottom-color: #fff; }
-  /* Depois de copiar: sem tesoura (não alarga o botão) e com ar de clicado */
-  .oneofone-bfset .oneofone-coupon__btn.is-copied .oneofone-coupon__btn-icon { display: none; }
-  .oneofone-bfset .oneofone-coupon__btn.is-copied { background: #ffd9dc !important; border-color: #ffd9dc; color: #9d0f1b; transform: scale(.96); }
-  /* Aviso de entrega antes do Natal: faixa + janela de perguntas */
-  .oneofone-bfset .oneofone-xmas-ship { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 8px 18px; background: #eef8f1; border: 1px solid #cfe8d8; border-radius: 12px; font-family: 'MontserratMedium', sans-serif; font-size: 12px; line-height: 1.25; letter-spacing: 0; color: #111; text-align: center; }
-  .oneofone-bfset .oneofone-xmas-ship[hidden] { display: none; }
-  .oneofone-bfset .oneofone-xmas-ship span { cursor: pointer; }
-  .oneofone-bfset .oneofone-xmas-ship b { font-family: 'MontserratBold', sans-serif; font-weight: normal; color: #157a4e; }
-  .oneofone-bfset .oneofone-xmas-ship__info { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #157a4e; color: #fff; font: italic 700 10px/1 Georgia, serif; cursor: pointer; }
-  .oneofone-xmas-ship__gift { flex: none; width: 15px; height: 15px; transform-origin: 50% 90%; animation: oneofone-xmas-gift 3s ease-in-out infinite; }
-  @keyframes oneofone-xmas-gift { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-12deg); } 82% { transform: rotate(10deg); } 88% { transform: rotate(-6deg); } 94% { transform: rotate(3deg); } }
-  .oneofone-xmas-ov { position: fixed; inset: 0; z-index: 2147483646; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .5); }
-  .oneofone-xmas-ov[hidden] { display: none; }
-  .oneofone-xmas-pop { position: relative; width: 100%; max-width: 360px; max-height: 100%; overflow: auto; padding: 22px 20px 18px; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); color: #1a1a1a; text-align: left; letter-spacing: 0; }
-  .oneofone-xmas-pop__x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: #f3f3f3; color: #444; font-size: 18px; line-height: 1; cursor: pointer; }
-  .oneofone-xmas-pop__t { margin: 0 0 12px; padding-right: 36px; font-family: 'MontserratBold', sans-serif; font-size: 17px; }
-  .oneofone-xmas-pop__q { padding: 11px 0; border-top: 1px solid #eee; }
-  .oneofone-xmas-pop__p { margin: 0; font-family: 'MontserratSemiBold', sans-serif; font-size: 13.5px; }
-  .oneofone-xmas-pop__r { margin: 3px 0 0; font-family: 'MontserratMedium', sans-serif; font-size: 12.5px; line-height: 1.45; color: #555; }
-  .oneofone-xmas-pop__r b { font-family: 'MontserratBold', sans-serif; font-weight: normal; color: #1a1a1a; }
-  .oneofone-xmas-pop__r b.is-red { color: #c1121f; }
-  .oneofone-xmas-pop__ok { width: 100%; height: 44px; margin-top: 6px; border: 0; border-radius: 8px; background: #215f22; color: #fff; font-family: 'MontserratSemiBold', sans-serif; font-size: 14px; cursor: pointer; }
   /* 20px entre os cartões de pagamento e o cupão */
   .oneofone-bfset .oneofone-pay + .oneofone-coupon { margin-top: 6px; }
 </style>
@@ -277,18 +224,6 @@
     var set = all[0];
     if (!set || set.dataset.couponReady === '1') return;
     set.dataset.couponReady = '1';
-    var ship = set.querySelector('.oneofone-xmas-ship');
-    if (ship && new Date() > new Date(ship.getAttribute('data-until'))) ship.hidden = true;
-    var ov = set.querySelector('.oneofone-xmas-ov');
-    if (ship && ov) {
-      document.body.appendChild(ov);
-      var showXmas = function (open) { ov.hidden = !open; };
-      Array.prototype.forEach.call(ship.querySelectorAll('[data-xmas-open]'), function (el) {
-        el.addEventListener('click', function () { showXmas(true); });
-      });
-      ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('[data-xmas-close]')) showXmas(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') showXmas(false); });
-    }
     var tEls = set.querySelectorAll('.oneofone-stock [data-u]');
     function tick() {
       var now = new Date();
@@ -319,7 +254,7 @@
     var btn = set.querySelector('[data-coupon-btn]');
     if (!btn) return;
     var label = btn.querySelector('.oneofone-coupon__btn-label');
-    var code = 'NATAL';
+    var code = '2027';
     function done() {
       btn.classList.add('is-copied');
       label.textContent = 'COPIADO ✓';
